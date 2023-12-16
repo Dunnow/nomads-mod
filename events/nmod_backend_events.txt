@@ -1,0 +1,11 @@
+namespace = nmod_backend
+
+planet_event = {
+    id = nmod_backend.0
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+        nmod_park_planet = yes
+    }
+}

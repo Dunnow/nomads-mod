@@ -1,0 +1,5 @@
+nmod_unpack_planet_action = {
+	events = {
+		nmod_backend.0
+	}
+}

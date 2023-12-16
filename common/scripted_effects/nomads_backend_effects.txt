@@ -1,0 +1,344 @@
+# Fleet scope. Second Step
+nmod_unpack_planet = {
+    save_event_target_as = nmod_static_arkship_source
+    #set_fleet_flag = no_colony
+    every_galaxy_species  = {
+        limit = { has_species_flag = nmod_pops_aboard_@prev }
+        nmod_decode_species_variables = yes
+        #log = "There's a species here"
+        if = {
+            limit = {
+                is_variable_set = nmod_species_pop_count
+            }
+            # If this is the first pop to create, use it to create the colony
+            if = {
+                limit = {
+                     event_target:nmod_static_arkship_target = { is_colony  = no}
+                }
+                change_variable = {
+                    which = nmod_species_pop_count
+                    value = -1
+                }
+                log = "Creating"
+                event_target:nmod_static_arkship_target = {
+                    create_colony = {
+                        owner = event_target:nmod_static_arkship_source.owner
+                        species = prev
+                        ethos = random
+                    }
+                }
+            }
+
+            # Populate station
+            event_target:nmod_static_arkship_target = {
+                while = {
+                    count = prev.nmod_species_pop_count
+
+                    log = "Populating"
+                    create_pop = {
+                        species = prev
+                        ethos = random
+                    }
+                }
+            }
+            clear_variable = nmod_species_pop_count #TEST
+        }
+    }
+    event_target:nmod_static_arkship_target = {
+        set_name = event_target:nmod_static_arkship_source
+    }
+    delete_fleet  = {
+        target = event_target:nmod_static_arkship_source
+        kill_leader = no
+    }
+}
+
+# Planet scope. First Step
+nmod_park_planet = {
+     solar_system = {
+        spawn_planet = {
+            class = pc_habitat
+            location = root.planet
+
+            orbit_location = yes
+            orbit_angle_offset = 45
+            orbit_distance_offset = 9.899
+
+            size = 5
+            init_effect = {
+                set_planet_flag = nomad_mod_habitat
+                prevent_anomaly = yes
+                save_event_target_as = nmod_static_arkship_target
+                # we have to approximate to find the correct ark ship
+                nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
+                event_target:nmod_static_arkship_source  = {
+                    nmod_unpack_planet = yes
+                }
+            }
+        }
+    }
+}
+
+# Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
+nmod_choose_static_arkship_source = {
+    solar_system = {
+        random_fleet_in_system = {
+            limit = { has_fleet_flag = nmod_arkship}
+            save_event_target_as = nmod_static_arkship_source
+        }
+    }
+    solar_system = {
+        every_fleet_in_system = {
+            limit = { has_fleet_flag = nmod_arkship}
+            if = {
+                limit = {
+                    compare_distance = {
+                        closer_object = prev
+                        further_object = event_target:nmod_static_arkship_source
+                    }
+                }
+                save_event_target_as = nmod_static_arkship_source
+            }
+        }
+    }
+}
+
+# meant to be executed on planet scope
+nmod_packup_planet = {
+    save_event_target_as = nmod_arkship_source
+    nmod_create_arkship = yes
+    nmod_save_population = yes
+    destroy_colony = yes
+    remove_planet = yes
+}
+
+nmod_create_arkship = {
+    owner = {
+        save_event_target_as = nmod_arkship_owner
+        create_fleet = {
+            name = event_target:nmod_arkship_source
+            effect = {
+                set_owner = prev
+                set_location = event_target:nmod_arkship_source
+                create_ship = {
+                    name = event_target:nmod_arkship_source
+                    random_existing_design = nmod_arkship
+                    prefix = no
+                }
+                set_fleet_flag = nmod_arkship
+                save_event_target_as = nmod_arkship_target
+            }
+        }
+    }
+}
+
+nmod_save_population = {
+    # This does have a potential race condition if two planets are being saved at the same time, but that's really only
+    # likely in the first day of simulation. TODO: test for that though.
+    every_owned_pop = {
+        species = {
+            # We still need to convert these variables into something generic.
+            nmod_increment_pop_count_variable = yes
+        }
+    }
+    # It might be possible to optimise this by going around and setting an ID on each species,
+    # then reiterating through so we know it's only one block of species pops at a time, but that's out of scope atm.
+    every_galaxy_species = {
+        limit = {
+            is_variable_set = nmod_species_pop_count
+        }
+        nmod_encode_species_variables = yes
+    }
+}
+
+nmod_encode_species_variables = {
+    # Max supported number is 400
+    set_species_flag = nmod_pops_aboard_@event_target:nmod_arkship_target
+    # 200
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 200 }
+        }
+        set_species_flag = nmod_200_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 200 }
+    }
+    # 100
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 100 }
+        }
+        set_species_flag = nmod_100_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 100 }
+    }
+    # 50
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 50 }
+        }
+        set_species_flag = nmod_50_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 50 }
+    }
+    # 25
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 25 }
+        }
+        set_species_flag = nmod_25_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 25 }
+    }
+    # 10
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 10 }
+        }
+        set_species_flag = nmod_10_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 10 }
+    }
+    # 5
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 5 }
+        }
+        set_species_flag = nmod_5_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 5 }
+    }
+    # 4
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 4 }
+        }
+        set_species_flag = nmod_4_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 4 }
+    }
+    # 3
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 3 }
+        }
+        set_species_flag = nmod_3_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 3 }
+    }
+    # 2
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 2 }
+        }
+        set_species_flag = nmod_2_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 2 }
+    }
+    # 1
+    if = {
+        limit = {
+            check_variable = { which = nmod_species_pop_count value >= 1 }
+        }
+        set_species_flag = nmod_1_pops_aboard_@event_target:nmod_arkship_target
+        subtract_variable = { which = nmod_species_pop_count value = 1 }
+    }
+    clear_variable = nmod_species_pop_count
+}
+
+nmod_decode_species_variables = {
+    # Because dynamic flags with event targets dont seem to work when using has_flag, we assume that prev is
+    # event_target:nmod_arkship_static_source
+
+    # Max supported number is 400
+    # 200
+    if = {
+        limit = {
+            has_species_flag = nmod_200_pops_aboard_@prev
+        }
+        while = { count = 200 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_200_pops_aboard_@prev
+    }
+    # 100
+    if = {
+        limit = {
+            has_species_flag = nmod_100_pops_aboard_@prev
+        }
+        while = { count = 100 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_100_pops_aboard_@prev
+    }
+    # 50
+    if = {
+        limit = {
+            has_species_flag = nmod_50_pops_aboard_@prev
+        }
+        while = { count = 50 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_50_pops_aboard_@prev
+    }
+    # 25
+    if = {
+        limit = {
+            has_species_flag = nmod_25_pops_aboard_@prev
+        }
+        while = { count = 25 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_25_pops_aboard_@prev
+    }
+    # 10
+    if = {
+        limit = {
+            has_species_flag = nmod_10_pops_aboard_@prev
+        }
+        while = { count = 10 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_10_pops_aboard_@prev
+    }
+    # 5
+    if = {
+        limit = {
+            has_species_flag = nmod_5_pops_aboard_@prev
+        }
+        while = { count = 5 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_5_pops_aboard_@prev
+    }
+    # 4
+    if = {
+        limit = {
+            has_species_flag = nmod_4_pops_aboard_@prev
+        }
+        while = { count = 4 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_4_pops_aboard_@prev
+    }
+    # 3
+    if = {
+        limit = {
+            has_species_flag = nmod_3_pops_aboard_@prev
+        }
+        while = { count = 3 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_3_pops_aboard_@prev
+    }
+    # 2
+    if = {
+        limit = {
+            has_species_flag = nmod_2_pops_aboard_@prev
+        }
+        while = { count = 2 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_2_pops_aboard_@prev
+    }
+    # 1
+    if = {
+        limit = {
+            has_species_flag = nmod_1_pops_aboard_@prev
+        }
+        while = { count = 1 nmod_increment_pop_count_variable = yes }
+        remove_species_flag = nmod_1_pops_aboard_@prev
+    }
+    remove_species_flag = nmod_pops_aboard_@prev
+}
+
+nmod_increment_pop_count_variable = {
+    if = {
+        limit = {
+            is_variable_set = nmod_species_pop_count
+        }
+        change_variable = {
+            which = nmod_species_pop_count
+            value = 1
+        }
+    }
+    else = {
+        set_variable = {
+            which = nmod_species_pop_count
+            value = 1
+        }
+    }
+}
