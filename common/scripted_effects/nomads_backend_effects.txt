@@ -1,49 +1,44 @@
 # Fleet scope. Second Step
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
-    #set_fleet_flag = no_colony
     every_galaxy_species  = {
         limit = { has_species_flag = nmod_pops_aboard_@prev }
         nmod_decode_species_variables = yes
-        #log = "There's a species here"
+        save_event_target_as = nmod_species_to_spawn
         if = {
             limit = {
                 is_variable_set = nmod_species_pop_count
-            }
-            # If this is the first pop to create, use it to create the colony
-            if = {
-                limit = {
-                     event_target:nmod_static_arkship_target = { is_colony  = no}
-                }
-                change_variable = {
-                    which = nmod_species_pop_count
-                    value = -1
-                }
-                log = "Creating"
-                event_target:nmod_static_arkship_target = {
-                    create_colony = {
-                        owner = event_target:nmod_static_arkship_source.owner
-                        species = prev
-                        ethos = random
-                    }
-                }
             }
 
             # Populate station
             event_target:nmod_static_arkship_target = {
                 while = {
-                    count = prev.nmod_species_pop_count
+                    count = event_target:nmod_species_to_spawn.nmod_species_pop_count
 
-                    log = "Populating"
                     create_pop = {
-                        species = prev
+                        species = event_target:nmod_species_to_spawn
                         ethos = random
                     }
                 }
             }
-            clear_variable = nmod_species_pop_count #TEST
+            clear_variable = nmod_species_pop_count
         }
     }
+
+    # Create the colony after we've spawned the pops (for some reason it has to be after)
+    event_target:nmod_static_arkship_target = {
+        create_colony = {
+            owner = event_target:nmod_static_arkship_source.owner
+            species = event_target:nmod_species_to_spawn
+            ethos = random
+        }
+    }
+    # This creates an unwanted extra pop, remove it
+    last_created_pop = {
+        log = "Killed pop"
+        kill_pop = yes
+    }
+
     event_target:nmod_static_arkship_target = {
         set_name = event_target:nmod_static_arkship_source
     }
@@ -57,7 +52,7 @@ nmod_unpack_planet = {
 nmod_park_planet = {
      solar_system = {
         spawn_planet = {
-            class = pc_habitat
+            class = pc_habitat #pc_nmod_arkship
             location = root.planet
 
             orbit_location = yes
@@ -66,7 +61,7 @@ nmod_park_planet = {
 
             size = 5
             init_effect = {
-                set_planet_flag = nomad_mod_habitat
+                set_planet_flag = nomad_mod_arkship
                 prevent_anomaly = yes
                 save_event_target_as = nmod_static_arkship_target
                 # we have to approximate to find the correct ark ship
