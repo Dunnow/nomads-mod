@@ -52,7 +52,7 @@ nmod_unpack_planet = {
 nmod_park_planet = {
      solar_system = {
         spawn_planet = {
-            class = pc_habitat #pc_nmod_arkship
+            class = pc_nmod_arkship # pc_habitat
             location = root.planet
 
             orbit_location = yes
