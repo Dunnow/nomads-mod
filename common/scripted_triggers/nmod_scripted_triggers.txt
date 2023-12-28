@@ -1,0 +1,3 @@
+is_nomad_empire = {
+    is_country_type = nomad_default
+}

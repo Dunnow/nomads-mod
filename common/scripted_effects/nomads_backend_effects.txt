@@ -42,15 +42,32 @@ nmod_unpack_planet = {
     event_target:nmod_static_arkship_target = {
         set_name = event_target:nmod_static_arkship_source
     }
+    nmod_load_constructions = yes
     delete_fleet  = {
         target = event_target:nmod_static_arkship_source
         kill_leader = no
     }
 }
 
+# Fleet scope, points to planet
+nmod_load_constructions = {
+    event_target:nmod_static_arkship_target = {
+        # Districts
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_habitation_district_count
+            add_district = district_nmod_habitation_sector
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_industry_district_count
+            add_district = district_nmod_arkship_industry
+        }
+    }
+}
+
 # Planet scope. First Step
 nmod_park_planet = {
-     solar_system = {
+    set_planet_flag = "nomad_arkship_anchor_site"
+    solar_system = {
         spawn_planet = {
             class = pc_nmod_arkship # pc_habitat
             location = root.planet
@@ -59,7 +76,7 @@ nmod_park_planet = {
             orbit_angle_offset = 225
             orbit_distance_offset = 9.899
 
-            size = 5
+            size = 6
             init_effect = {
                 set_planet_flag = nomad_mod_arkship
                 prevent_anomaly = yes
@@ -75,6 +92,7 @@ nmod_park_planet = {
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
+# TODO: This needs refinement
 nmod_choose_static_arkship_source = {
     solar_system = {
         random_fleet_in_system = {
@@ -103,6 +121,7 @@ nmod_packup_planet = {
     save_event_target_as = nmod_arkship_source
     nmod_create_arkship = yes
     nmod_save_population = yes
+    nmod_save_constructions = yes
     destroy_colony = yes
     remove_planet = yes
 }
@@ -336,4 +355,21 @@ nmod_increment_pop_count_variable = {
             value = 1
         }
     }
+}
+
+# Planet scope
+nmod_save_constructions = {
+    # Districts
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_habitation_sector }
+        variable = nmod_habitation_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_habitation_district_count value = prev.nmod_habitation_district_count}}
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_arkship_industry }
+        variable = nmod_industry_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_industry_district_count value = prev.nmod_industry_district_count}}
 }
