@@ -64,7 +64,7 @@ district_nmod_habitation_sector = {
 	}
 }
 
-district_nmod_arkship_industry = {
+district_nmod_industry = {
 	base_buildtime = 480
 	is_capped_by_modifier = no
 	exempt_from_ai_planet_specialization = yes
@@ -174,3 +174,246 @@ district_nmod_arkship_industry = {
 		}
 	}
 }
+
+district_nmod_energy = {
+	base_buildtime = 240
+	is_capped_by_modifier = no
+	exempt_from_ai_planet_specialization = yes
+
+	show_on_uncolonized = {
+		uses_district_set = nmod_arkship
+	}
+
+	potential = {
+		uses_district_set = nmod_arkship
+	}
+
+	conversion_ratio = 1
+
+	resources = {
+		category = planet_districts_generator
+		cost = {
+			minerals = 300
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					is_regular_empire = yes
+					is_nomad_empire = yes
+				}
+			}
+		}
+		modifier = {
+			job_technician_add = 2
+		}
+	}
+
+	prerequisites = {
+		tech_power_plant_1
+	}
+}
+
+district_nmod_mining = {
+	base_buildtime = 240
+
+	is_capped_by_modifier = no
+	show_on_uncolonized = {
+		uses_district_set = nmod_arkship
+	}
+
+	potential = {
+		uses_district_set = nmod_arkship
+	}
+
+	resources = {
+		category = planet_districts_mining
+		cost = {
+			minerals = 300
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				has_valid_civic = civic_agrarian_idyll
+			}
+		}
+		modifier = {
+			planet_housing_add = 1
+		}
+	}
+
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+			}
+		}
+		modifier = {
+			job_miner_add = 2
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+			}
+		}
+		text = job_miner_effect_desc
+	}
+
+	prerequisites = {
+		tech_mechanized_mining
+	}
+}
+
+district_nmod_farming = {
+	base_buildtime = 240
+
+	is_capped_by_modifier = no
+	show_on_uncolonized = {
+		uses_district_set = nmod_arkship
+	}
+
+	potential = {
+		uses_district_set = nmod_arkship
+	}
+
+	conversion_ratio = 1
+
+	resources = {
+		category = planet_districts_farming
+		cost = {
+			minerals = 300
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 2
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+			}
+		}
+		modifier = {
+			job_farmer_add = 2
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+			}
+		}
+		text = job_farmer_effect_desc
+	}
+
+	prerequisites = {
+		tech_industrial_farming
+	}
+
+	destroy_trigger = {
+		exists = owner
+		AND = {
+			owner = { is_ai = yes }
+			owner = { country_uses_food = no }
+		}
+	}
+}
+
+#district_nmod_science = {
+#	base_buildtime = 280
+#	is_capped_by_modifier = no
+#
+#	show_on_uncolonized = {
+#		uses_district_set = nmod_arkship
+#	}
+#
+#	potential = {
+#		uses_district_set = nmod_arkship
+#	}
+#
+#	prerequisites = {
+#		tech_basic_science_lab_1
+#	}
+#
+#	resources = {
+#		category = planet_districts_hab_research
+#		cost = {
+#			minerals = 300
+#		}
+#		upkeep = {
+#			energy = 1
+#			#alloys = @low_hab_maintenance
+#		}
+#	}
+#
+#	planet_modifier = {
+#		planet_housing_add = 3
+#	}
+#
+#	triggered_planet_modifier = {
+#		potential = {
+#			exists = owner
+#			owner = {
+#				OR = {
+#					is_regular_empire = yes
+#					is_nomad_empire = yes
+#				}
+#			}
+#		}
+#		job_researcher_add = 2
+#	}
+#
+#	triggered_desc = {
+#		trigger = {
+#			exists = owner
+#			owner = { is_regular_empire = yes }
+#		}
+#		text = job_researcher_effect_desc
+#	}
+#}

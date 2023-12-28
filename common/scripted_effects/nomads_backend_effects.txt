@@ -59,7 +59,19 @@ nmod_load_constructions = {
         }
         while = {
             count = event_target:nmod_static_arkship_source.nmod_industry_district_count
-            add_district = district_nmod_arkship_industry
+            add_district = district_nmod_industry
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_energy_district_count
+            add_district = district_nmod_energy
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_mining_district_count
+            add_district = district_nmod_mining
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_farming_district_count
+            add_district = district_nmod_farming
         }
     }
 }
@@ -369,10 +381,33 @@ nmod_save_constructions = {
         variable = nmod_habitation_district_count
     }
     event_target:nmod_arkship_target = { set_variable = { which = nmod_habitation_district_count value = prev.nmod_habitation_district_count}}
+
     export_trigger_value_to_variable = {
         trigger = num_districts
-        parameters = { type  = district_nmod_arkship_industry }
+        parameters = { type  = district_nmod_industry }
         variable = nmod_industry_district_count
     }
     event_target:nmod_arkship_target = { set_variable = { which = nmod_industry_district_count value = prev.nmod_industry_district_count}}
+
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_energy }
+        variable = nmod_energy_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_energy_district_count value = prev.nmod_energy_district_count}}
+
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_mining }
+        variable = nmod_mining_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_mining_district_count value = prev.nmod_mining_district_count}}
+
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_farming }
+        variable = nmod_farming_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_farming_district_count value = prev.nmod_farming_district_count}}
+
 }
