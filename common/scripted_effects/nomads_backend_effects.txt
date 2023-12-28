@@ -103,11 +103,14 @@ nmod_choose_static_arkship_source = {
     solar_system = {
         every_fleet_in_system = {
             limit = { has_fleet_flag = nmod_arkship}
+            save_event_target_as = nmod_closest_arkship_candidate
             if = {
                 limit = {
-                    compare_distance = {
-                        closer_object = prev
-                        further_object = event_target:nmod_static_arkship_source
+                    root = {
+                        compare_distance = {
+                            closer_object = event_target:nmod_closest_arkship_candidate
+                            further_object = event_target:nmod_static_arkship_source
+                        }
                     }
                 }
                 save_event_target_as = nmod_static_arkship_source
