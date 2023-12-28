@@ -56,7 +56,7 @@ nmod_park_planet = {
             location = root.planet
 
             orbit_location = yes
-            orbit_angle_offset = 45
+            orbit_angle_offset = 225
             orbit_distance_offset = 9.899
 
             size = 5

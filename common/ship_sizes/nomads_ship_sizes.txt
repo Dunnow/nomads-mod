@@ -7,7 +7,7 @@ nmod_arkship = {
 	modifier = {
 		ship_evasion_add = 0#@colony_evasion
 	}
-	entity = "ark_ship_entity"
+	entity = "nmod_arkship_ship_entity"
 	size_multiplier = 1
 	fleet_slot_size = 1
 	section_slots = { "mid" = { locator = "part1" } }

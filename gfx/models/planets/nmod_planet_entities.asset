@@ -1,7 +1,7 @@
 # Blatant copy of the arkship ship entity
 entity = {
 	name = "nmod_arkship_planet_01_entity"
-	scale = 1.0 # Replace with something larger
+	scale = 2.5 # Need to settle on a final size here
 
 	pdxmesh = "ark_ship_mesh"
     default_state = "idle"
