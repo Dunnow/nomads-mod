@@ -42,6 +42,7 @@ nmod_unpack_planet = {
     event_target:nmod_static_arkship_target = {
         set_name = event_target:nmod_static_arkship_source
     }
+    nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_constructions = yes
     delete_fleet  = {
         target = event_target:nmod_static_arkship_source
@@ -56,6 +57,10 @@ nmod_load_constructions = {
         while = {
             count = event_target:nmod_static_arkship_source.nmod_habitation_district_count
             add_district = district_nmod_habitation_sector
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_science_district_count
+            add_district = district_nmod_science
         }
         while = {
             count = event_target:nmod_static_arkship_source.nmod_industry_district_count
@@ -79,6 +84,26 @@ nmod_load_constructions = {
     }
 }
 
+# Fleet scope, points to planet
+nmod_load_modifiers = {
+    event_target:nmod_static_arkship_source = {
+        if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_research_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_industry_specialty_flag" }
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_industry_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_energy_specialty_flag" }
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_energy_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_mining_specialty_flag" }
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_mining_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_agriculture_specialty } }
+        }
+    }
+}
 # Planet scope. First Step
 nmod_park_planet = {
     set_planet_flag = "nomad_arkship_anchor_site"
@@ -139,6 +164,7 @@ nmod_packup_planet = {
     save_event_target_as = nmod_arkship_source
     nmod_create_arkship = yes
     nmod_save_population = yes
+    nmod_save_modifiers = yes
     nmod_save_constructions = yes
     destroy_colony = yes
     remove_planet = yes
@@ -386,6 +412,14 @@ nmod_save_constructions = {
     }
     event_target:nmod_arkship_target = { set_variable = { which = nmod_habitation_district_count value = prev.nmod_habitation_district_count}}
 
+    set_variable = {which = nmod_science_district_count value = 0}
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_science }
+        variable = nmod_science_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_science_district_count value = prev.nmod_science_district_count}}
+
     set_variable = {which = nmod_industry_district_count value = 0}
     export_trigger_value_to_variable = {
         trigger = num_districts
@@ -417,4 +451,24 @@ nmod_save_constructions = {
         variable = nmod_farming_district_count
     }
     event_target:nmod_arkship_target = { set_variable = { which = nmod_farming_district_count value = prev.nmod_farming_district_count}}
+}
+
+# Planet scope
+nmod_save_modifiers = {
+    # Specialty modifiers
+    if = { limit = { has_modifier = nmod_research_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_research_specialty_flag" }
+    }
+    if = { limit = { has_modifier = nmod_industry_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_industry_specialty_flag" }
+    }
+    if = { limit = { has_modifier = nmod_energy_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_energy_specialty_flag" }
+    }
+    if = { limit = { has_modifier = nmod_mining_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_mining_specialty_flag" }
+    }
+    if = { limit = { has_modifier = nmod_agriculture_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_agriculture_specialty_flag"  }
+    }
 }

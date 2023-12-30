@@ -1,0 +1,25 @@
+nmod_industry_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
+nmod_energy_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
+nmod_mining_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
+nmod_agriculture_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
+nmod_research_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
