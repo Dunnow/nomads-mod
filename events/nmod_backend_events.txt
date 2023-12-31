@@ -9,3 +9,76 @@ planet_event = {
         nmod_park_planet = yes
     }
 }
+
+planet_event = {
+	id = nmod_backend.10
+	title = nmod_backend.10.name
+	desc = "nmod_backend.10.desc"
+	picture  = GFX_evt_federation_fleet
+	location = root
+	is_triggered_only = yes
+
+    # Research Specialty
+	option = {
+		name = nmod_backend.10.research
+        trigger = { NOT = { has_modifier = nmod_research_specialty }}
+		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+        add_modifier = { modifier = nmod_research_specialty }
+	}
+	option = {
+		name = nmod_backend.10.remove_research
+        trigger = { has_modifier = nmod_research_specialty }
+        remove_modifier = nmod_research_specialty
+	}
+    # Industry Specialty
+	option = {
+		name = nmod_backend.10.industry
+        trigger = { NOT = { has_modifier = nmod_industry_specialty }}
+		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+        add_modifier = { modifier = nmod_industry_specialty }
+	}
+	option = {
+		name = nmod_backend.10.remove_industry
+        trigger = { has_modifier = nmod_industry_specialty }
+        remove_modifier = nmod_industry_specialty
+	}
+    # Energy Specialty
+	option = {
+		name = nmod_backend.10.energy
+        trigger = { NOT = { has_modifier = nmod_energy_specialty }}
+		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+        add_modifier = { modifier = nmod_energy_specialty }
+	}
+	option = {
+		name = nmod_backend.10.remove_energy
+        trigger = { has_modifier = nmod_energy_specialty }
+        remove_modifier = nmod_energy_specialty
+	}
+    # Mining Specialty
+	option = {
+		name = nmod_backend.10.minerals
+        trigger = { NOT = { has_modifier = nmod_mining_specialty }}
+		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+        add_modifier = { modifier = nmod_mining_specialty }
+	}
+	option = {
+		name = nmod_backend.10.remove_minerals
+        trigger = { has_modifier = nmod_mining_specialty }
+        remove_modifier = nmod_mining_specialty
+	}
+    # Agriculture Specialty
+	option = {
+		name = nmod_backend.10.food
+        trigger = { NOT = { has_modifier = nmod_agriculture_specialty }}
+		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+        add_modifier = { modifier = nmod_agriculture_specialty }
+	}
+	option = {
+		name = nmod_backend.10.remove_food
+        trigger = { has_modifier = nmod_agriculture_specialty }
+        remove_modifier = nmod_agriculture_specialty
+	}
+	option = {
+		name = nmod_backend.10.close
+	}
+}

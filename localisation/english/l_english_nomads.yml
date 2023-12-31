@@ -1,0 +1,10 @@
+﻿l_english:
+ # Modifier loc
+ nmod_industry_specialty: "TODO Industry"
+ nmod_energy_specialty: "TODO Energy"
+ nmod_mining_specialty: "TODO Mining"
+ nmod_agriculture_specialty: "TODO Agriculture"
+ nmod_research_specialty: "TODO Research"
+
+ # Planet loc
+ pc_nmod_arkship: "Arkship"
