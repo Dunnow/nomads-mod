@@ -1,4 +1,4 @@
-district_nmod_habitation_sector = {
+district_nmod_housing = {
 	base_buildtime = 480
 	is_capped_by_modifier = no
 	exempt_from_ai_planet_specialization = yes
@@ -409,5 +409,86 @@ district_nmod_farming = {
 			owner = { is_ai = yes }
 			owner = { country_uses_food = no }
 		}
+	}
+}
+
+district_nmod_culture = {
+	base_buildtime = 240
+	is_capped_by_modifier = no
+
+	show_on_uncolonized = {
+		uses_district_set = nmod_arkship
+		from = {
+			is_regular_empire = yes
+			NOT = { has_civic = civic_dystopian_society }
+		}
+	}
+
+	potential = {
+		uses_district_set = nmod_arkship
+		has_modifier = nmod_culture_specialty
+	}
+
+
+	resources = {
+		category = planet_districts_farming
+		cost = {
+			minerals = 300
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	planet_modifier = {
+		planet_housing_add = 10
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+				NOT = { has_valid_civic = civic_warrior_culture }
+			}
+		}
+		modifier = {
+			job_entertainer_add = 6
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				OR = {
+					is_nomad_empire = yes
+					is_regular_empire = yes
+				}
+				has_valid_civic = civic_warrior_culture
+			}
+		}
+		modifier = {
+			job_duelist_add = 6
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { has_valid_civic = civic_warrior_culture }
+		}
+		text = job_duelist_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = { NOT = { has_valid_civic = civic_warrior_culture } }
+		}
+		text = job_entertainer_effect_desc
 	}
 }

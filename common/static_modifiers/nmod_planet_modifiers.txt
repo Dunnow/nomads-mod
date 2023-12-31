@@ -23,3 +23,8 @@ nmod_research_specialty = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
 	icon_frame = 1
 }
+nmod_culture_specialty = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}

@@ -55,8 +55,8 @@ nmod_load_constructions = {
     event_target:nmod_static_arkship_target = {
         # Districts
         while = {
-            count = event_target:nmod_static_arkship_source.nmod_habitation_district_count
-            add_district = district_nmod_habitation_sector
+            count = event_target:nmod_static_arkship_source.nmod_housing_district_count
+            add_district = district_nmod_housing
         }
         while = {
             count = event_target:nmod_static_arkship_source.nmod_science_district_count
@@ -77,6 +77,10 @@ nmod_load_constructions = {
         while = {
             count = event_target:nmod_static_arkship_source.nmod_farming_district_count
             add_district = district_nmod_farming
+        }
+        while = {
+            count = event_target:nmod_static_arkship_source.nmod_culture_district_count
+            add_district = district_nmod_culture
         }
         # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
         remove_all_buildings = yes
@@ -101,6 +105,9 @@ nmod_load_modifiers = {
         }
         if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
             event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_agriculture_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_culture_specialty_flag" }
+            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_culture_specialty } }
         }
     }
 }
@@ -132,7 +139,6 @@ nmod_park_planet = {
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
-# TODO: This needs refinement
 nmod_choose_static_arkship_source = {
     solar_system = {
         random_fleet_in_system = {
@@ -404,13 +410,13 @@ nmod_increment_pop_count_variable = {
 # Planet scope
 nmod_save_constructions = {
     # Districts
-    set_variable = {which = nmod_habitation_district_count value = 0}
+    set_variable = {which = nmod_housing_district_count value = 0}
     export_trigger_value_to_variable = {
         trigger = num_districts
-        parameters = { type  = district_nmod_habitation_sector }
-        variable = nmod_habitation_district_count
+        parameters = { type  = district_nmod_housing }
+        variable = nmod_housing_district_count
     }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_habitation_district_count value = prev.nmod_habitation_district_count}}
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_housing_district_count value = prev.nmod_housing_district_count}}
 
     set_variable = {which = nmod_science_district_count value = 0}
     export_trigger_value_to_variable = {
@@ -451,6 +457,14 @@ nmod_save_constructions = {
         variable = nmod_farming_district_count
     }
     event_target:nmod_arkship_target = { set_variable = { which = nmod_farming_district_count value = prev.nmod_farming_district_count}}
+
+    set_variable = {which = nmod_culture_district_count value = 0}
+    export_trigger_value_to_variable = {
+        trigger = num_districts
+        parameters = { type  = district_nmod_culture }
+        variable = nmod_culture_district_count
+    }
+    event_target:nmod_arkship_target = { set_variable = { which = nmod_culture_district_count value = prev.nmod_culture_district_count}}
 }
 
 # Planet scope
@@ -470,5 +484,8 @@ nmod_save_modifiers = {
     }
     if = { limit = { has_modifier = nmod_agriculture_specialty }
         event_target:nmod_arkship_target = { set_fleet_flag = "nmod_agriculture_specialty_flag"  }
+    }
+    if = { limit = { has_modifier = nmod_culture_specialty }
+        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_culture_specialty_flag"  }
     }
 }
