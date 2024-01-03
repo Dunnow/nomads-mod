@@ -5,6 +5,10 @@
  nmod_mining_specialty: "TODO Mining"
  nmod_agriculture_specialty: "TODO Agriculture"
  nmod_research_specialty: "TODO Research"
+ nmod_culture_specialty: "TODO Culture"
 
  # Planet loc
  pc_nmod_arkship: "Arkship"
+
+# Ship loc
+ nmod_arkship: "$pc_nmod_arkship$"
