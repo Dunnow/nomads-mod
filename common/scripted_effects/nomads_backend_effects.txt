@@ -144,6 +144,7 @@ nmod_create_arkship_planet = {
         size = 12
         init_effect = {
             set_planet_flag = nomad_mod_arkship
+		    set_planet_flag = colony_event # This is to prevent colony events appearing
             prevent_anomaly = yes
             save_event_target_as = nmod_static_arkship_target
         }

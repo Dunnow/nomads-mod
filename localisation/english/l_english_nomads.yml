@@ -12,3 +12,8 @@
 
 # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
+
+# Origin Loc
+ origin_nmod_nomadic_race: "Nomadic Race"
+ origin_nmod_nomadic_race_desc: "TODO Desc"
+ origin_nmod_nomadic_race_effect: "TODO Effects"

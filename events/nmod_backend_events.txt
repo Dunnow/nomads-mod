@@ -82,3 +82,15 @@ planet_event = {
 		name = nmod_backend.10.close
 	}
 }
+
+planet_event = {
+    id = nmod_backend.20
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+		remove_all_buildings = yes
+		add_building = building_nmod_arkship_capital
+		set_planet_flag = colony_event # This is to prevent colony events appearing
+    }
+}

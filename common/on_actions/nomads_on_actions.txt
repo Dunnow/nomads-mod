@@ -8,3 +8,9 @@ on_game_start_country = {
 		nmod_setup_events.0 # Generic Nomad Setup
 	}
 }
+
+on_colonized = {
+	events = {
+		nmod_backend.20
+	}
+}

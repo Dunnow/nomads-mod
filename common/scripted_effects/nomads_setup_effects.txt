@@ -43,7 +43,8 @@ nmod_create_blank_starting_arkship = {
         random_system_planet = {
             limit = {
                 is_star = no
-                NOT = { has_planet_flag = set_planet_flag }
+                NOT = { is_planet_class = pc_nmod_arkship}
+                NOT = { has_planet_flag = nmod_arkship_starting_planet }
             }
             set_planet_flag = nmod_arkship_starting_planet
             save_event_target_as = nmod_static_arkship_root_planet
