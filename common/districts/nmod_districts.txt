@@ -70,6 +70,7 @@ district_nmod_science = {
 
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
+		has_modifier = nmod_research_specialty
 	}
 
 	potential = {
@@ -125,6 +126,7 @@ district_nmod_industry = {
 
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
+		has_modifier = nmod_industry_specialty
 	}
 
 	potential = {
@@ -236,10 +238,7 @@ district_nmod_culture = {
 
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
-		from = {
-			is_regular_empire = yes
-			NOT = { has_civic = civic_dystopian_society }
-		}
+		has_modifier = nmod_culture_specialty
 	}
 
 	potential = {
@@ -318,6 +317,7 @@ district_nmod_energy = {
 
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
+		has_modifier = nmod_energy_specialty
 	}
 
 	potential = {
@@ -367,6 +367,7 @@ district_nmod_mining = {
 	is_capped_by_modifier = no
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
+		has_modifier = nmod_mining_specialty
 	}
 
 	potential = {
@@ -428,6 +429,7 @@ district_nmod_farming = {
 	is_capped_by_modifier = no
 	show_on_uncolonized = {
 		uses_district_set = nmod_arkship
+		has_modifier = nmod_agriculture_specialty
 	}
 
 	potential = {
