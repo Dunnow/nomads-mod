@@ -91,6 +91,9 @@ nmod_load_constructions = {
 # Fleet scope, points to planet
 nmod_load_modifiers = {
     event_target:nmod_static_arkship_source = {
+        if = { limit = { has_fleet_flag = "nmod_capital_ark"}
+            event_target:nmod_static_arkship_target = { set_capital = yes }
+        }
         if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
             event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_research_specialty } }
         }
@@ -115,25 +118,34 @@ nmod_load_modifiers = {
 nmod_park_planet = {
     set_planet_flag = "nomad_arkship_anchor_site"
     solar_system = {
-        spawn_planet = {
-            class = pc_nmod_arkship # pc_habitat
-            location = root.planet
-
-            orbit_location = yes
-            orbit_angle_offset = 225
-            orbit_distance_offset = 9.899
-
-            size = 6
-            init_effect = {
-                set_planet_flag = nomad_mod_arkship
-                prevent_anomaly = yes
-                save_event_target_as = nmod_static_arkship_target
-                # we have to approximate to find the correct ark ship
-                nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
-                event_target:nmod_static_arkship_source  = {
-                    nmod_unpack_planet = yes
-                }
+        root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
+        nmod_create_arkship_planet = yes
+        event_target:nmod_static_arkship_target = {
+            # we have to approximate to find the correct ark ship
+            nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
+            event_target:nmod_static_arkship_source  = {
+                nmod_unpack_planet = yes
             }
+        }
+    }
+}
+
+# Needs to have the root planet saved as nmod_static_arkship_root_planet.
+# Solar System Scope
+nmod_create_arkship_planet = {
+    spawn_planet = {
+        class = pc_nmod_arkship # pc_habitat
+        location = event_target:nmod_static_arkship_root_planet
+
+        orbit_location = yes
+        orbit_angle_offset = 225
+        orbit_distance_offset = 9.899
+
+        size = 12
+        init_effect = {
+            set_planet_flag = nomad_mod_arkship
+            prevent_anomaly = yes
+            save_event_target_as = nmod_static_arkship_target
         }
     }
 }
@@ -172,6 +184,7 @@ nmod_packup_planet = {
     nmod_save_population = yes
     nmod_save_modifiers = yes
     nmod_save_constructions = yes
+    nmod_resolve_starbase_ownership = yes
     destroy_colony = yes
     remove_planet = yes
 }
@@ -469,6 +482,12 @@ nmod_save_constructions = {
 
 # Planet scope
 nmod_save_modifiers = {
+    # Save the capital
+    # TODO: This doesn't save right. I think if you have no capital and a non capital ark is unpacked, it auto becomes capital.
+    if = { limit = { is_capital = yes }
+        event_target:nmod_arkship_target.owner = { set_custom_capital_location = event_target:nmod_arkship_target }
+        event_target:nmod_arkship_target = { set_fleet_flag = nmod_capital_ark}
+    }
     # Specialty modifiers
     if = { limit = { has_modifier = nmod_research_specialty }
         event_target:nmod_arkship_target = { set_fleet_flag = "nmod_research_specialty_flag" }
@@ -487,5 +506,49 @@ nmod_save_modifiers = {
     }
     if = { limit = { has_modifier = nmod_culture_specialty }
         event_target:nmod_arkship_target = { set_fleet_flag = "nmod_culture_specialty_flag"  }
+    }
+}
+
+# Planet Scope
+nmod_resolve_starbase_ownership = {
+    # If this is the last arkship to leave we need to tidy up
+    if = {
+        # If there's any other colonies than the one we pack up, we don't care.
+        limit = {
+            NOT = {
+                solar_system = {
+                    any_system_colony = {
+                        NOT = { is_same_value = event_target:nmod_arkship_source }
+                    }
+                }
+            }
+        }
+        # If we're squatting on someone's system, return it, otherwise delete the starbase.
+        solar_system.starbase = {
+            save_event_target_as = nmod_starbase_to_resolve
+            if = {
+                limit = {
+                    any_playable_country = {
+                        event_target:nmod_starbase_to_resolve = {
+                            has_starbase_flag = "nmod_previously_owned_by@prev"
+                        }
+                    }
+                }
+                random_playable_country = {
+                    limit = {
+                        event_target:nmod_starbase_to_resolve = {
+                            has_starbase_flag = "nmod_previously_owned_by@prev"
+                        }
+                    }
+                    event_target:nmod_starbase_to_resolve = {
+                        set_owner = prev
+                    }
+                }
+            }
+            else = {
+                # Deletes the starbase
+                fleet = { delete_fleet = this }
+            }
+        }
     }
 }

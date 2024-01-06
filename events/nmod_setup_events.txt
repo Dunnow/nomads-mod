@@ -1,0 +1,55 @@
+namespace = nmod_setup_events
+
+
+# We're going to forcibly overwrite a lot of the things vanilla does. This is because we like mod compat and I don't
+# feel like overwriting vanilla files.
+country_event = {
+    id = nmod_setup_events.0
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = { has_origin = origin_nmod_nomadic_race }
+
+    immediate = {
+        set_country_type = nomad_default
+        give_starting_resources_effect = yes
+        # Clear buildings, deposits and districts.
+        every_owned_planet = {
+            nmod_arkship_constructs_init = yes
+            nmod_set_pops_to_10 = yes
+
+            add_modifier = { modifier = nmod_industry_specialty}
+            add_modifier = { modifier = nmod_research_specialty}
+            add_modifier = { modifier = nmod_culture_specialty}
+            add_modifier = { modifier = nmod_energy_specialty}
+
+            nmod_init_ship_districts = yes
+        }
+        # Clear Stations
+        nmod_clear_starting_stations = yes
+
+        # Create Empty
+        nmod_create_blank_starting_arkship = yes
+        event_target:nmod_static_arkship_target = {
+            nmod_set_pops_to_10 = yes
+
+            add_modifier = { modifier = nmod_industry_specialty}
+            add_modifier = { modifier = nmod_culture_specialty}
+            add_modifier = { modifier = nmod_mining_specialty}
+            add_modifier = { modifier = nmod_agriculture_specialty}
+
+            nmod_init_ship_districts = yes
+        }
+        nmod_create_blank_starting_arkship = yes
+        event_target:nmod_static_arkship_target = {
+            nmod_set_pops_to_10 = yes
+
+            add_modifier = { modifier = nmod_research_specialty}
+            add_modifier = { modifier = nmod_culture_specialty}
+            add_modifier = { modifier = nmod_mining_specialty}
+            add_modifier = { modifier = nmod_agriculture_specialty}
+
+            nmod_init_ship_districts = yes
+        }
+    }
+}

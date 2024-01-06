@@ -23,6 +23,9 @@ nomad_default = {
 	can_use_invalid_technology = no
 	can_receive_envoys = yes
 	ownership_limits = default
+	has_capital = no # Test
+	#custom_starbase =
+	# By doing this we can set it so that the country has a special starbase type, then tie that starbase type to the jugg style starbase that follows us around
 
     # Apparently this can be changed in game. It might be nice to toggle this on if the last arkship is destroyed to kill the country.
     faction = {
@@ -116,14 +119,6 @@ nomad_default = {
 			}
 			energy = 10
 			minerals = 10
-		}
-		produces = {
-			trigger = {
-				is_lithoid_empire = yes
-				has_valid_civic = civic_hive_cordyceptic_drones
-			}
-			food = 5
-			minerals = -5
 		}
 	}
 
