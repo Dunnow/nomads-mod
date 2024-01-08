@@ -25,11 +25,7 @@ building_nmod_arkship_capital = {
 		category = planet_buildings_hab_capital
 		upkeep = {
 			energy = 3
-			alloys = 5
-		}
-		upkeep = {
-			trigger = { owner = { has_active_tradition = tr_domination_adopt_void } }
-			alloys = -1
+			alloys = 1
 		}
 	}
 
@@ -41,6 +37,8 @@ building_nmod_arkship_capital = {
 	inline_script = {
 		script = buildings/on_all_capital_buildings
 	}
+
+	triggered_planet_modifier = { job_nmod_captain_add = 1 }
 
 	triggered_planet_modifier = {
         potential = {

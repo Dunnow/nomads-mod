@@ -145,10 +145,16 @@ nmod_create_arkship_planet = {
         init_effect = {
             set_planet_flag = nomad_mod_arkship
 		    set_planet_flag = colony_event # This is to prevent colony events appearing
+            nmod_set_default_arkship_deposits = yes # Always present so no need to save/load
             prevent_anomaly = yes
             save_event_target_as = nmod_static_arkship_target
         }
     }
+}
+
+# These are deposits that every arkship will have
+nmod_set_default_arkship_deposits = {
+    add_deposit = nmod_central_reactor_deposit
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source

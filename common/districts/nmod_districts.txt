@@ -24,7 +24,7 @@ district_nmod_housing = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 10
+		planet_housing_add = 12
 	}
 	# TODO: This should give some jobs
 
@@ -94,7 +94,7 @@ district_nmod_science = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 3
+		planet_housing_add = 4
 	}
 
 	triggered_planet_modifier = {
@@ -147,7 +147,7 @@ district_nmod_industry = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 2
+		planet_housing_add = 4
 		job_artisan_add = 1
 		job_foundry_add = 1
 	}
@@ -258,7 +258,7 @@ district_nmod_culture = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 10
+		planet_housing_add = 4
 	}
 
 	triggered_planet_modifier = {
@@ -273,7 +273,7 @@ district_nmod_culture = {
 			}
 		}
 		modifier = {
-			job_entertainer_add = 6
+			job_entertainer_add = 2
 		}
 	}
 
@@ -289,7 +289,7 @@ district_nmod_culture = {
 			}
 		}
 		modifier = {
-			job_duelist_add = 6
+			job_duelist_add = 2
 		}
 	}
 
@@ -338,7 +338,7 @@ district_nmod_energy = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 2
+		planet_housing_add = 4
 	}
 
 	triggered_planet_modifier = {
@@ -386,7 +386,7 @@ district_nmod_mining = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 2
+		planet_housing_add = 4
 	}
 
 
@@ -450,7 +450,7 @@ district_nmod_farming = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 2
+		planet_housing_add = 4
 	}
 
 	triggered_planet_modifier = {
