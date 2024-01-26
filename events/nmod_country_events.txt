@@ -1,0 +1,79 @@
+namespace = nmod_country
+
+# Random pilgrimage event
+country_event = {
+	id = nmod_country.10
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+        random_list = {
+            80 = { } # ~1 event every 5 years, so as not to be spammy. Playtest this frequency
+            20 = {
+                random_owned_planet = {
+                    save_event_target_as = nmod_pilgrim_origin
+                    random_list = {
+                        75 = { planet_event = { id = nmod_country.11 }}
+                        25 = { planet_event = { id = nmod_country.12 }}
+                        10 = { planet_event = { id = nmod_country.13 }}
+                    }
+                }
+            }
+        }
+	}
+}
+
+# Pilgrims bring cool shit back
+planet_event = {
+    id = nmod_country.11
+    title = nmod_country.11.title
+    desc = nmod_country.11.desc
+	picture  = GFX_evt_news_room
+	location = root
+    is_triggered_only = yes
+
+    option = {
+        name = nmod_country.11.a
+        owner = {
+            add_resource = {
+                alloys = 500
+            }
+        }
+    }
+}
+
+# Pilgrims bring cool tech back
+planet_event = {
+    id = nmod_country.12
+    title = nmod_country.12.title
+    desc = nmod_country.12.desc
+	picture  = GFX_evt_news_room
+	location = root
+    is_triggered_only = yes
+
+    option = {
+        name = nmod_country.12.a
+        owner = {
+            add_random_research_option = {
+                add_progress = 0.0
+            }
+        }
+    }
+}
+
+# Pilgrims in trouble
+planet_event = {
+    id = nmod_country.13
+    title = nmod_country.13.title
+    desc = nmod_country.13.desc
+	picture  = GFX_evt_news_room
+	location = root
+    is_triggered_only = yes
+
+    option = {
+        name = nmod_country.13.a
+        random_owned_pop = {
+            kill_pop = yes
+        }
+    }
+}
