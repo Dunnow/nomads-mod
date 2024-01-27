@@ -70,6 +70,8 @@ planet_event = {
 	location = root
     is_triggered_only = yes
 
+    trigger = { count_owned_pops = { count > 1 } }
+
     option = {
         name = nmod_country.13.a
         random_owned_pop = {
