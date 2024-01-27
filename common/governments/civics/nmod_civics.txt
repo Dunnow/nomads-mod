@@ -49,3 +49,108 @@ civic_nmod_galactic_pilgrimages = {
         pop_growth_speed = -0.1
 	}
 }
+
+# Religious Migrants
+civic_nmod_stellar_faith = {
+	description = "civic_nmod_stellar_faith_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+		#authority = { NOT = { value = auth_corporate } }
+        origin = { value = origin_nmod_nomadic_race }
+	}
+	possible = {
+		civics = {
+			NOT = {
+				#value = civic_free_haven
+			}
+		}
+	}
+	random_weight = { base = @civic_default_random_weight }
+    # I don't care about ai weight right now
+	modifier = {
+	}
+}
+
+# Tiyanki Herders
+civic_nmod_tiyanki_herders = {
+	description = "civic_nmod_tiyanki_herders_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+		#authority = { NOT = { value = auth_corporate } }
+        origin = { value = origin_nmod_nomadic_race }
+	}
+	possible = {
+		civics = {
+			NOT = {
+				#value = civic_free_haven
+			}
+		}
+	}
+	random_weight = { base = @civic_default_random_weight }
+    # I don't care about ai weight right now
+	modifier = {
+	}
+}
+
+# Wandering Raiders
+civic_nmod_wandering_raiders = {
+	description = "civic_nmod_wandering_raiders_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+		#authority = { NOT = { value = auth_corporate } }
+        origin = { value = origin_nmod_nomadic_race }
+	}
+	possible = {
+		civics = {
+			NOT = {
+				#value = civic_free_haven
+			}
+		}
+	}
+	random_weight = { base = @civic_default_random_weight }
+    # I don't care about ai weight right now
+	modifier = {
+	}
+}
+
+# Celestial Caravans
+civic_nmod_celestial_caravans = {
+	description = "civic_nmod_celestial_caravans_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+		#authority = { NOT = { value = auth_corporate } }
+        origin = { value = origin_nmod_nomadic_race }
+	}
+	possible = {
+		civics = {
+			NOT = {
+				#value = civic_free_haven
+			}
+		}
+	}
+	random_weight = { base = @civic_default_random_weight }
+    # I don't care about ai weight right now
+	modifier = {
+	}
+}
+
+# Lost Homeworld (tomb world / dead)
+civic_nmod_lost_homeworld = {
+	description = "civic_nmod_lost_homeworld_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+		#authority = { NOT = { value = auth_corporate } }
+        origin = { value = origin_nmod_nomadic_race }
+	}
+	possible = {
+		civics = {
+			NOT = {
+				#value = civic_free_haven
+			}
+		}
+	}
+	random_weight = { base = @civic_default_random_weight }
+    # I don't care about ai weight right now
+	modifier = {
+	}
+}
