@@ -80,20 +80,56 @@ planet_event = {
     }
 }
 
-# Stellar Migrants
+# Stellar Migrants Gatekeeper
 planet_event = {
     id = nmod_country.20
-    title = nmod_country.20.title
-    desc = nmod_country.20.desc
+    hide_window = yes
+    is_triggered_only = yes
+
+    immediate = {
+        if = {
+            limit = {
+                nmod_has_taken_long_voyage = yes
+            }
+            event_target:nmod_static_arkship_source.owner = {
+                set_timed_country_flag = {
+                    flag = nmod_recent_long_voyage # to prevent cheesing via bypasses
+                    days = 720
+                }
+            }
+            planet_event = { id = nmod_country.21}
+        }
+        # Cleanup
+        random_system  = {
+            limit = {
+                has_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_static_arkship_source
+            }
+            remove_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_static_arkship_source
+        }
+    }
+}
+
+# Stellar Migrants
+# Reference target planet as nmod_static_arkship_target
+# Reference source fleet as nmod_static_arkship_source
+
+planet_event = {
+    id = nmod_country.21
+    title = nmod_country.21.title
+    desc = nmod_country.21.desc
 	picture  = GFX_evt_news_room
 	location = root
     is_triggered_only = yes
 
-    immediate = {
-
-    }
-
     option = {
-        name = nmod_country.20.a
+        name = nmod_country.21.a
+        event_target:nmod_static_arkship_source.owner = {
+            add_monthly_resource_mult = {
+                resource = unity
+                value = 6
+                max = 100000
+                min = 100
+            }
+        }
     }
 }

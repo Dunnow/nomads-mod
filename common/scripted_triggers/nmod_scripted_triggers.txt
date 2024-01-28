@@ -5,3 +5,21 @@ can_specialise_arkship_further = {
     # TODO: Write something more for this
     always = yes
 }
+
+# Planet scope.
+# nmod_static_arkship_source = fleet, nmod_static_arkship_target = planet
+nmod_has_taken_long_voyage = {
+    # This trigger will return false if there is no star with the appropriate flag in range, aka we have travelled far.
+    NOT = {
+        event_target:nmod_static_arkship_source.owner = {
+            has_country_flag = nmod_recent_long_voyage # to prevent cheesing via bypasses
+        }
+        closest_system = {
+            limit = {
+                has_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_static_arkship_source
+            }
+            max_steps = 10
+            use_bypasses = no
+        }
+    }
+}
