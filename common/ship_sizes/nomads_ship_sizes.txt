@@ -1,6 +1,6 @@
 # TODO: Make this less barebones. This is a tech demo version atm
 nmod_arkship = {
-	max_speed = 20#@speed_very_slow
+	max_speed = 50#@speed_very_slow
 	acceleration = 0.3
 	rotation_speed = 0.2
 	max_hitpoints = 100#@colony_hp
