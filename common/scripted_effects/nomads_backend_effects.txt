@@ -15,6 +15,23 @@ nmod_run_misc_unpack_effects = {
     }
 }
 
+# Planet scope.
+# Reference source planet as nmod_arkship_source
+# Reference target fleet as nmod_arkship_target
+nmod_run_misc_packup_effects = {
+    # Save location stellar pilgrims
+    if = {
+        limit = {
+            owner = {
+                has_valid_civic = civic_nmod_stellar_migrants
+            }
+        }
+        solar_system = {
+            set_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_arkship_target
+        }
+    }
+}
+
 # Fleet scope. Second Step
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
@@ -209,6 +226,7 @@ nmod_packup_planet = {
     nmod_save_population = yes
     nmod_save_modifiers = yes
     nmod_save_constructions = yes
+    nmod_run_misc_packup_effects = yes
     nmod_resolve_starbase_ownership = yes
     destroy_colony = yes
     remove_planet = yes

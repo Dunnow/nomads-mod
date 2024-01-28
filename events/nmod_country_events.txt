@@ -95,8 +95,5 @@ planet_event = {
 
     option = {
         name = nmod_country.20.a
-        random_owned_pop = {
-            kill_pop = yes
-        }
     }
 }
