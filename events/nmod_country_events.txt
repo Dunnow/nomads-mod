@@ -79,3 +79,24 @@ planet_event = {
         }
     }
 }
+
+# Stellar Migrants
+planet_event = {
+    id = nmod_country.20
+    title = nmod_country.20.title
+    desc = nmod_country.20.desc
+	picture  = GFX_evt_news_room
+	location = root
+    is_triggered_only = yes
+
+    immediate = {
+
+    }
+
+    option = {
+        name = nmod_country.20.a
+        random_owned_pop = {
+            kill_pop = yes
+        }
+    }
+}

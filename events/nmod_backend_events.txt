@@ -1,5 +1,6 @@
 namespace = nmod_backend
 
+# Runs via on action when ship is parked
 planet_event = {
     id = nmod_backend.0
     hide_window = yes

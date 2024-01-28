@@ -1,3 +1,20 @@
+# Fleet scope.
+# Reference target planet as nmod_static_arkship_target
+# Reference source fleet as nmod_static_arkship_source
+nmod_run_misc_unpack_effects = {
+    # Check for stellar pilgrims
+    if = {
+        limit = {
+            owner = {
+                has_valid_civic = civic_nmod_stellar_migrants
+            }
+        }
+        event_target:nmod_static_arkship_target = {
+            planet_event = { id = nmod_country.20}
+        }
+    }
+}
+
 # Fleet scope. Second Step
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
@@ -44,6 +61,7 @@ nmod_unpack_planet = {
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_constructions = yes
+    nmod_run_misc_unpack_effects = yes
     delete_fleet  = {
         target = event_target:nmod_static_arkship_source
         kill_leader = no

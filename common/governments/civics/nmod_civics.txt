@@ -51,8 +51,8 @@ civic_nmod_galactic_pilgrimages = {
 }
 
 # Religious Migrants
-civic_nmod_stellar_faith = {
-	description = "civic_nmod_stellar_faith_effects"
+civic_nmod_stellar_migrants = {
+	description = "civic_nmod_stellar_migrants_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
 		#authority = { NOT = { value = auth_corporate } }
