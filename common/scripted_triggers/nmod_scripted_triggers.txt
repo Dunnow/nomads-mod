@@ -10,7 +10,7 @@ can_specialise_arkship_further = {
 # nmod_static_arkship_source = fleet, nmod_static_arkship_target = planet
 nmod_has_taken_long_voyage = {
     # This trigger will return false if there is no star with the appropriate flag in range, aka we have travelled far.
-    NOT = {
+    NOR = {
         event_target:nmod_static_arkship_source.owner = {
             has_country_flag = nmod_recent_long_voyage # to prevent cheesing via bypasses
         }
