@@ -589,6 +589,7 @@ nmod_resolve_starbase_ownership = {
     # If this is the last arkship to leave we need to tidy up
     if = {
         # If there's any other colonies than the one we pack up, we don't care.
+        # This assumes that no other empires have a colony in the system
         limit = {
             NOT = {
                 solar_system = {
@@ -599,7 +600,6 @@ nmod_resolve_starbase_ownership = {
             }
         }
         # If we're squatting on someone's system, return it, otherwise delete the starbase.
-        # TODO: Ownership transfer doesnt work right, fix it
         solar_system.starbase = {
             save_event_target_as = nmod_starbase_to_resolve
             if = {

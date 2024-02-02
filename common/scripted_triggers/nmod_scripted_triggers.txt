@@ -6,6 +6,29 @@ can_specialise_arkship_further = {
     always = yes
 }
 
+# Any system object scope
+nmod_can_park_ship_in_system = {
+    NOR = {
+        # No if it has a non nomad colony. (This is a hack because we can't get to the fleet country)
+        solar_system = {
+            count_system_colony= {
+                limit = { NOT = { owner = { is_nomad_empire = yes }  } }
+                count > 0
+            }
+        }
+        #custom_tooltip_fail = { text = nmod_cant_settle_colonised_system }
+
+        # No if it has a starbase
+        solar_system = {
+            exists = starbase # is this needed?
+            starbase = {
+                has_starbase_size > starbase_outpost # We can only yoink outposts
+            }
+        }
+        #custom_tooltip_fail = { text = nmod_cant_settle_starbase_system }
+    }
+}
+
 # Planet scope.
 # nmod_static_arkship_source = fleet, nmod_static_arkship_target = planet
 nmod_has_taken_long_voyage = {

@@ -19,7 +19,7 @@ utility_component_template = {
 
 	# Planet Scope
 	scripted_action_possible = {
-		always = yes
+		nmod_can_park_ship_in_system = yes
 	}
 
 	# Fleet scope
