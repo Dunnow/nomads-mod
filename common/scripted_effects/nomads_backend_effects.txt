@@ -630,3 +630,48 @@ nmod_resolve_starbase_ownership = {
         }
     }
 }
+
+# System scope
+nmod_save_system_resource_production = {
+    every_system_planet = {
+        limit = {
+            NOT = { is_colony = yes }
+        }
+        # This may be performance intensive. It's an infrequent trigger so should hopefully be manageable
+        nmod_save_planet_resource_production = { RESOURCE = energy }
+        nmod_save_planet_resource_production = { RESOURCE = minerals }
+        nmod_save_planet_resource_production = { RESOURCE = food }
+        nmod_save_planet_resource_production = { RESOURCE = alloys }
+        nmod_save_planet_resource_production = { RESOURCE = consumer_goods }
+        nmod_save_planet_resource_production = { RESOURCE = physics_research }
+        nmod_save_planet_resource_production = { RESOURCE = society_research }
+        nmod_save_planet_resource_production = { RESOURCE = engineering_research }
+    }
+}
+
+nmod_save_planet_resource_production = {
+    if = {
+        limit = {
+            has_resource = $RESOURCE$
+        }
+        set_variable = {
+            which = nmod_counter
+            value = 5
+        }
+        if = {
+            limit = {
+                planet_resource_compare = {
+                    resource = $RESOURCE$
+                    value = 5#nmod_counter
+                    type = produces
+                }
+            }
+            set_planet_flag = nmod_test_flag
+            #set_variable = {
+            #    which = nmod_planet_produces_$RESOURCE$
+            #    value = 5#nmod_counter
+            #}
+        }
+        #clear_variable = nmod_counter
+    }
+}
