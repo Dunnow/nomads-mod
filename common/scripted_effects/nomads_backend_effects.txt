@@ -630,3 +630,69 @@ nmod_resolve_starbase_ownership = {
         }
     }
 }
+
+# Planet Scope
+nmod_deploy_mining_stations_across_system = {
+    solar_system = {
+        every_system_planet = {
+            limit = {
+                OR = {
+                    has_mining_station = no
+                    has_research_station = no
+                }
+            }
+            # Strat resources are deliberately excluded
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = energy }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = minerals }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = food }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = alloys }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = consumer_goods }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = physics_research }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = society_research }
+            nmod_deploy_mining_stations_over_planet = { RESOURCE = engineering_research }
+        }
+    }
+}
+
+# Planet Scope
+nmod_deploy_mining_stations_over_planet = {
+    if = {
+        limit = {
+            AND = {
+                has_resource = $RESOURCE$
+                owner = { can_buy_on_market = $RESOURCE$ } # Proxy for checking if they have the tech
+                # We double check this trigger so we aren't double building stations if there are multiple resources.
+                OR = {
+                    has_mining_station = no
+                    has_research_station = no
+                }
+            }
+
+        }
+        # Research station
+        if = {
+            limit = {
+                OR = {
+                    $RESOURCE$ = physics_research
+                    $RESOURCE$ = society_research
+                    $RESOURCE$ = engineering_research
+                }
+            }
+            create_research_station = {
+                owner = this.owner
+            }
+            research_station = {
+                set_fleet_flag = nmod_temporary_station
+            }
+        }
+        # Base case is mining station
+        else = {
+            create_mining_station = {
+                owner = this.owner
+            }
+            mining_station = {
+                set_fleet_flag = nmod_temporary_station
+            }
+        }
+    }
+}
