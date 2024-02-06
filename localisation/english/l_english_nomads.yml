@@ -6,14 +6,57 @@
  nmod_agriculture_specialty: "TODO Agriculture"
  nmod_research_specialty: "TODO Research"
  nmod_culture_specialty: "TODO Culture"
-
+ 
+ # Deposit Loc
+ nmod_central_reactor_deposit: "Central Reactor"
+ nmod_central_reactor_deposit_desc: "TODO"
+ nmod_cargo_bay_deposit: "Cargo Bay"
+ nmod_cargo_bay_deposit_desc: "TODO"
+ 
  # Planet loc
  pc_nmod_arkship: "Arkship"
-
-# Ship loc
+ 
+ # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
-
-# Origin Loc
+ 
+ # Building Loc
+ building_nmod_arkship_capital: "Arkship Bridge"
+ building_nmod_arkship_capital_desc: "TODO"
+ 
+ # Origin Loc
  origin_nmod_nomadic_race: "Nomadic Race"
  origin_nmod_nomadic_race_desc: "TODO Desc"
  origin_nmod_nomadic_race_effect: "TODO Effects"
+ 
+ # Civics Loc
+ civic_nmod_adept_engineers: "Adept Engineers"
+ civic_nmod_adept_engineers_desc: "TODO"
+ civic_nmod_adept_engineers_effects: "TODO"
+ civic_nmod_galactic_pilgrimages: "Galactic Pilgrimages"
+ civic_nmod_galactic_pilgrimages_desc: "TODO"
+ civic_nmod_galactic_pilgrimages_effects: "TODO"
+ civic_nmod_stellar_migrants: "Stellar Migrants"
+ civic_nmod_stellar_migrants_desc: "TODO"
+ civic_nmod_stellar_migrants_effects: "TODO"
+ civic_nmod_tiyanki_herders: "Tiyanki Herders"
+ civic_nmod_tiyanki_herders_desc: "TODO"
+ civic_nmod_tiyanki_herders_effects: "TODO"
+ civic_nmod_wandering_raiders: "Wandering Raiders"
+ civic_nmod_wandering_raiders_desc: "TODO"
+ civic_nmod_wandering_raiders_effects: "TODO"
+ civic_nmod_celestial_caravans: "Celestial Caravans"
+ civic_nmod_celestial_caravans_desc: "TODO"
+ civic_nmod_celestial_caravans_effects: "TODO"
+ civic_nmod_lost_homeworld: "Lost Homeworld"
+ civic_nmod_lost_homeworld_desc: "TODO"
+ civic_nmod_lost_homeworld_effects: "TODO"
+ 
+ # Jobs Loc
+ job_nmod_captain: "Captain"
+ job_nmod_captain_desc: "TODO"
+ mod_job_nmod_captain_add: "TODO"
+ 
+ # TODO: Make reactor engineers a ruler class so we can have regular engineers as a specialist
+ job_nmod_reactor_engineer: "Chief Engineer"
+ job_nmod_reactor_engineer_desc: "TODO"
+ mod_job_nmod_reactor_engineer_add: "TODO"
