@@ -44,24 +44,3 @@ decision_nmod_specialise_arkship = {
 		weight = 1
 	}
 }
-
-
-decision_nmod_deploy_mining_stations = {
-	owned_planets_only = yes
-	icon = "decision_federation_fleet"
-	enactment_time = 180
-
-	potential = {
-		has_planet_flag = nomad_mod_arkship
-	}
-
-	effect = {
-		hidden_effect = {
-		}
-		custom_tooltip = nmod_deploy_mining_stations_tt
-	}
-
-	ai_weight = {
-		weight = 1
-	}
-}
