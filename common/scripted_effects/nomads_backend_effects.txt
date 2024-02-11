@@ -19,7 +19,7 @@ nmod_run_misc_unpack_effects = {
 # Reference source planet as nmod_arkship_source
 # Reference target fleet as nmod_arkship_target
 nmod_run_misc_packup_effects = {
-    # Save location stellar pilgrims
+    # Save location stellar pilgrims (tracked per arkship)
     if = {
         limit = {
             owner = {
@@ -599,6 +599,8 @@ nmod_resolve_starbase_ownership = {
                 }
             }
         }
+        # Remove any relevant flags
+        solar_system = { remove_star_flag = nmod_increased_extraction }
         # If we're squatting on someone's system, return it, otherwise delete the starbase.
         solar_system.starbase = {
             save_event_target_as = nmod_starbase_to_resolve
