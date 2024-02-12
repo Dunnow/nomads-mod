@@ -12,7 +12,7 @@ nmod_can_park_ship_in_system = {
         # No if it has a non nomad colony. (This is a hack because we can't get to the fleet country)
         solar_system = {
             count_system_colony= {
-                limit = { NOT = { owner = { is_nomad_empire = yes }  } }
+                limit = { owner = { is_nomad_empire = no } }
                 count > 0
             }
         }
@@ -22,6 +22,7 @@ nmod_can_park_ship_in_system = {
         solar_system = {
             exists = starbase # is this needed?
             starbase = {
+                owner = { is_nomad_empire = no }
                 has_starbase_size > starbase_outpost # We can only yoink outposts
             }
         }
