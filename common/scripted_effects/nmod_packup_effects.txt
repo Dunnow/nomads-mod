@@ -185,6 +185,12 @@ nmod_save_modifiers = {
 
 # Planet scope
 nmod_save_constructions = {
+    fire_on_action = {
+        on_action = nmod_on_action_save_constructions
+        scopes = { from = this fromfrom = event_target:nmod_arkship_target }
+    }
+
+    # In the future I'd like this to be run by an on action event as well.
     # Districts
     set_variable = {which = nmod_housing_district_count value = 0}
     export_trigger_value_to_variable = {
