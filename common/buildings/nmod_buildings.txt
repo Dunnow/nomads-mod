@@ -50,7 +50,7 @@ building_nmod_arkship_capital = {
     }
 
 	triggered_planet_modifier = {
-		modifier = { planet_max_buildings_add = -100 }
+		modifier = { planet_max_buildings_add = 100 }
 	}
 
 	triggered_planet_modifier = {
