@@ -238,8 +238,19 @@ nmod_load_modifiers = {
     }
 }
 
-# Fleet scope, points to planet
+# Fleet scope, points to planet (this seems to be planet scope, need to investigate)
 nmod_load_constructions = {
+    # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
+    remove_all_buildings = yes
+    add_building = building_nmod_arkship_capital
+
+    event_target:nmod_static_arkship_source = {
+        fire_on_action = {
+            on_action = nmod_on_action_load_constructions
+            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_static_arkship_target }
+        }
+    }
+
     event_target:nmod_static_arkship_target = {
         # Districts
         while = {
@@ -270,9 +281,6 @@ nmod_load_constructions = {
             count = event_target:nmod_static_arkship_source.nmod_culture_district_count
             add_district = district_nmod_culture
         }
-        # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
-        remove_all_buildings = yes
-        add_building = building_nmod_arkship_capital
     }
 }
 
