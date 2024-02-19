@@ -2,3 +2,4 @@
 *.xml
 .idea/vcs.xml
 get_building_effect.py
+building_names.txt
