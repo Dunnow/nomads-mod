@@ -1,0 +1,27 @@
+# Planet scope. Single Building
+# $BUILDING$ = building name, $TARGET$ = arkship fleet
+nmod_save_building_count = {
+    $TARGET$ = {
+        if = {
+            limit = {
+                prev = { has_building = $BUILDING$ }
+            }
+            set_variable = {
+                which = nmod_building_count_$BUILDING$
+                amount = 0
+            }
+            while = {
+                limit = {
+                    prev = {
+                        has_building = $BUILDING$
+                    }
+                }
+                change_variable = {
+                    which = nmod_building_count_$BUILDING$
+                    value = 1
+                }
+                remove_building = $BUILDING$
+            }
+        }
+    }
+}
