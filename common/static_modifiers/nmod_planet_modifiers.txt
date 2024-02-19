@@ -28,3 +28,8 @@ nmod_culture_specialty = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
 	icon_frame = 1
 }
+nmod_increased_extraction_modifier = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon_frame = 1
+}
