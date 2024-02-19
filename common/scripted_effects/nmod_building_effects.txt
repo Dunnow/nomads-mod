@@ -20,7 +20,7 @@ nmod_save_building_count = {
                     which = nmod_building_count_$BUILDING$
                     value = 1
                 }
-                remove_building = $BUILDING$
+                prev = { remove_building = $BUILDING$ }
             }
         }
     }
