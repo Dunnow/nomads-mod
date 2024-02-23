@@ -20,3 +20,13 @@ on_yearly_pulse_country = {
 		nmod_country.10 # Pilgrimage event controller
 	}
 }
+nmod_on_action_save_constructions = {
+	events = {
+		nmod_backend.30
+	}
+}
+nmod_on_action_load_constructions = {
+	events = {
+		nmod_backend.40
+	}
+}
