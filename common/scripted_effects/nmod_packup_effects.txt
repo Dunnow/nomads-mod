@@ -189,64 +189,6 @@ nmod_save_constructions = {
         on_action = nmod_on_action_save_constructions
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
     }
-
-    # In the future I'd like this to be run by an on action event as well.
-    # Districts
-    set_variable = {which = nmod_housing_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_housing }
-        variable = nmod_housing_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_housing_district_count value = prev.nmod_housing_district_count}}
-
-    set_variable = {which = nmod_science_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_science }
-        variable = nmod_science_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_science_district_count value = prev.nmod_science_district_count}}
-
-    set_variable = {which = nmod_industry_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_industry }
-        variable = nmod_industry_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_industry_district_count value = prev.nmod_industry_district_count}}
-
-    set_variable = {which = nmod_energy_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_energy }
-        variable = nmod_energy_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_energy_district_count value = prev.nmod_energy_district_count}}
-
-    set_variable = {which = nmod_mining_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_mining }
-        variable = nmod_mining_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_mining_district_count value = prev.nmod_mining_district_count}}
-
-    set_variable = {which = nmod_farming_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_farming }
-        variable = nmod_farming_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_farming_district_count value = prev.nmod_farming_district_count}}
-
-    set_variable = {which = nmod_culture_district_count value = 0}
-    export_trigger_value_to_variable = {
-        trigger = num_districts
-        parameters = { type  = district_nmod_culture }
-        variable = nmod_culture_district_count
-    }
-    event_target:nmod_arkship_target = { set_variable = { which = nmod_culture_district_count value = prev.nmod_culture_district_count}}
 }
 
 # Planet scope.

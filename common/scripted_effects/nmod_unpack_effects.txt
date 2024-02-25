@@ -242,44 +242,11 @@ nmod_load_modifiers = {
 nmod_load_constructions = {
     # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
     remove_all_buildings = yes
-    add_building = building_nmod_arkship_capital
 
     event_target:nmod_static_arkship_source = {
         fire_on_action = {
             on_action = nmod_on_action_load_constructions
             scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_static_arkship_target }
-        }
-    }
-
-    event_target:nmod_static_arkship_target = {
-        # Districts
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_housing_district_count
-            add_district = district_nmod_housing
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_science_district_count
-            add_district = district_nmod_science
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_industry_district_count
-            add_district = district_nmod_industry
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_energy_district_count
-            add_district = district_nmod_energy
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_mining_district_count
-            add_district = district_nmod_mining
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_farming_district_count
-            add_district = district_nmod_farming
-        }
-        while = {
-            count = event_target:nmod_static_arkship_source.nmod_culture_district_count
-            add_district = district_nmod_culture
         }
     }
 }

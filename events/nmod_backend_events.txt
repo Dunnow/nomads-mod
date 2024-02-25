@@ -327,7 +327,7 @@ planet_event = {
 # from = arkship fleet
 # fromfrom = target planet
 fleet_event = {
-    id = nmod_backend.40
+    id = nmod_backend.31
     hide_window = yes
     is_triggered_only = yes
 
@@ -548,5 +548,41 @@ fleet_event = {
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_3 }
 
 	}
+}
 
+# Save districts on planet when packup happens.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.40
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_housing }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_science }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_industry }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_energy }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
+		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
+	}
+}
+# Load buildings on planet when unpack happens.
+# from = arkship fleet
+# fromfrom = target planet
+fleet_event = {
+    id = nmod_backend.41
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_housing }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_science }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_industry }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_energy }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
+		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
+	}
 }

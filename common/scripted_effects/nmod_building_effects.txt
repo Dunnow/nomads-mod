@@ -41,3 +41,47 @@ nmod_load_building_count = {
         }
     }
 }
+
+# Planet scope. Single district type
+# DISTRICT = district name, TARGET = arkship fleet
+nmod_save_district_count = {
+    $TARGET$ = {
+        if = {
+            limit = {
+                prev = { has_district = $DISTRICT$ }
+            }
+            set_variable = {
+                which = nmod_district_count_$DISTRICT$
+                value  = 0
+            }
+            while = {
+                limit = {
+                    prev = {
+                        has_district = $DISTRICT$
+                    }
+                }
+                change_variable = {
+                    which = nmod_district_count_$DISTRICT$
+                    value = 1
+                }
+                prev = { remove_district = $DISTRICT$ }
+            }
+        }
+    }
+}
+
+# Fleet scope. Single Building type
+# BUILDING = building name, TARGET = planet
+nmod_load_district_count = {
+    if = {
+        limit = {
+            is_variable_set = nmod_district_count_$DISTRICT$
+        }
+        while = {
+            count = nmod_district_count_$DISTRICT$
+            $TARGET$ = {
+                add_district = $DISTRICT$
+            }
+        }
+    }
+}
