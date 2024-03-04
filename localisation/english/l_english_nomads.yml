@@ -30,7 +30,23 @@
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"
  building_nmod_arkship_capital_desc: "TODO"
- 
+
+ # District Loc
+ district_nmod_housing: "TODO"
+ district_nmod_housing_desc: "TODO"
+ district_nmod_science: "TODO"
+ district_nmod_science_desc: "TODO"
+ district_nmod_industry: "TODO"
+ district_nmod_industry_desc: "TODO"
+ district_nmod_culture: "TODO"
+ district_nmod_culture_desc: "TODO"
+ district_nmod_energy: "TODO"
+ district_nmod_energy_desc: "TODO"
+ district_nmod_mining: "TODO"
+ district_nmod_mining_desc: "TODO"
+ district_nmod_farming: "TODO"
+ district_nmod_farming_desc: "TODO"
+
  # Origin Loc
  origin_nmod_nomadic_race: "Nomadic Race"
  origin_nmod_nomadic_race_desc: "TODO Desc"
