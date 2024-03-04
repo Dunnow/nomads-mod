@@ -72,7 +72,7 @@ nmod_mobile_shipyard = {
 	max_hitpoints = 100#@colony_hp
 	modifier = {
 		ship_evasion_add = 0#@colony_evasion
-		starbase_shipyard_capacity_add = 2
+		starbase_shipyard_capacity_add = 1
 	}
 	# TODO: somethings fucked up with the entities and I need to fix it
 	entity = "nmod_arkship_ship_entity"
