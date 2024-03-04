@@ -6,6 +6,13 @@
  nmod_agriculture_specialty: "TODO Agriculture"
  nmod_research_specialty: "TODO Research"
  nmod_culture_specialty: "TODO Culture"
+
+ # Tooltips
+ nmod_too_many_specialties: "TODO"
+ nmod_embark_ship_tt: "TODO"
+ nmod_specialise_ship_tt: "TODO"
+ nmod_increase_extraction_tt: "TODO"
+ nmod_decrease_extraction_tt: "TODO"
  
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"
@@ -18,7 +25,8 @@
  
  # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
- 
+ nmod_arkship_plural: "$pc_nmod_arkship$s"
+
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"
  building_nmod_arkship_capital_desc: "TODO"
