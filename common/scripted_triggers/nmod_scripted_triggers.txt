@@ -1,5 +1,10 @@
 is_nomad_empire = {
-    is_country_type = nomad_default
+    OR = {
+        is_country_type = nomad_default
+        has_origin = origin_nmod_nomadic_race
+        # Generic way to set it
+        has_country_flag = nmod_nomad_country
+    }
 }
 can_specialise_arkship_further = {
     # TODO: Write something more for this
