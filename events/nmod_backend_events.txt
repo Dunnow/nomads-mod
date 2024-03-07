@@ -586,3 +586,52 @@ fleet_event = {
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
 	}
 }
+
+# Run misc effects on planet when packup happens.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.50
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		# Variant of default country that doesn't die with no colonies.
+		owner = {
+			if = {
+				limit = { num_owned_planets = 1 }
+				nmod_set_country_type = { COUNTRY_TYPE = nomad_default }
+			}
+		}
+	}
+}
+
+# Run misc effects on arkship when unpack happens.
+# from = arkship fleet
+# fromfrom = target planet
+fleet_event = {
+    id = nmod_backend.51
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		# Reset to a normal empire.
+		owner = {
+			if = {
+				limit = { num_owned_planets = 1 }
+				nmod_set_country_type = { COUNTRY_TYPE = default }
+			}
+		}
+		# Check for stellar pilgrims
+		if = {
+			limit = {
+				owner = {
+					has_valid_civic = civic_nmod_stellar_migrants
+				}
+			}
+			event_target:nmod_static_arkship_target = {
+				planet_event = { id = nmod_country.20}
+			}
+		}
+	}
+}

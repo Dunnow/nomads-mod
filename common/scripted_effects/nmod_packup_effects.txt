@@ -7,6 +7,10 @@ nmod_packup_planet = {
     nmod_save_constructions = yes
     nmod_run_misc_packup_effects = yes
     nmod_resolve_starbase_ownership = yes
+    fire_on_action = {
+        on_action = nmod_on_action_misc_packup_effects
+        scopes = { from = this fromfrom = event_target:nmod_arkship_target }
+    }
     destroy_colony = yes
     remove_planet = yes
 }
