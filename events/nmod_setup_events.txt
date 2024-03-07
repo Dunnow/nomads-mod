@@ -11,8 +11,6 @@ country_event = {
     trigger = { has_origin = origin_nmod_nomadic_race }
 
     immediate = {
-        set_country_type = nomad_default
-        give_starting_resources_effect = yes
         # Clear buildings, deposits and districts.
         every_owned_planet = {
             nmod_arkship_constructs_init = yes
