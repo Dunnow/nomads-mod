@@ -161,9 +161,13 @@ nmod_increment_pop_count_variable = {
 # Planet scope
 nmod_save_modifiers = {
     # Save the capital
-    # TODO: This doesn't save right. I think if you have no capital and a non capital ark is unpacked, it auto becomes capital.
-    if = { limit = { is_capital = yes }
-        event_target:nmod_arkship_target.owner = { set_custom_capital_location = event_target:nmod_arkship_target }
+    if = {
+        limit = {
+            AND = {
+                is_capital = yes
+                NOT = { owner = { any_owned_fleet = { has_fleet_flag = nmod_capital_ark }}}
+            }
+        }
         event_target:nmod_arkship_target = { set_fleet_flag = nmod_capital_ark}
     }
     # Specialty modifiers
