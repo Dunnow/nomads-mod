@@ -14,3 +14,80 @@ nmod_spawn_mobile_shipyard = {
         }
     }
 }
+
+# Country scope, sets the country to be a nomad_default type country
+# This effect is three scripted effects deep, so be conscious of where it's used as stellaris only supports 5 levels.
+nmod_set_country_type = {
+    nmod_encode_all_resources = yes
+    set_country_type = $COUNTRY_TYPE$
+    nmod_decode_all_resources = yes
+}
+
+nmod_encode_all_resources = {
+    # All vanilla resources as of 3.11.1
+    nmod_encode_resource = { RESOURCE = energy }
+    nmod_encode_resource = { RESOURCE = minerals }
+    nmod_encode_resource = { RESOURCE = food }
+    nmod_encode_resource = { RESOURCE = physics_research }
+    nmod_encode_resource = { RESOURCE = society_research }
+    nmod_encode_resource = { RESOURCE = engineering_research }
+    nmod_encode_resource = { RESOURCE = influence }
+    nmod_encode_resource = { RESOURCE = unity }
+    nmod_encode_resource = { RESOURCE = consumer_goods }
+    nmod_encode_resource = { RESOURCE = alloys }
+    nmod_encode_resource = { RESOURCE = volatile_motes }
+    nmod_encode_resource = { RESOURCE = exotic_gases }
+    nmod_encode_resource = { RESOURCE = rare_crystals }
+    nmod_encode_resource = { RESOURCE = sr_living_metal }
+    nmod_encode_resource = { RESOURCE = sr_zro }
+    nmod_encode_resource = { RESOURCE = sr_dark_matter }
+    nmod_encode_resource = { RESOURCE = nanites }
+    nmod_encode_resource = { RESOURCE = minor_artifacts }
+    nmod_encode_resource = { RESOURCE = astral_threads }
+    nmod_encode_resource = { RESOURCE = menace }
+}
+
+# Encode an individual amount of resources
+nmod_encode_resource = {
+    export_resource_stockpile_to_variable = {
+        resource = $RESOURCE$ variable = nmod_country_stockpile_$RESOURCE$
+    }
+}
+
+nmod_decode_all_resources = {
+    # All vanilla resources as of 3.11.1
+    nmod_decode_resource = { RESOURCE = energy }
+    nmod_decode_resource = { RESOURCE = minerals }
+    nmod_decode_resource = { RESOURCE = food }
+    nmod_decode_resource = { RESOURCE = physics_research }
+    nmod_decode_resource = { RESOURCE = society_research }
+    nmod_decode_resource = { RESOURCE = engineering_research }
+    nmod_decode_resource = { RESOURCE = influence }
+    nmod_decode_resource = { RESOURCE = unity }
+    nmod_decode_resource = { RESOURCE = consumer_goods }
+    nmod_decode_resource = { RESOURCE = alloys }
+    nmod_decode_resource = { RESOURCE = volatile_motes }
+    nmod_decode_resource = { RESOURCE = exotic_gases }
+    nmod_decode_resource = { RESOURCE = rare_crystals }
+    nmod_decode_resource = { RESOURCE = sr_living_metal }
+    nmod_decode_resource = { RESOURCE = sr_zro }
+    nmod_decode_resource = { RESOURCE = sr_dark_matter }
+    nmod_decode_resource = { RESOURCE = nanites }
+    nmod_decode_resource = { RESOURCE = minor_artifacts }
+    nmod_decode_resource = { RESOURCE = astral_threads }
+    nmod_decode_resource = { RESOURCE = menace }
+}
+
+# Decode an individual amount of resources
+nmod_decode_resource = {
+    if = {
+        limit = {
+            check_variable = { which = nmod_country_stockpile_$RESOURCE$ value > 0 }
+        }
+        add_resource = {
+            $RESOURCE$ = 1
+            mult = nmod_country_stockpile_$RESOURCE$
+        }
+    }
+    clear_variable = nmod_country_stockpile_$RESOURCE$
+}
