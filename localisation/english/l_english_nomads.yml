@@ -7,6 +7,10 @@
  nmod_research_specialty: "TODO Research"
  nmod_culture_specialty: "TODO Culture"
 
+ # Personality Loc
+ personality_nmod_nomad_default_personality: "Voidborne Nomads"
+ personality_nmod_nomad_default_personality_desc: "This race dwells exclusively amongst the stars. Rarely remaining one place for long, they navigate the galaxy aboard vast ark ships that contain the majority of their civilization."
+
  # Tooltips
  nmod_too_many_specialties: "TODO"
  nmod_embark_ship_tt: "TODO"
@@ -26,6 +30,8 @@
  # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
  nmod_arkship_plural: "$pc_nmod_arkship$s"
+ nmod_mobile_shipyard: "Mobile Shipyard"
+ nmod_mobile_shipyard_plural: "$nmod_mobile_shipyard$s"
 
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"
