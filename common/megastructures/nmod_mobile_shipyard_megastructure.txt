@@ -59,8 +59,8 @@ nmod_mobile_shipyard_construction_site = {
 				}
 			}
 			custom_tooltip = {
-				fail_text = "nmod_cant_build_on_star"
-				NOT = { is_star = yes }
+				fail_text = "requires_not_star"
+				is_star = no
 			}
 			custom_tooltip = {
 				fail_text = "requires_no_anomaly"
