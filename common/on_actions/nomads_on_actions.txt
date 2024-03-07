@@ -32,3 +32,13 @@ nmod_on_action_load_constructions = {
 		nmod_backend.41# Decode districts
 	}
 }
+nmod_on_action_misc_packup_effects = {
+	events = {
+		nmod_backend.50 # Run misc packup
+	}
+}
+nmod_on_action_misc_unpack_effects = {
+	events = {
+		nmod_backend.51 # Run misc unpack
+	}
+}
