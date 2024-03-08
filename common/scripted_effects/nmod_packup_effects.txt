@@ -2,15 +2,14 @@
 nmod_packup_planet = {
     save_event_target_as = nmod_arkship_source
     nmod_create_arkship = yes
-    nmod_save_population = yes
-    nmod_save_modifiers = yes
-    nmod_save_constructions = yes
-    nmod_run_misc_packup_effects = yes
-    nmod_resolve_starbase_ownership = yes
     fire_on_action = {
         on_action = nmod_on_action_misc_packup_effects
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
     }
+    nmod_save_population = yes
+    nmod_save_modifiers = yes
+    nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
+    nmod_resolve_starbase_ownership = yes
     destroy_colony = yes
     remove_planet = yes
 }
@@ -196,23 +195,6 @@ nmod_save_constructions = {
     fire_on_action = {
         on_action = nmod_on_action_save_constructions
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
-    }
-}
-
-# Planet scope.
-# Reference source planet as nmod_arkship_source
-# Reference target fleet as nmod_arkship_target
-nmod_run_misc_packup_effects = {
-    # Save location stellar pilgrims (tracked per arkship)
-    if = {
-        limit = {
-            owner = {
-                has_valid_civic = civic_nmod_stellar_migrants
-            }
-        }
-        solar_system = {
-            set_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_arkship_target
-        }
     }
 }
 

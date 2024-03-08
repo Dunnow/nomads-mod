@@ -629,9 +629,23 @@ fleet_event = {
 					has_valid_civic = civic_nmod_stellar_migrants
 				}
 			}
-			event_target:nmod_static_arkship_target = {
+			from = {
 				planet_event = { id = nmod_country.20}
 			}
 		}
+	}
+}
+
+# Encode resource income on arkship when packup happens.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.52
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		# Encodes the variables onto the ark fleet
+		nmod_encode_all_resource_incomes = { TARGET = fromfrom}
 	}
 }

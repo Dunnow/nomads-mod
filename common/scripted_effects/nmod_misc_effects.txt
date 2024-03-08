@@ -91,3 +91,56 @@ nmod_decode_resource = {
     }
     clear_variable = nmod_country_stockpile_$RESOURCE$
 }
+
+# Wrapper for the encoding.
+nmod_encode_all_resource_incomes = {
+    $TARGET$ = {
+        save_event_target_as = nmod_arkship_target_to_save_resource_income_to
+    }
+    nmod_encode_resource_income = { RESOURCE = energy }
+    nmod_encode_resource_income = { RESOURCE = minerals }
+    nmod_encode_resource_income = { RESOURCE = food }
+    nmod_encode_resource_income = { RESOURCE = physics_research }
+    nmod_encode_resource_income = { RESOURCE = society_research }
+    nmod_encode_resource_income = { RESOURCE = engineering_research }
+    nmod_encode_resource_income = { RESOURCE = influence }
+    nmod_encode_resource_income = { RESOURCE = unity }
+    nmod_encode_resource_income = { RESOURCE = consumer_goods }
+    nmod_encode_resource_income = { RESOURCE = alloys }
+    nmod_encode_resource_income = { RESOURCE = volatile_motes }
+    nmod_encode_resource_income = { RESOURCE = exotic_gases }
+    nmod_encode_resource_income = { RESOURCE = rare_crystals }
+    nmod_encode_resource_income = { RESOURCE = sr_living_metal }
+    nmod_encode_resource_income = { RESOURCE = sr_zro }
+    nmod_encode_resource_income = { RESOURCE = sr_dark_matter }
+    nmod_encode_resource_income = { RESOURCE = nanites }
+    nmod_encode_resource_income = { RESOURCE = minor_artifacts }
+    nmod_encode_resource_income = { RESOURCE = astral_threads }
+    nmod_encode_resource_income = { RESOURCE = menace }
+}
+
+# Encode an individual resource income and upkeep. May be performance intensive
+nmod_encode_resource_income = {
+    export_trigger_value_to_variable = {
+        trigger = planet_resource_compare
+        parameters = { resource = $RESOURCE$ type = balance}
+        variable = nmod_resource_balance_$RESOURCE$
+    }
+    # Cleanup. We only copy the non zero vars to the ark ship
+    if = {
+        limit = {
+            NOT = {
+                check_variable = {
+                    which = nmod_resource_balance_$RESOURCE$
+                    value = 0
+                }
+            }
+        }
+        event_target:nmod_arkship_target_to_save_resource_income_to = {
+            set_variable = {
+                which = nmod_resource_balance_$RESOURCE$
+                value = prev.nmod_resource_balance_$RESOURCE$
+            }
+        }
+    }
+}
