@@ -629,7 +629,7 @@ fleet_event = {
 					has_valid_civic = civic_nmod_stellar_migrants
 				}
 			}
-			from = {
+			fromfrom = {
 				planet_event = { id = nmod_country.20}
 			}
 		}
@@ -647,5 +647,49 @@ planet_event = {
 	immediate = {
 		# Encodes the variables onto the ark fleet
 		nmod_encode_all_resource_incomes = { TARGET = fromfrom}
+	}
+}
+
+# Monthly resource income update.
+country_event = {
+    id = nmod_backend.60
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		is_nomad_empire = yes
+	}
+
+	immediate = {
+		nmod_refresh_all_resource_income_modifiers = yes
+	}
+}
+
+# Arkship is destroyed, recalculate modifiers
+country_event = {
+	id = nmod_backend.61
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		fromfrom = { nmod_is_arkship = yes }
+	}
+
+	immediate = {
+		nmod_refresh_all_resource_income_modifiers = yes
+	}
+}
+
+# Arkship is parked. Clear modifiers then recalculate
+fleet_event = {
+	id = nmod_backend.62
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_fleet_flag = "nmod_ignore_resource_incomes"
+		owner = {
+			nmod_refresh_all_resource_income_modifiers = yes
+		}
 	}
 }

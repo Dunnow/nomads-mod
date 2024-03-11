@@ -20,6 +20,13 @@ on_yearly_pulse_country = {
 		nmod_country.10 # Pilgrimage event controller
 	}
 }
+
+on_monthly_pulse_country = {
+	events = {
+		nmod_backend.60
+	}
+}
+
 # Note that on actions carries a danger of race conditions. Use a gatekeeper event for any events
 # that cannot be run in parallel.
 nmod_on_action_save_constructions = {
@@ -43,5 +50,6 @@ nmod_on_action_misc_packup_effects = {
 nmod_on_action_misc_unpack_effects = {
 	events = {
 		nmod_backend.51 # Run misc unpack
+		nmod_backend.62 # Recalculate income modifiers after arkship is parked.
 	}
 }
