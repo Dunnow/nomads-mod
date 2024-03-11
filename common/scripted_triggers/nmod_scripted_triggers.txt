@@ -11,6 +11,11 @@ can_specialise_arkship_further = {
     always = yes
 }
 
+# Allows future compatibility
+nmod_is_arkship = {
+    is_ship_size = nmod_arkship
+}
+
 # Any system object scope
 nmod_can_park_ship_in_system = {
     NOR = {
