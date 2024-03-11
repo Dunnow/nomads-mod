@@ -42,4 +42,4 @@ for element in resource_list:
 
 sorted_list.sort()
 for element in sorted_list:
-    print('nmod_arkship_'+element+'_income = {'+'\n\t'+'country_base_'+element+'_produces_add = 1'+'\n'+'}')
+    print('nmod_arkship_'+element+'_income = {'+'\n\t'+'country_base_'+element+'_produces_add = 1'+'\n\t'+'hide_from_country_list = yes'+'\n'+'}')
