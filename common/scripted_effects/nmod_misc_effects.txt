@@ -136,11 +136,102 @@ nmod_encode_resource_income = {
                 }
             }
         }
+        # Save the balance on the arkship.
         event_target:nmod_arkship_target_to_save_resource_income_to = {
             set_variable = {
                 which = nmod_resource_balance_$RESOURCE$
                 value = prev.nmod_resource_balance_$RESOURCE$
             }
+        }
+        # AND save it on the country.
+        owner = {
+            if = {
+                limit = {
+                    is_variable_set = nmod_resource_balance_$RESOURCE$
+                }
+                change_variable = {
+                    which = nmod_resource_balance_$RESOURCE$
+                    value = prev.nmod_resource_balance_$RESOURCE$
+                }
+            }
+            else = {
+                set_variable = {
+                    which = nmod_resource_balance_$RESOURCE$
+                    value = prev.nmod_resource_balance_$RESOURCE$
+                }
+            }
+            remove_modifier = nmod_arkship_$RESOURCE$_income
+            add_modifier = {
+                modifier = nmod_arkship_$RESOURCE$_income
+                multiplier = nmod_resource_balance_$RESOURCE$
+            }
+        }
+    }
+}
+
+# Country scope. Wrapper. Recalculates the modifiers for every resource.
+nmod_refresh_all_resource_income_modifiers = {
+    nmod_refresh_resource_income = { RESOURCE = energy }
+    nmod_refresh_resource_income = { RESOURCE = minerals }
+    nmod_refresh_resource_income = { RESOURCE = food }
+    nmod_refresh_resource_income = { RESOURCE = physics_research }
+    nmod_refresh_resource_income = { RESOURCE = society_research }
+    nmod_refresh_resource_income = { RESOURCE = engineering_research }
+    nmod_refresh_resource_income = { RESOURCE = influence }
+    nmod_refresh_resource_income = { RESOURCE = unity }
+    nmod_refresh_resource_income = { RESOURCE = consumer_goods }
+    nmod_refresh_resource_income = { RESOURCE = alloys }
+    nmod_refresh_resource_income = { RESOURCE = volatile_motes }
+    nmod_refresh_resource_income = { RESOURCE = exotic_gases }
+    nmod_refresh_resource_income = { RESOURCE = rare_crystals }
+    nmod_refresh_resource_income = { RESOURCE = sr_living_metal }
+    nmod_refresh_resource_income = { RESOURCE = sr_zro }
+    nmod_refresh_resource_income = { RESOURCE = sr_dark_matter }
+    nmod_refresh_resource_income = { RESOURCE = nanites }
+    nmod_refresh_resource_income = { RESOURCE = minor_artifacts }
+    nmod_refresh_resource_income = { RESOURCE = astral_threads }
+    nmod_refresh_resource_income = { RESOURCE = menace }
+}
+
+# Country scope.
+nmod_refresh_resource_income = {
+    if = {
+        # No point in refreshing if the variable doesn't exist
+        limit = {
+            is_variable_set = nmod_resource_balance_$RESOURCE$
+        }
+        set_variable = {
+            which = nmod_resource_balance_$RESOURCE$
+            value = 0
+        }
+        every_owned_fleet = {
+            # This will only return true on arkship-like vessels.
+            limit = {
+                AND = {
+                    is_variable_set = nmod_resource_balance_$RESOURCE$
+                    NOT = { has_fleet_flag = nmod_ignore_resource_incomes }
+                }
+            }
+            prev = {
+                change_variable = {
+                    which = nmod_resource_balance_$RESOURCE$ # Country scope
+                    value = prev.nmod_resource_balance_$RESOURCE$ # Fleet Scope
+                }
+            }
+        }
+        remove_modifier = nmod_arkship_$RESOURCE$_income
+        if = {
+            limit = {
+                NOT = { check_variable = { which = nmod_resource_balance_$RESOURCE$ value = 0 } }
+            }
+            add_modifier = {
+                modifier = nmod_arkship_$RESOURCE$_income
+                multiplier = nmod_resource_balance_$RESOURCE$
+            }
+        }
+        # Housekeeping
+        else = {
+            clear_variable = nmod_resource_balance_$RESOURCE$
         }
     }
 }
