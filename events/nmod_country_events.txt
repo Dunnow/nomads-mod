@@ -23,6 +23,7 @@ country_event = {
 	}
 }
 
+#TODO THIS IS TRIGGERING ON NON NOMADS COUNTRIES
 # Pilgrims bring cool shit back
 planet_event = {
     id = nmod_country.11
@@ -89,7 +90,8 @@ planet_event = {
     immediate = {
         if = {
             limit = {
-                nmod_has_taken_long_voyage = yes
+                #nmod_has_taken_long_voyage = yes
+                always = no # TODO: Temp disabled as the trigger is bugged
             }
             event_target:nmod_static_arkship_source.owner = {
                 set_timed_country_flag = {
@@ -123,7 +125,7 @@ planet_event = {
 
     option = {
         name = nmod_country.21.a
-        event_target:nmod_static_arkship_source.owner = {
+        this.owner = {
             add_monthly_resource_mult = {
                 resource = unity
                 value = 6
