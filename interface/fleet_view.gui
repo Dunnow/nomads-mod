@@ -72,10 +72,16 @@ guiTypes = {
 		}
 
 		#  Nmod Arkship Overview
+		@nmod_left_income_column_x = 5
+		@nmod_right_income_column_x = 105
+		@nmod_income_column_width = 100
+		@nmod_income_column_height = 25
+		@nmod_income_text_width = 70
+
 		containerWindowType = {
 			name = "nmod_arkship_overview"
-			size = { width = 300 height = 290 }
-			position = { x = 515 y = -20 }
+			size = { width = 350 height = 190 }
+			position = { x = 0 y = -215 }
 
 			background = {
 				name = "background"
@@ -99,7 +105,7 @@ guiTypes = {
 			containerWindowType = {
 				name = "nmod_income_container"
 				position = { x = 15 y = 40 }
-				size = { width = 150 height = 240 }
+				size = { width = 210 height = 140 }
 
 				background = {
 					name = "background"
@@ -109,8 +115,8 @@ guiTypes = {
 				# Energy
 				containerWindowType = {
 					name = "nmod_energy_container"
-					position = { x = 5 y = 5 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_left_income_column_x y = 5 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "energy_resource_image"
@@ -120,8 +126,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "energy_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = enerjy
+						size = { x = @nmod_income_text_width y = 25 }
+						buttonText = "+999K" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -132,8 +138,8 @@ guiTypes = {
 				# Minerals
 				containerWindowType = {
 					name = "nmod_minerals_container"
-					position = { x = 5 y = 30 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_left_income_column_x y = 30 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "minerals_resource_image"
@@ -143,8 +149,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "minerals_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = mienras
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "+31" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -155,8 +161,8 @@ guiTypes = {
 				# Food
 				containerWindowType = {
 					name = "nmod_food_container"
-					position = { x = 5 y = 55 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_left_income_column_x y = 55 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "food_resource_image"
@@ -166,8 +172,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "food_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = food
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "-20" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -178,8 +184,8 @@ guiTypes = {
 				# Consumer Goods
 				containerWindowType = {
 					name = "nmod_consumer_goods_container"
-					position = { x = 5 y = 80 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_left_income_column_x y = 80 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "consumer_goods_resource_image"
@@ -189,8 +195,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "consumer_goods_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = consumer_goods
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "-20" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -201,8 +207,8 @@ guiTypes = {
 				# Alloys
 				containerWindowType = {
 					name = "nmod_alloys_container"
-					position = { x = 5 y = 105 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_right_income_column_x y = 5 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "alloys_resource_image"
@@ -212,20 +218,19 @@ guiTypes = {
 					effectButtonType = {
 						name = "alloys_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = alloys
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "-2" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
 					}
 				}
-
 				# Unity
 				containerWindowType = {
 					name = "nmod_unity_container"
-					position = { x = 5 y = 130 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_right_income_column_x y = 30 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "unity_resource_image"
@@ -235,8 +240,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "unity_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = unity
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "+13" # TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -247,8 +252,8 @@ guiTypes = {
 				# Research
 				containerWindowType = {
 					name = "nmod_research_container"
-					position = { x = 5 y = 155 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_right_income_column_x y = 55 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "research_resource_image"
@@ -258,8 +263,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "research_resource_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = research
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "+21" # TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -270,8 +275,8 @@ guiTypes = {
 				# Strat Resources
 				containerWindowType = {
 					name = "nmod_strat_resources_container"
-					position = { x = 5 y = 180 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_right_income_column_x y = 80 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "strat_resources_image"
@@ -281,8 +286,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "strat_resources_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = strat_resources
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "+12" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -294,7 +299,7 @@ guiTypes = {
 				iconType = {
 					name = "nmod_other_line"
 					quadTextureSprite = "GFX_line_short"
-					position = { x = 5 y = 200 }
+					position = { x = 5 y = 100 }
 					scale = 0.65
 					alwaysTransparent = yes
 				}
@@ -302,8 +307,8 @@ guiTypes = {
 				# Other
 				containerWindowType = {
 					name = "nmod_other_resources_container"
-					position = { x = 5 y = 215 }
-					size = { width = 150 height = 25 }
+					position = { x = @nmod_left_income_column_x y = 115 }
+					size = { width = @nmod_income_column_width height = @nmod_income_column_height }
 
 					effectButtonType = {
 						name = "other_resources_image"
@@ -313,13 +318,31 @@ guiTypes = {
 					effectButtonType = {
 						name = "other_resources_text"
 						position = { x = 30 y = 0 }
-						size = { x = 90 y = 25 }
-						buttonText = other_resources
+						size = { x = @nmod_income_text_width  y = 25 }
+						buttonText = "+0" #TODO: mockup
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
 					}
+				}
+			}
+
+			# Resource Incomes
+			containerWindowType = {
+				name = "nmod_arkship_stats_container"
+				position = { x = 235 y = 40 }
+				size = { width = 105 height = 140 }
+
+				background = {
+					name = "background"
+					quadTextureSprite = "GFX_tiles_dark_area_cut_8"
+				}
+
+				effectButtonType = {
+					name = "nmod_arkship_population"
+					position = { x = 5 y = 5 }
+					quadTextureSprite = "GFX_pop"
 				}
 			}
 		}
