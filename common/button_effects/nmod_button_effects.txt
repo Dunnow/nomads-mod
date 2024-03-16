@@ -1,0 +1,10 @@
+# Generic, no effect button. This is for controlling display of ui elements with the potential block
+nmod_arkship_generic_button = {
+    potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes }
+                nmod_is_arkship = yes
+            }
+        }
+    }
+}

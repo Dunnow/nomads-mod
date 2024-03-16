@@ -1,0 +1,14 @@
+spriteTypes = {
+    spriteType = {
+        name = "GFX_nmod_growth_bar_100"
+        textureFile = "gfx/interface/nmod_full_bar.dds"
+    }
+    spriteType = {
+        name = "GFX_nmod_growth_bar_10"
+        textureFile = "gfx/interface/nmod_bar_section.dds"
+    }
+    spriteType = {
+        name = "GFX_nmod_growth_bar_empty"
+        textureFile = "gfx/interface/nmod_empty_bar.dds"
+    }
+}
