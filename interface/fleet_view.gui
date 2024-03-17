@@ -392,61 +392,61 @@ guiTypes = {
 
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_10"
-						position = { x = 0 y = -14 }
+						position = { x = 0 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_20"
-						position = { x = 7 y = -14 }
+						position = { x = 7 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_30"
-						position = { x = 14 y = -14 }
+						position = { x = 14 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_40"
-						position = { x = 21 y = -14 }
+						position = { x = 21 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_50"
-						position = { x = 28 y = -14 }
+						position = { x = 28 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_60"
-						position = { x = 35 y = -14 }
+						position = { x = 35 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_70"
-						position = { x = 42 y = -14 }
+						position = { x = 42 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_80"
-						position = { x = 49 y = -14 }
+						position = { x = 49 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_90"
-						position = { x = 56 y = -14 }
+						position = { x = 56 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_100"
-						position = { x = 63 y = -14 }
+						position = { x = 63 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
 						effect = nmod_arkship_generic_button
 					}
