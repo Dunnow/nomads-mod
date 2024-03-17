@@ -650,6 +650,52 @@ planet_event = {
 	}
 }
 
+# Encode pop count and pop growth rate.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.53
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		# Set temp variables
+		export_trigger_value_to_variable = {
+			trigger = count_owned_pop
+			variable = nmod_temp_total_pop_count
+		}
+		export_trigger_value_to_variable = {
+			trigger = num_organic_pops_per_year
+			variable = nmod_temp_pop_growth_per_month
+		}
+
+		fromfrom = {
+			set_variable = {
+				which = nmod_total_pop_count
+				value = prev.nmod_temp_total_pop_count
+			}
+			set_variable = {
+				which = nmod_pop_growth_per_month
+				value = prev.nmod_temp_pop_growth_per_month
+			}
+			# Convert from annual to monthly
+			divide_variable = {
+				which = nmod_pop_growth_per_month
+				value = 12
+			}
+
+			set_variable = {
+				which = nmod_arkship_pops_grown_in_voyage
+				value = 0
+			}
+			set_variable = {
+				which = nmod_arkship_pop_growth_tracker
+				value = 0
+			}
+		}
+	}
+}
+
 # Monthly resource income update.
 country_event = {
     id = nmod_backend.60
@@ -690,6 +736,48 @@ fleet_event = {
 		set_fleet_flag = "nmod_ignore_resource_incomes"
 		owner = {
 			nmod_refresh_all_resource_income_modifiers = yes
+		}
+	}
+}
+
+# Monthly update to arkship pop stats
+country_event = {
+    id = nmod_backend.63
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		is_nomad_empire = yes
+	}
+
+	immediate = {
+		every_owned_fleet = {
+			limit = { nmod_is_arkship = yes }
+			change_variable = {
+				which = nmod_arkship_pop_growth_tracker
+				value = nmod_pop_growth_per_month
+			}
+			# Check if a new pop has been grown.
+			if = {
+				limit = {
+					check_variable = {
+						which = nmod_arkship_pop_growth_tracker
+						value >= 1
+					}
+				}
+				set_variable = {
+					which = nmod_arkship_pop_growth_tracker
+					value = 0
+				}
+				change_variable = {
+					which = nmod_arkship_pops_grown_in_voyage
+					value = 1
+				}
+				change_variable = {
+					which = nmod_total_pop_count
+					value = 1
+				}
+			}
 		}
 	}
 }

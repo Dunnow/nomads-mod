@@ -23,7 +23,8 @@ on_yearly_pulse_country = {
 
 on_monthly_pulse_country = {
 	events = {
-		nmod_backend.60
+		nmod_backend.60# Refresh resource income from arkships
+		nmod_backend.63 # Update pop growth modifiers for every arkship
 	}
 }
 
@@ -45,6 +46,7 @@ nmod_on_action_misc_packup_effects = {
 	events = {
 		nmod_backend.50 # Run misc packup
 		nmod_backend.52 # Save resource income
+		nmod_backend.53 # Save pop count and pop growth
 	}
 }
 nmod_on_action_misc_unpack_effects = {
