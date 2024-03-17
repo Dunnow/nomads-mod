@@ -683,6 +683,11 @@ planet_event = {
 				which = nmod_pop_growth_per_month
 				value = 12
 			}
+			# Convert from annual to monthly
+			multiply_variable = {
+				which = nmod_pop_growth_per_month
+				value = 100
+			}
 
 			set_variable = {
 				which = nmod_arkship_pops_grown_in_voyage
@@ -762,7 +767,7 @@ country_event = {
 				limit = {
 					check_variable = {
 						which = nmod_arkship_pop_growth_tracker
-						value >= 1
+						value >= 100
 					}
 				}
 				set_variable = {

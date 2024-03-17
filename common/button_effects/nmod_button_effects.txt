@@ -15,7 +15,7 @@ nmod_pop_growth_bar_10_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.1 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 10 }
         }
     }
 }
@@ -24,7 +24,7 @@ nmod_pop_growth_bar_20_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.2 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 20 }
         }
     }
 }
@@ -33,7 +33,7 @@ nmod_pop_growth_bar_30_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.3 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 30 }
         }
     }
 }
@@ -42,7 +42,7 @@ nmod_pop_growth_bar_40_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.4 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 40 }
         }
     }
 }
@@ -51,7 +51,7 @@ nmod_pop_growth_bar_50_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.5 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 50 }
         }
     }
 }
@@ -60,7 +60,7 @@ nmod_pop_growth_bar_60_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.6 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 60 }
         }
     }
 }
@@ -69,7 +69,7 @@ nmod_pop_growth_bar_70_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.7 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 70 }
         }
     }
 }
@@ -78,7 +78,7 @@ nmod_pop_growth_bar_80_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.8 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 80 }
         }
     }
 }
@@ -87,7 +87,7 @@ nmod_pop_growth_bar_90_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.9 }
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 90 }
         }
     }
 }
@@ -96,7 +96,7 @@ nmod_pop_growth_bar_100_button = {
         fleet = {
             if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
-            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 1.0 } # This may be redundant lol
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 100 } # This may be redundant lol
         }
     }
 }
