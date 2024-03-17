@@ -8,3 +8,95 @@ nmod_arkship_generic_button = {
         }
     }
 }
+
+# Growth bar buttons
+nmod_pop_growth_bar_10_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.1 }
+        }
+    }
+}
+nmod_pop_growth_bar_20_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.2 }
+        }
+    }
+}
+nmod_pop_growth_bar_30_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.3 }
+        }
+    }
+}
+nmod_pop_growth_bar_40_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.4 }
+        }
+    }
+}
+nmod_pop_growth_bar_50_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.5 }
+        }
+    }
+}
+nmod_pop_growth_bar_60_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.6 }
+        }
+    }
+}
+nmod_pop_growth_bar_70_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.7 }
+        }
+    }
+}
+nmod_pop_growth_bar_80_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.8 }
+        }
+    }
+}
+nmod_pop_growth_bar_90_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 0.9 }
+        }
+    }
+}
+nmod_pop_growth_bar_100_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+            is_variable_set = nmod_arkship_pop_growth_tracker
+            check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 1.0 } # This may be redundant lol
+        }
+    }
+}
