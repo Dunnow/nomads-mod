@@ -19,3 +19,4 @@
   nmod_scripted_income_strat_resources_negative: "§R[This.nmod_arkship_strat_resources_display_income]§!"
   nmod_scripted_income_other_resources_positive: "+[This.nmod_arkship_other_resources_display_income]"
   nmod_scripted_income_other_resources_negative: "§R[This.nmod_arkship_other_resources_display_income]§!"
+  nmod_ui_element_arkship_population: "[This.nmod_total_pop_count]"

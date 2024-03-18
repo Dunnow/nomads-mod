@@ -368,7 +368,7 @@ guiTypes = {
 					name = "nmod_arkship_population_text"
 						position = { x = 40 y = 10 }
 						size = { x = @nmod_overview_text_width  y = 30 }
-						buttonText = "0" #TODO: mockup
+						buttonText = nmod_ui_element_arkship_population
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
