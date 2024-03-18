@@ -20,3 +20,5 @@
   nmod_scripted_income_other_resources_positive: "+[This.nmod_arkship_other_resources_display_income]"
   nmod_scripted_income_other_resources_negative: "§R[This.nmod_arkship_other_resources_display_income]§!"
   nmod_ui_element_arkship_population: "[This.nmod_total_pop_count]"
+  nmod_ui_element_building_count: "[This.nmod_building_count_display_value]"
+  nmod_ui_element_district_count: "[This.nmod_district_count_display_value]"

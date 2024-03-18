@@ -107,6 +107,20 @@ planet_event = {
 	# For sanity's sake please keep this minimised.
 	# It'd be nice to trim this down to buildings that are valid only
 	immediate = {
+		# Save the temp variable
+		export_trigger_value_to_variable = {
+			trigger = num_buildings
+			parameters = { type = any }
+			variable = nmod_temp_building_count_display_value
+		}
+		fromfrom = {
+			set_variable = {
+				which = nmod_building_count_display_value
+				value = prev.nmod_temp_building_count_display_value
+			}
+		}
+
+
 		# nmod buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
 		# Vanilla 3.10.4 buildings, without holdings / branch office buildings
@@ -559,6 +573,19 @@ planet_event = {
     is_triggered_only = yes
 
 	immediate = {
+		# Set temp variable
+		export_trigger_value_to_variable = {
+			trigger = num_districts
+			parameters = { type = any }
+			variable = nmod_temp_district_count_display_value
+		}
+		fromfrom = {
+			set_variable = {
+				which = nmod_district_count_display_value
+				value = prev.nmod_temp_district_count_display_value
+			}
+		}
+
 		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_housing }
 		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_science }
 		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_industry }
@@ -697,6 +724,26 @@ planet_event = {
 				which = nmod_arkship_pop_growth_tracker
 				value = 0
 			}
+		}
+	}
+}
+
+
+# Encode misc data.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.54
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+
+		fromfrom = {
+			set_variable = {
+				which = nmod_arkship_voyage_length
+				value = 0
+			} # Track the number of unique systems we've moved through
 		}
 	}
 }
