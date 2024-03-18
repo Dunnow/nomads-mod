@@ -22,3 +22,4 @@
   nmod_ui_element_arkship_population: "[This.nmod_total_pop_count]"
   nmod_ui_element_building_count: "[This.nmod_building_count_display_value]"
   nmod_ui_element_district_count: "[This.nmod_district_count_display_value]"
+  nmod_ui_element_voyage_length_count: "[This.nmod_arkship_voyage_length]"
