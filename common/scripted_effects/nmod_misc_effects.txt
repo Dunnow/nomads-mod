@@ -117,6 +117,8 @@ nmod_encode_all_resource_incomes = {
     nmod_encode_resource_income = { RESOURCE = minor_artifacts }
     nmod_encode_resource_income = { RESOURCE = astral_threads }
     nmod_encode_resource_income = { RESOURCE = menace }
+    # Set display values for resources that will be shown collectively
+    $TARGET$ = {  nmod_set_display_values = yes }
 }
 
 # Encode an individual resource income and upkeep. May be performance intensive
@@ -165,6 +167,116 @@ nmod_encode_resource_income = {
                 modifier = nmod_arkship_$RESOURCE$_income
                 multiplier = nmod_resource_balance_$RESOURCE$
             }
+        }
+    }
+}
+
+nmod_set_display_values = {
+    # Research display values.
+    set_variable = {
+        which = nmod_arkship_research_display_income
+        value = 0
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_physics_research}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_physics_research
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_society_research}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_society_research
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_engineering_research}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_engineering_research
+        }
+    }
+    # Strat res display values.
+    set_variable = {
+        which = nmod_arkship_strat_resources_display_income
+        value = 0
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_volatile_motes}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_volatile_motes
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_exotic_gases}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_exotic_gases
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_rare_crystals}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_rare_crystals
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_sr_living_metal}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_sr_living_metal
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_sr_zro}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_sr_zro
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_sr_dark_matter}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_sr_dark_matter
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_sr_nanites}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_sr_nanites
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_minor_artifacts}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_minor_artifacts
+        }
+    }
+    # Other
+    # COMPATIBILITY NOTE: Any other resource incomes need to be encoded into this variable to be displayed
+    set_variable = {
+        which = nmod_arkship_other_resources_display_income
+        value = 0
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_astral_threads}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_astral_threads
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_menace}
+        change_variable = {
+            which = nmod_arkship_research_display_income
+            value = nmod_resource_balance_menace
         }
     }
 }

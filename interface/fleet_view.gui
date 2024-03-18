@@ -129,7 +129,7 @@ guiTypes = {
 						name = "energy_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width y = 25 }
-						buttonText = "+999K" #TODO: mockup
+						buttonText = "[nmod_energy_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -154,7 +154,7 @@ guiTypes = {
 						name = "minerals_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "+31" #TODO: mockup
+						buttonText = "[nmod_minerals_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -179,7 +179,7 @@ guiTypes = {
 						name = "food_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "-20" #TODO: mockup
+						buttonText = "[nmod_food_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -204,7 +204,7 @@ guiTypes = {
 						name = "consumer_goods_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "-20" #TODO: mockup
+						buttonText = "[nmod_consumer_goods_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -229,7 +229,7 @@ guiTypes = {
 						name = "alloys_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "-2" #TODO: mockup
+						buttonText = "[nmod_alloys_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -253,7 +253,7 @@ guiTypes = {
 						name = "unity_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "+13" # TODO: mockup
+						buttonText = "[nmod_unity_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -270,15 +270,15 @@ guiTypes = {
 
 					effectButtonType = {
 						name = "research_resource_image"
-						position = { x = 0 y = 0 }
-						quadTextureSprite = "GFX_resource_physics" # TODO: set the combined icon
+						position = { x = -1 y = -1 } # Align slightly larger icon
+						quadTextureSprite = "GFX_research_icon"
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
 						name = "research_resource_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "+21" # TODO: mockup
+						buttonText = "[nmod_total_research_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -303,7 +303,7 @@ guiTypes = {
 						name = "strat_resources_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "+12" #TODO: mockup
+						buttonText = "[nmod_strat_resources_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -337,7 +337,7 @@ guiTypes = {
 						name = "other_resources_text"
 						position = { x = 30 y = 0 }
 						size = { x = @nmod_income_text_width  y = 25 }
-						buttonText = "+0" #TODO: mockup
+						buttonText = "[nmod_other_resources_income_ui_loc]"
 						buttonFont = "cg_16b"#"cg_16b"
 						oversound = no_sound
 						format = left
@@ -384,7 +384,6 @@ guiTypes = {
 				}
 
 				# Individual bar increments, iterations of 10%
-
 				containerWindowType = {
 					name = "nmod_arkship_stats_container"
 					position = { x = 10 y = 35 }
