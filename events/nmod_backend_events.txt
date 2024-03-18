@@ -119,8 +119,7 @@ planet_event = {
 				value = prev.nmod_temp_building_count_display_value
 			}
 		}
-
-
+		
 		# nmod buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
 		# Vanilla 3.10.4 buildings, without holdings / branch office buildings

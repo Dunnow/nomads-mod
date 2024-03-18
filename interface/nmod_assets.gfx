@@ -11,4 +11,16 @@ spriteTypes = {
         name = "GFX_nmod_growth_bar_empty"
         textureFile = "gfx/interface/nmod_empty_bar.dds"
     }
+    spriteType = {
+        name = "GFX_nmod_arkship_overview_background"
+        textureFile = "gfx/interface/nmod_arkship_outliner_back.dds"
+    }
+    spriteType = {
+        name = "GFX_nmod_arkship_overview_rightside"
+        textureFile = "gfx/interface/nmod_arkship_overview_rightside.dds"
+    }
+    spriteType = {
+        name = "GFX_nmod_arkship_overview_leftside"
+        textureFile = "gfx/interface/nmod_arkship_overview_leftside.dds"
+    }
 }
