@@ -1,5 +1,7 @@
 ﻿l_english:
-  # Dynamically set number suffixes.
+  nmod_unpack_planet_action_title: "Moor in Orbit"
+  nmod_unpack_planet_action_key: "Mooring"
+  nmod_unpack_planet_action_button_desc: "§HMoor in Orbit§!\nThe Arkship will enter a stationary orbit around a planetary body, allowing construction and economic administration."
   nmod_zero_income: "+0"
   nmod_scripted_income_energy_positive: "+[This.nmod_resource_balance_energy]"
   nmod_scripted_income_energy_negative: "§R[This.nmod_resource_balance_energy]§!"
