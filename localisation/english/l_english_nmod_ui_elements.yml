@@ -1,7 +1,7 @@
 ﻿l_english:
   nmod_unpack_planet_action_title: "Moor in Orbit"
   nmod_unpack_planet_action_key: "Mooring"
-  nmod_unpack_planet_action_button_desc: "§HMoor in Orbit§!\nThe Arkship will enter a stationary orbit around a planetary body, allowing construction and economic administration."
+  nmod_unpack_planet_action_button_desc: "§HMoor in Orbit§!\nThe Arkship will enter a stationary orbit around a planetary body, allowing construction and economic management."
   nmod_zero_income: "+0"
   nmod_scripted_income_energy_positive: "+[This.nmod_resource_balance_energy]"
   nmod_scripted_income_energy_negative: "§R[This.nmod_resource_balance_energy]§!"
@@ -26,6 +26,6 @@
   nmod_ui_element_district_count: "[This.nmod_district_count_display_value]"
   nmod_ui_element_voyage_length_count: "[This.nmod_arkship_voyage_length]"
   nmod_pop_growth_tt: "Growth progress: §Y[This.nmod_arkship_pop_growth_tracker]%§!\n(§G+[This.nmod_pop_growth_per_month]%§!/Month)"
-  nmod_building_count_tt: "This ship has  §Y[This.nmod_building_count_display_value]§! buildings"
-  nmod_district_count_tt: "This ship has  §Y[This.nmod_district_count_display_value]§! districts"
+  nmod_building_count_tt: "This ship has §Y[This.nmod_building_count_display_value]§! buildings"
+  nmod_district_count_tt: "This ship has §Y[This.nmod_district_count_display_value]§! districts"
   nmod_voyage_length_tt: "This ship has travelled through §Y[This.nmod_arkship_voyage_length]§! systems since it last docked"

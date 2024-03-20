@@ -490,7 +490,7 @@ guiTypes = {
 					position = { x = 5 y = 55 }
 					quadTextureSprite = "GFX_planet_view_planet_housing"
 					alwaysTransparent = yes
-					effect = nmod_arkship_generic_button
+					effect = nmod_building_count_button
 				}
 				effectButtonType = {
 					name = "nmod_number_of_buildings_text"
@@ -501,7 +501,7 @@ guiTypes = {
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
-						effect = nmod_arkship_generic_button
+						effect = nmod_building_count_button
 				}
 
 				effectButtonType = {
@@ -509,7 +509,7 @@ guiTypes = {
 					position = { x = 5 y = 80 }
 					quadTextureSprite = "GFX_planet_view_planet"
 					alwaysTransparent = yes
-					effect = nmod_arkship_generic_button
+					effect = nmod_district_count_button
 				}
 				effectButtonType = {
 					name = "nmod_number_of_districts_text"
@@ -520,7 +520,7 @@ guiTypes = {
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
-						effect = nmod_arkship_generic_button
+						effect = nmod_district_count_button
 				}
 
 				effectButtonType = {
@@ -528,7 +528,7 @@ guiTypes = {
 					position = { x = 8 y = 105 }
 					quadTextureSprite = "GFX_ship_stats_special"
 					alwaysTransparent = yes
-					effect = nmod_arkship_generic_button
+					effect = nmod_voyage_length_button
 				}
 				effectButtonType = {
 					name = "nmod_distance_travelled_text"
@@ -539,7 +539,7 @@ guiTypes = {
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
-						effect = nmod_arkship_generic_button
+						effect = nmod_voyage_length_button
 				}
 			}
 		}

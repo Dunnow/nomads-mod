@@ -141,3 +141,37 @@ nmod_pop_growth_bar_100_button = {
         custom_tooltip = nmod_pop_growth_tt
     }
 }
+
+# Building count button
+nmod_building_count_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+        }
+    }
+    effect = {
+        custom_tooltip = nmod_building_count_tt
+    }
+}
+# Building count button
+nmod_district_count_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+        }
+    }
+    effect = {
+        custom_tooltip = nmod_district_count_tt
+    }
+}
+# Voyage length button
+nmod_voyage_length_button = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+        }
+    }
+    effect = {
+        custom_tooltip = nmod_voyage_length_tt
+    }
+}
