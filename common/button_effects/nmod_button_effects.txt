@@ -10,6 +10,17 @@ nmod_arkship_generic_button = {
 }
 
 # Growth bar buttons
+nmod_pop_growth_generic = {
+   potential = {
+        fleet = {
+            if = { limit = { is_scope_valid = yes } nmod_is_arkship = yes }
+        }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
+}
+
 nmod_pop_growth_bar_10_button = {
    potential = {
         fleet = {
@@ -17,6 +28,9 @@ nmod_pop_growth_bar_10_button = {
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 10 }
         }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
     }
 }
 nmod_pop_growth_bar_20_button = {
@@ -27,6 +41,9 @@ nmod_pop_growth_bar_20_button = {
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 20 }
         }
     }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
 }
 nmod_pop_growth_bar_30_button = {
    potential = {
@@ -35,6 +52,9 @@ nmod_pop_growth_bar_30_button = {
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 30 }
         }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
     }
 }
 nmod_pop_growth_bar_40_button = {
@@ -45,6 +65,9 @@ nmod_pop_growth_bar_40_button = {
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 40 }
         }
     }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
 }
 nmod_pop_growth_bar_50_button = {
    potential = {
@@ -53,6 +76,9 @@ nmod_pop_growth_bar_50_button = {
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 50 }
         }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
     }
 }
 nmod_pop_growth_bar_60_button = {
@@ -63,6 +89,9 @@ nmod_pop_growth_bar_60_button = {
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 60 }
         }
     }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
 }
 nmod_pop_growth_bar_70_button = {
    potential = {
@@ -71,6 +100,9 @@ nmod_pop_growth_bar_70_button = {
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 70 }
         }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
     }
 }
 nmod_pop_growth_bar_80_button = {
@@ -81,6 +113,9 @@ nmod_pop_growth_bar_80_button = {
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 80 }
         }
     }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
 }
 nmod_pop_growth_bar_90_button = {
    potential = {
@@ -90,6 +125,9 @@ nmod_pop_growth_bar_90_button = {
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 90 }
         }
     }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
+    }
 }
 nmod_pop_growth_bar_100_button = {
    potential = {
@@ -98,5 +136,8 @@ nmod_pop_growth_bar_100_button = {
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 100 } # This may be redundant lol
         }
+    }
+    effect = {
+        custom_tooltip = nmod_pop_growth_tt
     }
 }

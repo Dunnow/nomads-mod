@@ -130,6 +130,7 @@ guiTypes = {
 						name = "energy_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_energy"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -155,6 +156,7 @@ guiTypes = {
 						name = "minerals_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_minerals"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -180,6 +182,7 @@ guiTypes = {
 						name = "food_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_food"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -205,6 +208,7 @@ guiTypes = {
 						name = "consumer_goods_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_consumer_goods"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -230,6 +234,7 @@ guiTypes = {
 						name = "alloys_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_alloys"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -255,6 +260,7 @@ guiTypes = {
 						name = "unity_resource_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_resource_unity"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -280,6 +286,7 @@ guiTypes = {
 						name = "research_resource_image"
 						position = { x = -1 y = -1 } # Align slightly larger icon
 						quadTextureSprite = "GFX_research_icon"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -304,7 +311,8 @@ guiTypes = {
 					effectButtonType = {
 						name = "strat_resources_image"
 						position = { x = 0 y = 0 }
-						quadTextureSprite = "GFX_resource_strategic_top_bar" # TODO: set the combined icon
+						quadTextureSprite = "GFX_resource_strategic_top_bar"
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -340,6 +348,7 @@ guiTypes = {
 						name = "other_resources_image"
 						position = { x = 0 y = 0 }
 						quadTextureSprite = "GFX_empire_economy" # TODO: set a gold verson icon
+						alwaysTransparent = yes
 						effect = nmod_arkship_generic_button
 					}
 					effectButtonType = {
@@ -356,7 +365,7 @@ guiTypes = {
 				}
 			}
 
-			# Resource Incomes
+			# Stats overview
 			containerWindowType = {
 				name = "nmod_arkship_stats_container"
 				position = { x = 235 y = 40 }
@@ -374,7 +383,8 @@ guiTypes = {
 					name = "nmod_arkship_population_image"
 					position = { x = 5 y = 5 }
 					quadTextureSprite = "GFX_pop"
-					effect = nmod_arkship_generic_button
+					alwaysTransparent = yes
+					effect = nmod_pop_growth_generic
 				}
 				effectButtonType = {
 					name = "nmod_arkship_population_text"
@@ -385,14 +395,7 @@ guiTypes = {
 						oversound = no_sound
 						format = left
 						vertical_alignment = top
-						effect = nmod_arkship_generic_button
-				}
-
-				effectButtonType = {
-					name = "nmod_arkship_population_growth_underbar"
-					position = { x = 10 y = 35 }
-					quadTextureSprite = "GFX_nmod_growth_bar_empty"
-					effect = nmod_arkship_generic_button
+						effect = nmod_pop_growth_generic
 				}
 
 				# Individual bar increments, iterations of 10%
@@ -401,64 +404,83 @@ guiTypes = {
 					position = { x = 10 y = 35 }
 					size = { width = 70 height = 14 }
 
+
+					effectButtonType = {
+						name = "nmod_arkship_population_growth_underbar"
+						position = { x = 0 y = 0 }
+						quadTextureSprite = "GFX_nmod_growth_bar_empty"
+						alwaysTransparent = yes
+						effect = nmod_pop_growth_generic
+					}
+
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_10"
 						position = { x = 0 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_10_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_20"
 						position = { x = 7 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_20_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_30"
 						position = { x = 14 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_30_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_40"
 						position = { x = 21 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_40_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_50"
 						position = { x = 28 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_50_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_60"
 						position = { x = 35 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_60_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_70"
 						position = { x = 42 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_70_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_80"
 						position = { x = 49 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_80_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_90"
 						position = { x = 56 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_90_button
 					}
 					effectButtonType = {
 						name = "nmod_arkship_population_growth_bar_100"
 						position = { x = 63 y = 2 }
 						quadTextureSprite = "GFX_nmod_growth_bar_10"
+						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_100_button
 					}
 				}
@@ -467,6 +489,7 @@ guiTypes = {
 					name = "nmod_number_of_buildings_image"
 					position = { x = 5 y = 55 }
 					quadTextureSprite = "GFX_planet_view_planet_housing"
+					alwaysTransparent = yes
 					effect = nmod_arkship_generic_button
 				}
 				effectButtonType = {
@@ -485,6 +508,7 @@ guiTypes = {
 					name = "nmod_number_of_districts_image"
 					position = { x = 5 y = 80 }
 					quadTextureSprite = "GFX_planet_view_planet"
+					alwaysTransparent = yes
 					effect = nmod_arkship_generic_button
 				}
 				effectButtonType = {
@@ -503,6 +527,7 @@ guiTypes = {
 					name = "nmod_distance_travelled_image"
 					position = { x = 8 y = 105 }
 					quadTextureSprite = "GFX_ship_stats_special"
+					alwaysTransparent = yes
 					effect = nmod_arkship_generic_button
 				}
 				effectButtonType = {
