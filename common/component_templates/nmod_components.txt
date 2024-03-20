@@ -32,7 +32,7 @@ utility_component_template = {
 	# Can also do a scripted_action_on_cancel
 
 	# Icon
-	scripted_action_icon = GFX_fleet_task_planetfall_action
+	scripted_action_icon = GFX_nmod_fleet_action_park_ship
 
 	# Loc
 	scripted_action_tooltip = nmod_unpack_planet_action_button_desc
