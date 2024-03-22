@@ -2,7 +2,7 @@ origin_nmod_nomadic_race = {
     is_origin = yes
     # TODO: Copy this somewhere so it's not dependent on vanilla
 	icon = "gfx/interface/icons/origins/unused/origins_covert_action.dds"
-	picture = GFX_origin_default #PLACEHOLDER
+	picture = GFX_origin_nmod_nomadic_race #PLACEHOLDER
 	max_once_global = yes
 	starting_colony = pc_nmod_arkship
 

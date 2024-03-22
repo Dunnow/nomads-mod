@@ -1,5 +1,9 @@
 spriteTypes = {
     spriteType = {
+		name = "GFX_origin_nmod_nomadic_race"
+		textureFile = "gfx/event_pictures/origins/origin_nmod_nomadic_race.dds"
+	}
+    spriteType = {
         name = "GFX_nmod_growth_bar_100"
         textureFile = "gfx/interface/nmod_full_bar.dds"
     }
@@ -23,9 +27,6 @@ spriteTypes = {
         name = "GFX_nmod_arkship_overview_leftside"
         textureFile = "gfx/interface/nmod_arkship_overview_leftside.dds"
     }
-
-
-
 	spriteType = {
 		name = "GFX_nmod_fleet_action_park_ship_invalid"
 		texturefile = "gfx/interface/fleet_view/fleet_action_nmod_park_ship_invalid.dds"
