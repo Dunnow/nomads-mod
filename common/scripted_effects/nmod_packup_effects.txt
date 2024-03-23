@@ -19,6 +19,13 @@ nmod_create_arkship = {
         save_event_target_as = nmod_arkship_owner
         create_fleet = {
             name = event_target:nmod_arkship_source
+			settings = {
+				can_upgrade = no
+				can_change_composition = no
+				can_change_leader = yes
+				uses_naval_capacity = no
+				spawn_debris = no
+			}
             effect = {
                 set_owner = prev
                 set_location = event_target:nmod_arkship_source
