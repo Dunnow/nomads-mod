@@ -26,12 +26,27 @@
  
  # Planet loc
  pc_nmod_arkship: "Arkship"
- 
+ pc_nmod_arkship_desc: "An enormous starship capable of hosting vast numbers of people in adequate - albeit cramped - conditions. Sophisticated life support systems and recycling technologies allow the ship's population to go long periods without resupply."
+
+ # Megastructures
+ nmod_arkship_construction_site: "$pc_nmod_arkship$"
+ mod_arkship_construction_site_DESC: "You shouldn't see this"
+ nmod_arkship_construction_site_MEGASTRUCTURE_DETAILS: "An §Y$pc_nmod_arkship$§! is a large, self-sustaining vessel capable of long term habitation in deep space."
+
+ nmod_mobile_shipyard_construction_site: "$nmod_mobile_shipyard$"
+ nmod_mobile_shipyard_construction_site_DESC: "You shouldn't see this"
+ nmod_mobile_shipyard_construction_site_MEGASTRUCTURE_DETAILS: "A §Y$nmod_mobile_shipyard$§! is a mobile construction platform capable of producing a single vessel at a time."
+
  # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
  nmod_arkship_plural: "$pc_nmod_arkship$s"
  nmod_mobile_shipyard: "Mobile Shipyard"
  nmod_mobile_shipyard_plural: "$nmod_mobile_shipyard$s"
+ nmod_mobile_shipyard_fleet_name: "$nmod_mobile_shipyard$"
+ nmod_mobile_shipyard_ship_name: "$nmod_mobile_shipyard$"
+
+ nmod_arkship_mid_section: "Liveship"
+ nmod_mobile_shipyard_mid_section: "Fabricator"
 
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"
@@ -55,8 +70,8 @@
 
  # Origin Loc
  origin_nmod_nomadic_race: "Nomadic Race"
- origin_nmod_nomadic_race_desc: "TODO Desc"
- origin_nmod_nomadic_race_effect: "TODO Effects"
+ origin_nmod_nomadic_race_desc: "$personality_nmod_nomad_default_personality_desc$"
+ origin_tooltip_nmod_nomadic_race_effects: "go somewhere else"
  
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
