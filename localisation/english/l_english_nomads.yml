@@ -52,6 +52,9 @@
  building_nmod_arkship_capital: "Arkship Bridge"
  building_nmod_arkship_capital_desc: "TODO"
 
+ building_nmod_engineering_workshop: "Engineering Workshop"
+ building_nmod_engineering_workshop_desc: "TODO"
+
  # District Loc
  district_nmod_housing: "TODO"
  district_nmod_housing_desc: "TODO"
@@ -90,7 +93,7 @@
  civic_nmod_celestial_caravans_desc: "TODO"
  civic_nmod_celestial_caravans_effects: "TODO"
  civic_nmod_lost_homeworld: "Lost Homeworld"
- civic_nmod_lost_homeworld_desc: "TODO"
+ civic_nmod_lost_homeworld_desc: "Driven from their homeworld in the distant past, this race now wanders the stars, untethered from their home."
  civic_nmod_lost_homeworld_effects: "TODO"
  
  # Jobs Loc
@@ -102,3 +105,7 @@
  job_nmod_reactor_engineer: "Chief Engineer"
  job_nmod_reactor_engineer_desc: "TODO"
  mod_job_nmod_reactor_engineer_add: "TODO"
+
+ job_nmod_ship_engineer: "Ship Engineer"
+ job_nmod_ship_engineer_desc: "TODO"
+ job_nmod_ship_engineer_add: "TODO"
