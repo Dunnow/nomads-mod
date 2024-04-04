@@ -78,8 +78,8 @@
  
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
- civic_nmod_adept_engineers_desc: "TODO"
- civic_nmod_adept_engineers_effects: "TODO"
+ civic_nmod_adept_engineers_desc: "This society has a strong tradition of engineering and treasures mechanical skills - essential for a fleet bound civilization."
+ civic_nmod_adept_engineers_effects: "Can construct £building£ §Y$building_nmod_engineering_workshop$§! buildings which add §Y£job_nmod_engineer£ $job_nmod_ship_engineer$§! Jobs"
  civic_nmod_galactic_pilgrimages: "Galactic Pilgrimages"
  civic_nmod_galactic_pilgrimages_desc: "TODO"
  civic_nmod_galactic_pilgrimages_effects: "TODO"
@@ -98,14 +98,16 @@
  
  # Jobs Loc
  job_nmod_captain: "Captain"
+ job_nmod_captain_plural: "Captains"
  job_nmod_captain_desc: "TODO"
- mod_job_nmod_captain_add: "TODO"
- 
- # TODO: Make reactor engineers a ruler class so we can have regular engineers as a specialist
- job_nmod_reactor_engineer: "Chief Engineer"
- job_nmod_reactor_engineer_desc: "TODO"
- mod_job_nmod_reactor_engineer_add: "TODO"
+ mod_job_nmod_captain_add: "$job_nmod_captain$ Jobs"
+
+ job_nmod_reactor_engineer: "Reactor Engineer"
+ job_nmod_reactor_engineer_plural: "Reactor Engineers"
+ job_nmod_reactor_engineer_desc: "A steady eye and careful calibrations keep the ship's power systems running smoothly."
+ mod_job_nmod_reactor_engineer_add: "$job_nmod_reactor_engineer$ Jobs"
 
  job_nmod_ship_engineer: "Ship Engineer"
- job_nmod_ship_engineer_desc: "TODO"
- job_nmod_ship_engineer_add: "TODO"
+ job_nmod_ship_engineer_plural: "Ship Engineer"
+ job_nmod_ship_engineer_desc: "The endless work required to keep an interstellar arkship functioning is thankless, but important."
+ mod_job_nmod_ship_engineer_add: "$job_nmod_ship_engineer$ Jobs"
