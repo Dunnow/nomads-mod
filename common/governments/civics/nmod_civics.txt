@@ -72,25 +72,25 @@ civic_nmod_stellar_migrants = {
 }
 
 # Tiyanki Herders
-civic_nmod_tiyanki_herders = {
-	description = "civic_nmod_tiyanki_herders_effects"
-	potential = {
-		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
-        origin = { value = origin_nmod_nomadic_race }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
-		}
-	}
-	random_weight = { base = @civic_default_random_weight }
-    # I don't care about ai weight right now
-	modifier = {
-	}
-}
+#civic_nmod_tiyanki_herders = {
+#	description = "civic_nmod_tiyanki_herders_effects"
+#	potential = {
+#		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+#		#authority = { NOT = { value = auth_corporate } }
+#        origin = { value = origin_nmod_nomadic_race }
+#	}
+#	possible = {
+#		civics = {
+#			NOT = {
+#				#value = civic_free_haven
+#			}
+#		}
+#	}
+#	random_weight = { base = @civic_default_random_weight }
+#    # I don't care about ai weight right now
+#	modifier = {
+#	}
+#}
 
 # Celestial Caravans
 civic_nmod_celestial_caravans = {
