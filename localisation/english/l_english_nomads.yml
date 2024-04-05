@@ -79,7 +79,7 @@
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
  civic_nmod_adept_engineers_desc: "This society has a strong tradition of engineering and treasures mechanical skills - essential for a fleet bound civilization."
- civic_nmod_adept_engineers_effects: "Can construct £building£ §Y$building_nmod_engineering_workshop$§! buildings which add §Y£job_nmod_engineer£ $job_nmod_ship_engineer$§! Jobs"
+ civic_nmod_adept_engineers_effects: "Can construct £building£ §Y$building_nmod_engineering_workshop$§! buildings which add §Y£job_nmod_ship_engineer£ $job_nmod_ship_engineer$§! Jobs"
  civic_nmod_galactic_pilgrimages: "Galactic Pilgrimages"
  civic_nmod_galactic_pilgrimages_desc: "TODO"
  civic_nmod_galactic_pilgrimages_effects: "TODO"
