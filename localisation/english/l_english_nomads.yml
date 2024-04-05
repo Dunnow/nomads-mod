@@ -108,6 +108,7 @@
  mod_job_nmod_reactor_engineer_add: "$job_nmod_reactor_engineer$ Jobs"
 
  job_nmod_ship_engineer: "Ship Engineer"
- job_nmod_ship_engineer_plural: "Ship Engineer"
+ job_nmod_ship_engineer_plural: "Ship Engineers"
  job_nmod_ship_engineer_desc: "The endless work required to keep an interstellar arkship functioning is thankless, but important."
  mod_job_nmod_ship_engineer_add: "$job_nmod_ship_engineer$ Jobs"
+ job_nmod_ship_engineer_effect_desc: "£job_nmod_ship_engineer£$job_nmod_ship_engineer_plural$ turn §Y£minerals£$minerals$§! into §Y£alloys£$alloys$§! and §Y£engineering_research£$engineering_research$§!"

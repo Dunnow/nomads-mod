@@ -17,10 +17,6 @@ building_nmod_arkship_capital = {
 		owner = { is_fallen_empire = no }
 	}
 
-	#prerequisites = {
-	#	"tech_habitat_1"
-	#}
-
 	resources = {
 		category = planet_buildings_hab_capital
 		upkeep = {
@@ -95,8 +91,65 @@ building_nmod_arkship_capital = {
 		}
 		text = job_roboticist_effect_desc
 	}
+}
 
-	#upgrades = {
-	#	"building_hab_major_capital"
-	#}
+# TODO: add engineering workshop building
+building_nmod_engineering_workshop = {
+	base_buildtime = 360
+	base_cap_amount = 1
+	category = manufacturing
+	icon = building_machine_capital
+
+	potential = {
+		NOR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = crucible_colony
+		}
+		OR = {
+			owner = {
+				is_ai = no
+			}
+			has_any_industry_district = yes
+		}
+		owner = {
+			has_valid_civic = civic_nmod_adept_engineers
+		}
+	}
+
+	destroy_trigger = {
+		OR = {
+			has_modifier = resort_colony
+			has_modifier = slave_colony
+			has_modifier = crucible_colony
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+		}
+		job_nmod_ship_engineer_add = 2
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 400
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	prerequisites = {
+		tech_basic_industry
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+		}
+		text = job_nmod_ship_engineer_effect_desc
+	}
 }
