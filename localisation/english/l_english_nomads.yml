@@ -1,23 +1,27 @@
 ﻿l_english:
  # Modifier loc
- nmod_industry_specialty: "TODO Industry"
- nmod_energy_specialty: "TODO Energy"
- nmod_mining_specialty: "TODO Mining"
- nmod_agriculture_specialty: "TODO Agriculture"
- nmod_research_specialty: "TODO Research"
- nmod_culture_specialty: "TODO Culture"
+ nmod_industry_specialty: "Industrial Specialty"
+ nmod_energy_specialty: "Energy Specialty"
+ nmod_mining_specialty: "Mining Specialty"
+ nmod_agriculture_specialty: "Agriculture Specialty"
+ nmod_research_specialty: "Research Specialty"
+ nmod_culture_specialty: "Cultural Specialty"
 
  # Personality Loc
  personality_nmod_nomad_default_personality: "Voidborne Nomads"
  personality_nmod_nomad_default_personality_desc: "This race dwells exclusively amongst the stars. Rarely remaining one place for long, they navigate the galaxy aboard vast ark ships that contain the majority of their civilization."
 
- # Tooltips
- nmod_too_many_specialties: "TODO"
+ # Decision Loc
+ decision_nmod_embark_ship: "Embark Ship"
+ decision_nmod_specialise_arkship: "Specialise Arkship"
  nmod_embark_ship_tt: "TODO"
  nmod_specialise_ship_tt: "TODO"
  nmod_increase_extraction_tt: "TODO"
  nmod_decrease_extraction_tt: "TODO"
- 
+
+ # Tooltips
+ nmod_too_many_specialties_tt: "Too many specialties"
+
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"
  nmod_central_reactor_deposit_desc: "TODO"
@@ -84,13 +88,13 @@
  civic_nmod_galactic_pilgrimages_desc: "This culture values independence and self-sufficiency. Upon reaching maturity, youngsters will leave the flotilla on a quest to acquire valuable resources or knowledge and earn their place in the fleet."
  civic_nmod_galactic_pilgrimages_effects: "TODO"
  civic_nmod_stellar_migrants: "Stellar Migrants"
- civic_nmod_stellar_migrants_desc: "TODO"
+ civic_nmod_stellar_migrants_desc: "This society considers the act of voyaging to be culturally significant. Long journeys and distant worlds are treated as near-sacred and with special reverence."
  civic_nmod_stellar_migrants_effects: "TODO"
  civic_nmod_tiyanki_herders: "Tiyanki Herders"
  civic_nmod_tiyanki_herders_desc: "TODO"
  civic_nmod_tiyanki_herders_effects: "TODO"
  civic_nmod_celestial_caravans: "Celestial Caravans"
- civic_nmod_celestial_caravans_desc: "TODO"
+ civic_nmod_celestial_caravans_desc: "This culture excels at commerce and trade. They use their vast nomadic flotillas to carry valuable goods and cargo across the void between worlds."
  civic_nmod_celestial_caravans_effects: "TODO"
  civic_nmod_lost_homeworld: "Lost Homeworld"
  civic_nmod_lost_homeworld_desc: "Driven from their homeworld in the distant past, this race now wanders the stars, untethered from their home."
