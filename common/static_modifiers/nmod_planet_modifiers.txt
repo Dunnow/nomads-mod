@@ -1,31 +1,31 @@
 nmod_industry_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_glitchy_matrix.dds"
 	icon_frame = 1
 }
 nmod_energy_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_nmod_reactor.dds"
 	icon_frame = 1
 }
 nmod_mining_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_space_walk.dds"
 	icon_frame = 1
 }
 nmod_agriculture_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_nmod_hydroponics.dds"
 	icon_frame = 1
 }
 nmod_research_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_engineering_research.dds"
 	icon_frame = 1
 }
 nmod_culture_specialty = {
 
-	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
+	icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds"
 	icon_frame = 1
 }
 nmod_increased_extraction_modifier = {
