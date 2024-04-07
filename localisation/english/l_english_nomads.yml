@@ -20,7 +20,19 @@
  nmod_decrease_extraction_tt: "TODO"
 
  # Tooltips
- nmod_too_many_specialties_tt: "Too many specialties"
+ nmod_too_many_specialties_tt: "Number of chosen Specialties is less than §Y4§!"
+ nmod_add_research_specialty_tt: "We will unlock the ability to construct §H$district_nmod_science$§!"
+ nmod_remove_research_specialty_tt: "We will no longer be able to construct §H$district_nmod_science$§!"
+ nmod_add_industry_specialty_tt: "We will unlock the ability to construct §H$district_nmod_industry$§!"
+ nmod_remove_industry_specialty_tt: "We will no longer be able to construct §H$district_nmod_industry$§!"
+ nmod_add_culture_specialty_tt: "We will unlock the ability to construct §H$district_nmod_culture$§!"
+ nmod_remove_culture_specialty_tt: "We will no longer be able to construct §H$district_nmod_culture$§!"
+ nmod_add_energy_specialty_tt: "We will unlock the ability to construct §H$district_nmod_energy$§!"
+ nmod_remove_energy_specialty_tt: "We will no longer be able to construct §H$district_nmod_energy$§!"
+ nmod_add_mining_specialty_tt: "We will unlock the ability to construct §H$district_nmod_mining$§!"
+ nmod_remove_mining_specialty_tt: "We will no longer be able to construct §H$district_nmod_mining$§!"
+ nmod_add_agriculture_specialty_tt: "We will unlock the ability to construct §H$district_nmod_farming$§!"
+ nmod_remove_agriculture_specialty_tt: "We will no longer be able to construct §H$district_nmod_farming$§!"
 
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"

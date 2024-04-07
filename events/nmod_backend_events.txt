@@ -23,7 +23,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.research
         trigger = { NOT = { has_modifier = nmod_research_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip =  nmod_add_research_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_research_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -32,6 +38,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_research
         trigger = { has_modifier = nmod_research_specialty }
+		custom_tooltip = nmod_remove_research_specialty_tt
         remove_modifier = nmod_research_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -41,7 +48,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.industry
         trigger = { NOT = { has_modifier = nmod_industry_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip = nmod_add_industry_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_industry_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -50,6 +63,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_industry
         trigger = { has_modifier = nmod_industry_specialty }
+		custom_tooltip = nmod_remove_industry_specialty_tt
         remove_modifier = nmod_industry_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -59,7 +73,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.culture
         trigger = { NOT = { has_modifier = nmod_culture_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip = nmod_add_culture_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_culture_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -68,6 +88,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_culture
         trigger = { has_modifier = nmod_culture_specialty }
+		custom_tooltip = nmod_remove_culture_specialty_tt
         remove_modifier = nmod_culture_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -77,7 +98,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.energy
         trigger = { NOT = { has_modifier = nmod_energy_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip = nmod_add_energy_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_energy_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -86,6 +113,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_energy
         trigger = { has_modifier = nmod_energy_specialty }
+		custom_tooltip = nmod_remove_energy_specialty_tt
         remove_modifier = nmod_energy_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -95,7 +123,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.minerals
         trigger = { NOT = { has_modifier = nmod_mining_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip = nmod_add_mining_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_mining_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -104,6 +138,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_minerals
         trigger = { has_modifier = nmod_mining_specialty }
+		custom_tooltip = nmod_remove_mining_specialty_tt
         remove_modifier = nmod_mining_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -113,7 +148,13 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.food
         trigger = { NOT = { has_modifier = nmod_agriculture_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties_tt }
+		custom_tooltip = nmod_add_agriculture_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_agriculture_specialty }
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
@@ -122,6 +163,7 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.remove_food
         trigger = { has_modifier = nmod_agriculture_specialty }
+		custom_tooltip = nmod_remove_agriculture_specialty_tt
         remove_modifier = nmod_agriculture_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
