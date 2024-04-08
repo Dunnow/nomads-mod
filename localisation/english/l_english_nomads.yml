@@ -13,26 +13,28 @@
 
  # Decision Loc
  decision_nmod_embark_ship: "Embark Ship"
+decision_nmod_embark_ship_desc: "TODO"
  decision_nmod_specialise_arkship: "Specialise Arkship"
+ decision_nmod_specialise_arkship_desc: "With space aboard at a premium, careful decisions must be made to choose what to use it for."
  nmod_embark_ship_tt: "TODO"
- nmod_specialise_ship_tt: "TODO"
+ nmod_specialise_ship_tt: "Select up to §Y4§! §HSpecialisations§!, enabling the construction of dedicated §HDistricts§!."
  nmod_increase_extraction_tt: "TODO"
  nmod_decrease_extraction_tt: "TODO"
 
  # Tooltips
  nmod_too_many_specialties_tt: "Number of chosen Specialties is less than §Y4§!"
  nmod_add_research_specialty_tt: "We will unlock the ability to construct §H$district_nmod_science$§!"
- nmod_remove_research_specialty_tt: "We will no longer be able to construct §H$district_nmod_science$§!"
+ nmod_remove_research_specialty_tt: "We will no longer be able to construct §H$district_nmod_science$§!\n§RAny existing districts will be removed.§!"
  nmod_add_industry_specialty_tt: "We will unlock the ability to construct §H$district_nmod_industry$§!"
- nmod_remove_industry_specialty_tt: "We will no longer be able to construct §H$district_nmod_industry$§!"
+ nmod_remove_industry_specialty_tt: "We will no longer be able to construct §H$district_nmod_industry$§!\n§RAny existing districts will be removed.§!"
  nmod_add_culture_specialty_tt: "We will unlock the ability to construct §H$district_nmod_culture$§!"
- nmod_remove_culture_specialty_tt: "We will no longer be able to construct §H$district_nmod_culture$§!"
+ nmod_remove_culture_specialty_tt: "We will no longer be able to construct §H$district_nmod_culture$§!\n§RAny existing districts will be removed.§!"
  nmod_add_energy_specialty_tt: "We will unlock the ability to construct §H$district_nmod_energy$§!"
- nmod_remove_energy_specialty_tt: "We will no longer be able to construct §H$district_nmod_energy$§!"
+ nmod_remove_energy_specialty_tt: "We will no longer be able to construct §H$district_nmod_energy$§!\n§RAny existing districts will be removed.§!"
  nmod_add_mining_specialty_tt: "We will unlock the ability to construct §H$district_nmod_mining$§!"
- nmod_remove_mining_specialty_tt: "We will no longer be able to construct §H$district_nmod_mining$§!"
+ nmod_remove_mining_specialty_tt: "We will no longer be able to construct §H$district_nmod_mining$§!\n§RAny existing districts will be removed.§!"
  nmod_add_agriculture_specialty_tt: "We will unlock the ability to construct §H$district_nmod_farming$§!"
- nmod_remove_agriculture_specialty_tt: "We will no longer be able to construct §H$district_nmod_farming$§!"
+ nmod_remove_agriculture_specialty_tt: "We will no longer be able to construct §H$district_nmod_farming$§!\n§RAny existing districts will be removed.§!"
 
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"
@@ -46,7 +48,7 @@
 
  # Megastructures
  nmod_arkship_construction_site: "$pc_nmod_arkship$"
- mod_arkship_construction_site_DESC: "You shouldn't see this"
+ nmod_arkship_construction_site_DESC: "You shouldn't see this"
  nmod_arkship_construction_site_MEGASTRUCTURE_DETAILS: "An §Y$pc_nmod_arkship$§! is a large, self-sustaining vessel capable of long term habitation in deep space."
 
  nmod_mobile_shipyard_construction_site: "$nmod_mobile_shipyard$"
