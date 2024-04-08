@@ -835,6 +835,9 @@ planet_event = {
 				which = nmod_arkship_voyage_length
 				value = 0
 			} # Track the number of unique systems we've moved through
+			solar_system = { # Prevent this star from being counted in journey lengths
+				set_star_flag = nmod_was_visited_by_@prev
+			}
 		}
 	}
 }
@@ -921,6 +924,50 @@ country_event = {
 					value = 1
 				}
 			}
+		}
+	}
+}
+
+# Fleet has entered new system, increment voyage length
+fleet_event = {
+    id = nmod_backend.64
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { solar_system = { has_star_flag = nmod_was_visited_by_@root} }
+			}
+			change_variable = {
+				which = nmod_arkship_voyage_length
+				value = 1
+			}
+		}
+		solar_system = {
+			set_star_flag = nmod_was_visited_by_@root
+		}
+	}
+}
+
+# Fleet has been parked. Clear all visited flags
+fleet_event = {
+    id = nmod_backend.65
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
+
+	immediate = {
+		every_system = {
+			limit = { has_star_flag = nmod_was_visited_by_@root }
+			remove_star_flag = nmod_was_visited_by_@root
 		}
 	}
 }
