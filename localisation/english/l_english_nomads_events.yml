@@ -15,14 +15,18 @@
  nmod_backend.10.remove_food: "We must repurpose our agricultural space §R[[-]§!"
  nmod_backend.10.close: "No further changes"
 
+ nmod_country.11.title: "TODO""
  nmod_country.11.desc: "TODO"
  nmod_country.11.a: "TODO"
 
+ nmod_country.12.title: "TODO""
  nmod_country.12.desc: "TODO"
  nmod_country.12.a: "TODO"
 
+ nmod_country.13.title: "TODO""
  nmod_country.13.desc: "TODO"
  nmod_country.13.a: "TODO"
 
- nmod_country.21.desc: "TODO"
- nmod_country.21.a: "TODO"
+ nmod_country.20.title: "TODO"
+ nmod_country.20.desc: "TODO"
+ nmod_country.20.a: "TODO"
