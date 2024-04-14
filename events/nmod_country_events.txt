@@ -6,16 +6,21 @@ country_event = {
 	hide_window = yes
 	is_triggered_only = yes
 
+    trigger = {
+        has_valid_civic = civic_nmod_galactic_pilgrimages
+    }
+
 	immediate = {
         random_list = {
-            80 = { } # ~1 event every 5 years, so as not to be spammy. Playtest this frequency
-            20 = {
+            40 = { } # ~1 event every 5 years, so as not to be spammy. Playtest this frequency
+            10 = {
                 random_owned_planet = {
                     save_event_target_as = nmod_pilgrim_origin
                     random_list = {
-                        75 = { planet_event = { id = nmod_country.11 }}
-                        25 = { planet_event = { id = nmod_country.12 }}
+                        20 = { planet_event = { id = nmod_country.11 }}
+                        10 = { planet_event = { id = nmod_country.12 }}
                         10 = { planet_event = { id = nmod_country.13 }}
+                        10 = { planet_event = { id = nmod_country.14 }}
                     }
                 }
             }
@@ -23,21 +28,24 @@ country_event = {
 	}
 }
 
-#TODO THIS IS TRIGGERING ON NON NOMADS COUNTRIES
 # Pilgrims bring cool shit back
 planet_event = {
     id = nmod_country.11
     title = nmod_country.11.title
     desc = nmod_country.11.desc
-	picture  = GFX_evt_news_room
+	picture  = GFX_evt_cargoship_caravan
 	location = root
     is_triggered_only = yes
 
     option = {
         name = nmod_country.11.a
         owner = {
-            add_resource = {
-                alloys = 500
+            random_list ={
+                1 = { add_resource = { alloys = 250 }}
+                1 = { add_resource = { consumer_goods = 250 }}
+                1 = { add_resource = { exotic_gases = 25 }}
+                1 = { add_resource = { rare_crystals = 25 }}
+                1 = { add_resource = { volatile_motes = 25 }}
             }
         }
     }
@@ -48,7 +56,7 @@ planet_event = {
     id = nmod_country.12
     title = nmod_country.12.title
     desc = nmod_country.12.desc
-	picture  = GFX_evt_news_room
+	picture  = GFX_evt_ship_offloading_cargo
 	location = root
     is_triggered_only = yes
 
@@ -67,7 +75,7 @@ planet_event = {
     id = nmod_country.13
     title = nmod_country.13.title
     desc = nmod_country.13.desc
-	picture  = GFX_evt_news_room
+	picture  = GFX_evt_mysterious_signal
 	location = root
     is_triggered_only = yes
 
@@ -81,32 +89,70 @@ planet_event = {
     }
 }
 
-# Stellar Migrants Gatekeeper
+# Pilgrims bring artifacts
 planet_event = {
-    id = nmod_country.20
-    hide_window = yes
+    id = nmod_country.14
+    title = nmod_country.14.title
+    desc = nmod_country.14.desc
+	picture  = GFX_evt_ship_in_orbit_2
+	location = root
     is_triggered_only = yes
 
-    immediate = {
-        if = {
-            limit = {
-                #nmod_has_taken_long_voyage = yes
-                always = no # TODO: Temp disabled as the trigger is bugged
+
+    option = {
+        name = nmod_country.13.a
+        owner = {
+            add_resource = {
+                minor_artifacts = 50
             }
-            event_target:nmod_static_arkship_source.owner = {
-                set_timed_country_flag = {
-                    flag = nmod_recent_long_voyage # to prevent cheesing via bypasses
-                    days = 720
+        }
+    }
+}
+
+# Stellar Migrants Gatekeeper
+fleet_event = {
+    id = nmod_country.20
+    title = nmod_country.20.title
+    desc = nmod_country.20.desc
+	picture  = GFX_evt_fleet_good
+	location = root
+    is_triggered_only = yes
+
+    trigger = {
+
+
+        AND = {
+            owner = {
+                has_valid_civic = civic_nmod_stellar_migrants
+                NOT = {
+                    has_country_flag = nmod_recent_long_voyage
                 }
             }
-            planet_event = { id = nmod_country.21}
-        }
-        # Cleanup
-        random_system  = {
-            limit = {
-                has_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_static_arkship_source
+            check_variable = {
+                which = nmod_arkship_voyage_length
+                value >= 10
             }
-            remove_star_flag = nmod_stellar_pilgrim_origin_@event_target:nmod_static_arkship_source
+        }
+    }
+
+    immediate = {
+        owner = {
+            set_timed_country_flag = {
+                flag = nmod_recent_long_voyage # to prevent cheesing
+                days = 720
+            }
+        }
+    }
+
+    option = {
+        name = nmod_country.20.a
+        this.owner = {
+            add_monthly_resource_mult = {
+                resource = unity
+                value = 6
+                max = 100000
+                min = 100
+            }
         }
     }
 }

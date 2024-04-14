@@ -15,17 +15,21 @@
  nmod_backend.10.remove_food: "We must repurpose our agricultural space §R[[-]§!"
  nmod_backend.10.close: "No further changes"
 
- nmod_country.11.title: "TODO""
- nmod_country.11.desc: "TODO"
- nmod_country.11.a: "TODO"
+ nmod_country.11.title: "Pilgrim's Return: Valuables"
+ nmod_country.11.desc: "A battered freighter has hailed the crew of [This.GetName]. Bearing a number of returning Pilgrims, they carry a cargo of useful resources they have traded, bartered for and 'acquired' during their time in the galaxy."
+ nmod_country.11.a: "Wonderful"
 
- nmod_country.12.title: "TODO""
- nmod_country.12.desc: "TODO"
- nmod_country.12.a: "TODO"
+ nmod_country.12.title: "Pilgrim's Return: Trinkets"
+ nmod_country.12.desc: "Several shuttles of [This.Owner.GetSpeciesName] pilgrims have arrived at [This.GetName] bearing schematics and databanks recovered from their time in the wider galaxy.\n\nThey have offered this knowledge to the captain of [This.GetName] in exchange for being allowed to join the ship's crew."
+ nmod_country.12.a: "Excellent"
 
- nmod_country.13.title: "TODO""
- nmod_country.13.desc: "TODO"
- nmod_country.13.a: "TODO"
+ nmod_country.13.title: "Pilgrim's Return: No Signal"
+ nmod_country.13.desc: "A recent batch of pilgrims from [This.GetName] have repeatedly failed to make contact with any [This.Owner.GetAdj] vessels. Continued attempts are underway, but it appears unlikely that any will be found.\n\nTheir fate is unknown, but all are presumed lost."
+ nmod_country.13.a: "Tragic"
+
+ nmod_country.14.title: "Pilgrim's Return: Baubles"
+ nmod_country.14.desc: "A solitary pilgrim has arrived aboard [This.GetName] in a relatively dilapidated shuttle. However the shuttle's cargo bays are stuffed to the brim with valuable minor artifacts. "
+ nmod_country.14.a: "TODO"
 
  nmod_country.20.title: "TODO"
  nmod_country.20.desc: "TODO"
