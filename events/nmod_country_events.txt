@@ -165,7 +165,7 @@ planet_event = {
     id = nmod_country.21
     title = nmod_country.21.title
     desc = nmod_country.21.desc
-	picture  = GFX_evt_news_room
+	picture  = GFX_evt_fleet_neutral
 	location = root
     is_triggered_only = yes
 
