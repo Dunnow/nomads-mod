@@ -113,7 +113,12 @@ decision_nmod_embark_ship_desc: "TODO"
  civic_nmod_lost_homeworld: "Lost Homeworld"
  civic_nmod_lost_homeworld_desc: "Driven from their homeworld in the distant past, this race now wanders the stars, untethered from their home."
  civic_nmod_lost_homeworld_effects: "TODO"
- 
+
+ # Councillor Loc
+ councilor_nmod_adept_engineers: "Chief Engineer"
+ councilor_nmod_adept_engineers_custom_modifier_desc: "Each £job_researcher£[GetResearcher] also provides §G+0.1§! £engineering_research£ §Y$ENGINEERING$§!"
+ councilor_nmod_adept_engineers_desc: "The $councilor_nmod_adept_engineers$ is in charge of engineering and upkeep within the fleet."
+
  # Jobs Loc
  job_nmod_captain: "Captain"
  job_nmod_captain_plural: "Captains"

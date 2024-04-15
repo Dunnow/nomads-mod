@@ -1,0 +1,17 @@
+councilor_nmod_adept_engineers = {
+	leader_class = { official scientist }
+	is_leader_possible = {
+		OR = {
+			leader_class = official
+			leader_class = scientist
+		}
+	}
+	civic = civic_nmod_adept_engineers
+	custom_tooltip = "councilor_nmod_adept_engineers_custom_modifier_desc"
+	modifier = {
+		planet_researchers_engineering_research_produces_add = 0.1
+	}
+	ai_hiring_weight = {
+		inline_script = councilor_leader_weights
+	}
+}
