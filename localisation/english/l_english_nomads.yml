@@ -119,6 +119,18 @@ decision_nmod_embark_ship_desc: "TODO"
  councilor_nmod_adept_engineers_custom_modifier_desc: "Each £job_researcher£[GetResearcher] also provides §G+0.1§! £engineering_research£ §Y$ENGINEERING$§!"
  councilor_nmod_adept_engineers_desc: "The $councilor_nmod_adept_engineers$ is in charge of engineering and upkeep within the fleet."
 
+ councilor_nmod_celestial_caravans: "Galactic Broker"
+ councilor_nmod_celestial_caravans_desc: "The $councilor_nmod_celestial_caravans$ negotiates deals and oversees trade within the empire."
+
+ councilor_nmod_galactic_pilgrimages: "Expedition Master"
+ councilor_nmod_galactic_pilgrimages_desc: "The $councilor_nmod_galactic_pilgrimages$ oversees the safety and travels of young pilgrims in the greater galaxy."
+
+ councilor_nmod_lost_homeworld: "Ancestral Archivist"
+ councilor_nmod_lost_homeworld_desc: "The $councilor_nmod_lost_homeworld$ is charged with recording and remembering the Homeworld."
+
+ councilor_nmod_stellar_migrants: "Celestial Navigator"
+ councilor_nmod_stellar_migrants_desc: "The $councilor_nmod_stellar_migrants$ charts a course through the stars and guides the fleet safely."
+
  # Jobs Loc
  job_nmod_captain: "Captain"
  job_nmod_captain_plural: "Captains"
