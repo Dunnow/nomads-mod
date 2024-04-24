@@ -1,7 +1,7 @@
 entity = {
 	name = "nmod_arkship_ship_entity"
 	pdxmesh = "ark_ship_mesh"
-	scale = 2.5
+	scale = 1.5
 
 	game_data = {
 		size = 19 # Wtf is this for
