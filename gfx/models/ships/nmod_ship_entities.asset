@@ -10,5 +10,5 @@ entity = {
 
 	game_data = {
 		size = 19 # Wtf is this for
-
+	}
 }
