@@ -71,4 +71,8 @@ spriteTypes = {
 			animationframes = { 1 2 3 }
 		}
 	}
+	spriteType = { 
+		name = "GFX_planet_type_nmod_arkship"
+		textureFile = "gfx/interface/icons/nmod_arkship_planet_icon.dds"
+	}
 }
