@@ -93,7 +93,9 @@ decision_nmod_embark_ship_desc: "TODO"
  origin_nmod_nomadic_race: "Nomadic Race"
  origin_nmod_nomadic_race_desc: "$personality_nmod_nomad_default_personality_desc$"
  origin_tooltip_nmod_nomadic_race_effects: "go somewhere else"
- 
+ START_SCREEN_NMOD_NOMAD_DEFAULT: "We are a people without a home.\n\nThe [GetSpeciesName] are not a planet-bound race. Adrift among the stars, our civilization depends upon massive arkships for habitation, foodstuffs and survival.\n\nThe recent discovery of FTL travel promises to revolutionize our way of life. Journeys that once took a lifetime can now be completed in mere months. Our path to the stars is open."
+
+
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
  civic_nmod_adept_engineers_desc: "This society has a strong tradition of engineering and treasures mechanical skills - essential for a fleet bound civilization."
