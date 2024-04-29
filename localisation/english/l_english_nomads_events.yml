@@ -29,8 +29,8 @@
 
  nmod_country.14.title: "Pilgrim's Return: Baubles"
  nmod_country.14.desc: "A solitary pilgrim has arrived aboard [This.GetName] in a relatively dilapidated shuttle. However the shuttle's cargo bays are stuffed to the brim with valuable minor artifacts. "
- nmod_country.14.a: "TODO"
+ nmod_country.14.a: "Marvellous"
 
- nmod_country.20.title: "TODO"
- nmod_country.20.desc: "TODO"
- nmod_country.20.a: "TODO"
+ nmod_country.20.title: "A Journey of a Thousand Light-Years"
+ nmod_country.20.desc: "As the [This.GetName] settles into her berth in orbit of a new world, a distinct sense of satisfaction permeates the crew. A long voyage to new stars has refilled our people with a new sense of unity and common purpose."
+ nmod_country.20.a: "Excellent"
