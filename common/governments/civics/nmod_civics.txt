@@ -99,5 +99,6 @@ civic_nmod_lost_homeworld = {
 	random_weight = { base = @civic_default_random_weight }
     # I don't care about ai weight right now
 	modifier = {
+		country_unity_produces_mult = 0.15
 	}
 }

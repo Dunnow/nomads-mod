@@ -114,10 +114,10 @@ decision_nmod_embark_ship_desc: "TODO"
  civic_nmod_tiyanki_herders_effects: "TODO"
  civic_nmod_celestial_caravans: "Celestial Caravans"
  civic_nmod_celestial_caravans_desc: "This culture excels at commerce and trade. They use their vast nomadic flotillas to carry valuable goods and cargo across the void between worlds."
- civic_nmod_celestial_caravans_effects: "Receive a fraction of other empire's £trade_value£ §YTrade Value§!  in systems neighboring an arkship. This value decreases over time."
+ civic_nmod_celestial_caravans_effects: "Receive a fraction of other empire's £trade_value£ §YTrade Value§! in systems neighboring an arkship. This value decreases over time."
  civic_nmod_lost_homeworld: "Lost Homeworld"
  civic_nmod_lost_homeworld_desc: "Driven from their homeworld in the distant past, this race now wanders the stars, untethered from their home."
- civic_nmod_lost_homeworld_effects: "TODO"
+ civic_nmod_lost_homeworld_effects: "An §HAdvanced AI Empire§! will spawn on this empire's homeworld.\nThis Empire will receive special events focused around §Hrecovering§! their homeworld."
 
  # Councillor Loc
  councilor_nmod_adept_engineers: "Chief Engineer"
