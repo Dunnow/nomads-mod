@@ -356,3 +356,66 @@ nmod_refresh_resource_income = {
         }
     }
 }
+
+# Sums the total trade value of all neighbouring systems that don't belong to us. Planet scope
+nmod_get_neighbouring_trade_value = {
+    set_variable = { which = nmod_neighbour_trade value = 0 }
+    every_neighbor_system = {
+        limit = {
+            AND = {
+                exists = owner
+                NOT = { owner = { is_same_value = prevprev.owner } }  # We don't want it to work on systems we own.
+            }
+        }
+        export_trigger_value_to_variable = { trigger = has_system_trade_value variable = nmod_neighbour_trade_staging }
+        prev = {
+            change_variable = {
+                which = nmod_neighbour_trade
+                value = prev.nmod_neighbour_trade_staging
+            }
+        }
+        clear_variable = nmod_neighbour_trade_staging
+    }
+}
+
+# System Scope
+nmod_set_neighbouring_trade_collection_mult = {
+    # We want to allow a maximum of 5 years in a particular system.
+    set_variable = {
+        which = nmod_trade_attrition_mult
+        value = nmod_celestial_caravans_devastation
+    }
+    divide_variable = { which = nmod_trade_attrition_mult value = 60 } # As the attrition ticks up, we decrease value at a linear rate
+    # Ceiling it at 1
+    if = {
+        limit = {
+            check_variable = {
+                which = nmod_trade_attrition_mult
+                value > 1
+            }
+        }
+        set_variable = {
+            which = nmod_trade_attrition_mult
+            value = 1
+        }
+    }
+    # To get the % trade reduction, we do 1 - mult
+    set_variable = {
+        which = nmod_neighbour_trade_mult
+        value = 1
+    }
+    subtract_variable = {
+        which = nmod_neighbour_trade_mult
+        value = nmod_trade_attrition_mult
+    }
+
+    # Get a display value as well
+    set_variable = {
+        which = nmod_neighbour_trade_mult_display
+        value = nmod_neighbour_trade_mult
+    }
+    multiply_variable = {
+        which = nmod_neighbour_trade_mult_display
+        value = 100
+    }
+}

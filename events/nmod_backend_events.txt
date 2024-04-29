@@ -971,3 +971,129 @@ fleet_event = {
 		}
 	}
 }
+
+# Gatekeeper event for Celestial Caravans
+fleet_event = {
+	id = nmod_backend.70
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# fromfrom is the planet scope
+		fromfrom = {
+			planet_event = { id = nmod_backend.71 }
+		}
+		solar_system = {
+			starbase.fleet = {
+				add_modifier = {
+					modifier = nmod_celestial_caravans_trade_collection_buff
+					days = -1
+				}
+			}
+		}
+	}
+}
+
+# Celestial Caravans trade leech starter
+planet_event = {
+	id = nmod_backend.71
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			has_valid_civic = civic_nmod_celestial_caravans
+		}
+	}
+
+	immediate = {
+		solar_system = {
+			if = {
+				limit = { NOT = { is_variable_set = nmod_celestial_caravans_devastation }}
+				set_variable = {
+					which = nmod_celestial_caravans_devastation
+					value = 0
+				}
+			}
+			else = {
+				change_variable = {
+					which = nmod_celestial_caravans_devastation
+					value = 1
+				}
+			}
+			nmod_get_neighbouring_trade_value = yes
+			nmod_set_neighbouring_trade_collection_mult = yes
+			set_variable = {
+				which = nmod_neighbour_trade_collectable
+				value = nmod_neighbour_trade
+			}
+			multiply_variable = {
+				which = nmod_neighbour_trade_collectable
+				value = nmod_neighbour_trade_mult
+			} # This is the number we actually check
+		}
+		remove_modifier = nmod_celestial_caravans_trade_income
+		add_modifier = { modifier = nmod_celestial_caravans_trade_income mult = solar_system.nmod_neighbour_trade_collectable }
+		# Repeat event next month to update modifiers
+		planet_event = { id = nmod_backend.71 days = 30 }
+	}
+}
+
+# Celestial Caravans cleanup gatekeeper
+planet_event = {
+	id = nmod_backend.72
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		solar_system = {
+			system_event = { id = nmod_backend.73 }
+		}
+	}
+}
+
+# Celestial Caravans trade leech recovery
+system_event = {
+	id = nmod_backend.73
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		solar_system = {
+			not = {
+				# We only trigger this event when the last arkship leaves
+				any_system_planet = {
+					is_planet_class = pc_nmod_arkship
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_variable_set = nmod_celestial_caravans_devastation
+			}
+			subtract_variable = {
+				which = nmod_celestial_caravans_devastation
+				value = 0.5
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = nmod_celestial_caravans_devastation
+						value > 0
+					}
+				}
+				system_event = { id = nmod_backend.73 days = 30 } # Decreases at 1 per month
+			}
+			else = {
+				clear_variable = nmod_celestial_caravans_devastation
+				clear_variable = nmod_neighbour_trade_mult
+				clear_variable = nmod_neighbour_trade_attrition_mult
+				clear_variable = nmod_neighbour_trade
+				clear_variable = nmod_neighbour_trade_collectable
+			}
+		}
+	}
+}

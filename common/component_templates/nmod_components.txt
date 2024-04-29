@@ -24,7 +24,7 @@ utility_component_template = {
 
 	# Fleet scope
 	scripted_action_button_possible = {
-		exists = owner
+		exists = owner # Might want to consider using this as an opportunity to make the conditions more transparent
 	}
 
 	# On action

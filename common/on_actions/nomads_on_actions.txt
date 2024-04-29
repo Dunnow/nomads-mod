@@ -54,6 +54,7 @@ nmod_on_action_misc_packup_effects = {
 		nmod_backend.52 # Save resource income
 		nmod_backend.53 # Save pop count and pop growth
 		nmod_backend.54 # Save misc arkship stats
+		nmod_backend.72 # Celestial caravans trade devastation cleanup
 	}
 }
 nmod_on_action_misc_unpack_effects = {
@@ -62,5 +63,6 @@ nmod_on_action_misc_unpack_effects = {
 		nmod_backend.62 # Recalculate income modifiers after arkship is parked.
 		nmod_backend.65 # Clear all visited flags for the fleet
 		nmod_country.20 # Stellar migrants reward event
+		nmod_backend.70# Celestial Caravans trade calculation
 	}
 }

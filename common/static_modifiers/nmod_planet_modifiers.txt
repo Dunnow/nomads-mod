@@ -28,6 +28,15 @@ nmod_culture_specialty = {
 	icon = "gfx/interface/icons/planet_modifiers/pm_museum.dds"
 	icon_frame = 1
 }
+nmod_celestial_caravans_trade_income = {
+	trade_value_add = 1
+	icon = "gfx/interface/icons/planet_modifiers/pm_resources_2.dds"
+	icon_frame = 1
+}
+nmod_celestial_caravans_trade_collection_buff = {
+	starbase_trade_collection_range_add = 1
+}
+
 #nmod_increased_extraction_modifier = {
 #
 #	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"

@@ -2,7 +2,6 @@ civic_nmod_adept_engineers = {
 	description = "civic_nmod_adept_engineers_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
         origin = { value = origin_nmod_nomadic_race }
 	}
 	possible = {
@@ -32,15 +31,7 @@ civic_nmod_galactic_pilgrimages = {
 	description = "civic_nmod_galactic_pilgrimages_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
         origin = { value = origin_nmod_nomadic_race }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
-		}
 	}
 	random_weight = { base = @civic_default_random_weight }
     # I don't care about ai weight right now
@@ -55,15 +46,7 @@ civic_nmod_stellar_migrants = {
 	description = "civic_nmod_stellar_migrants_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
         origin = { value = origin_nmod_nomadic_race }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
-		}
 	}
 	random_weight = { base = @civic_default_random_weight }
     # I don't care about ai weight right now
@@ -97,19 +80,12 @@ civic_nmod_celestial_caravans = {
 	description = "civic_nmod_celestial_caravans_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
         origin = { value = origin_nmod_nomadic_race }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
-		}
 	}
 	random_weight = { base = @civic_default_random_weight }
     # I don't care about ai weight right now
 	modifier = {
+		trade_value_mult = 0.1
 	}
 }
 
@@ -118,15 +94,7 @@ civic_nmod_lost_homeworld = {
 	description = "civic_nmod_lost_homeworld_effects"
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
-		#authority = { NOT = { value = auth_corporate } }
         origin = { value = origin_nmod_nomadic_race }
-	}
-	possible = {
-		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
-		}
 	}
 	random_weight = { base = @civic_default_random_weight }
     # I don't care about ai weight right now
