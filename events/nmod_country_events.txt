@@ -155,27 +155,23 @@ fleet_event = {
     }
 }
 
-# Stellar Migrants
-# Reference target planet as nmod_static_arkship_target
-# Reference source fleet as nmod_static_arkship_source
+# Lost homeworld starter event for player
 
-planet_event = {
-    id = nmod_country.21
-    title = nmod_country.21.title
-    desc = nmod_country.21.desc
-	picture  = GFX_evt_fleet_neutral
+country_event = {
+    id = nmod_country.30
+    title = nmod_country.30.title
+    desc = nmod_country.30.desc
+	picture  = GFX_evt_mercenary_fleet
 	location = root
     is_triggered_only = yes
 
     option = {
-        name = nmod_country.21.a
-        this.owner = {
-            add_monthly_resource_mult = {
-                resource = unity
-                value = 6
-                max = 100000
-                min = 100
-            }
-        }
+        name = nmod_country.30.a
+        trigger = { has_valid_civic = civic_nmod_lost_homeworld}
+    }
+    # This should never trigger lol. Just a base case to be safe
+    option = {
+        name = nmod_country.30.b
+        trigger = { NOT = { has_valid_civic = civic_nmod_lost_homeworld } }
     }
 }

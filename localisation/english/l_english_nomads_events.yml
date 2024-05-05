@@ -32,5 +32,15 @@
  nmod_country.14.a: "Marvellous"
 
  nmod_country.20.title: "A Journey of a Thousand Light-Years"
- nmod_country.20.desc: "As the [This.GetName] settles into her berth in orbit of a new world, a distinct sense of satisfaction permeates the crew. A long voyage to new stars has refilled our people with a new sense of unity and common purpose."
+ nmod_country.20.desc: "As the [This.GetName] settles into her berth in orbit of a new world, a distinct sense of satisfaction permeates the crew. A long voyage to distant stars has refilled our people with a new sense of unity and common purpose."
  nmod_country.20.a: "Excellent"
+
+ nmod_country.30.title: "The Memory of Home"
+ nmod_country.30.desc: "machines took my fucking planet man"
+ nmod_country.30.a: "One day we will see [This.owner_main_species.home_planet.GetName]'s skies again."
+ nmod_country.30.b: "Sorry what does this have to do with us?"
+
+ nmod_country.31.title: "Familiar Faces"
+ nmod_country.31.desc: "TODO"
+ nmod_country.31.a: "We will return to [This.owner_main_species.home_planet.GetName], no matter what." # Military
+ nmod_country.31.b: "Perhaps we ought to look to the future instead of dwelling on the past." # Give up
