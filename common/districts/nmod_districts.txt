@@ -148,8 +148,55 @@ district_nmod_industry = {
 
 	planet_modifier = {
 		planet_housing_add = 4
-		job_artisan_add = 1
-		job_foundry_add = 1
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_crafter_empire = no
+			}
+		}
+		modifier = {
+			job_artisan_add = 1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = { is_crafter_empire = yes }
+		}
+		modifier = {
+			job_artificer_add = 1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = no
+			}
+		}
+		modifier = {
+			job_foundry_add = 1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = yes
+			}
+		}
+		modifier = {
+			job_catalytic_technician_add = 1
+		}
 	}
 
 	# Designation Job Changes
@@ -161,10 +208,8 @@ district_nmod_industry = {
 			}
 			exists = owner
 			owner = {
-				OR = {
-					is_regular_empire = yes
-					is_nomad_empire = yes
-				}
+				is_regular_empire = yes
+				is_crafter_empire = no
 			}
 		}
 		modifier = {
@@ -180,14 +225,46 @@ district_nmod_industry = {
 			}
 			exists = owner
 			owner = {
-				OR = {
-					is_regular_empire = yes
-					is_nomad_empire = yes
-				}
+				is_regular_empire = yes
+				is_crafter_empire = yes
+			}
+		}
+		modifier = {
+			job_artificer_add = -1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			OR = {
+				has_designation = col_foundry
+				has_designation = col_capital_foundry
+			}
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = no
 			}
 		}
 		modifier = {
 			job_foundry_add = 1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			OR = {
+				has_designation = col_foundry
+				has_designation = col_capital_foundry
+			}
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = yes
+			}
+		}
+		modifier = {
+			job_catalytic_technician_add = 1
 		}
 	}
 
@@ -200,10 +277,8 @@ district_nmod_industry = {
 
 			exists = owner
 			owner = {
-				OR = {
-					is_regular_empire = yes
-					is_nomad_empire = yes
-				}
+				is_regular_empire = yes
+				is_crafter_empire = no
 			}
 		}
 		modifier = {
@@ -220,15 +295,97 @@ district_nmod_industry = {
 
 			exists = owner
 			owner = {
-				OR = {
-					is_regular_empire = yes
-					is_nomad_empire = yes
-				}
+				is_regular_empire = yes
+				is_crafter_empire = yes
+			}
+		}
+		modifier = {
+			job_artificer_add = 1
+		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			OR = {
+				has_designation = col_factory
+				has_designation = col_capital_factory
+			}
+
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = no
 			}
 		}
 		modifier = {
 			job_foundry_add = -1
 		}
+	}
+
+	triggered_planet_modifier = {
+		potential = {
+			OR = {
+				has_designation = col_factory
+				has_designation = col_capital_factory
+			}
+
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = yes
+			}
+		}
+		modifier = {
+			job_catalytic_technician_add = -1
+		}
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_crafter_empire = no
+			}
+			NOT = { has_designation = col_foundry }
+		}
+		text = job_artisan_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_crafter_empire = yes
+			}
+			NOT = { has_designation = col_foundry }
+		}
+		text = job_artificer_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = no
+			}
+			NOT = { has_designation = col_factory }
+		}
+		text = job_foundry_effect_desc
+	}
+
+	triggered_desc = {
+		trigger = {
+			exists = owner
+			owner = {
+				is_regular_empire = yes
+				is_catalytic_empire = yes
+			}
+			NOT = { has_designation = col_factory }
+		}
+		text = job_catalytic_technician_effect_desc
 	}
 }
 
