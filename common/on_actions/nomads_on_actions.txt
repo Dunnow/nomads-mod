@@ -34,6 +34,12 @@ on_entering_system_fleet = {
 	}
 }
 
+on_first_contact_finished = {
+	events = {
+		nmod_country.31 # Lost homeworld first contact event.
+	}
+}
+
 # Note that on actions carries a danger of race conditions. Use a gatekeeper event for any events
 # that cannot be run in parallel.
 nmod_on_action_save_constructions = {

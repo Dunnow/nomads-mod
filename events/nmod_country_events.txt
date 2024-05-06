@@ -156,7 +156,6 @@ fleet_event = {
 }
 
 # Lost homeworld starter event for player
-
 country_event = {
     id = nmod_country.30
     title = nmod_country.30.title
@@ -175,3 +174,59 @@ country_event = {
         trigger = { NOT = { has_valid_civic = civic_nmod_lost_homeworld } }
     }
 }
+
+first_contact_event = {
+	id = nmod_country.31
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		owner = {
+			country_event = {
+				id = nmod_country.32
+				scopes = { from = from }
+			}
+		}
+	}
+}
+
+# We've made contact with our homeworld's occupiers. Fired on first contact on_action
+# From = other empire.
+country_event = {
+    id = nmod_country.32
+    title = nmod_country.32.title
+    desc = nmod_country.32.desc
+	picture  = GFX_evt_mysterious_signal
+	location = root
+    is_triggered_only = yes
+
+    trigger = {
+        owner  = {
+            has_valid_civic = civic_nmod_lost_homeworld
+            from = {
+                has_country_flag = nmod_lost_homeworld_parent_of@prev
+            }
+        }
+    }
+
+    # Confrontation option.
+    option = {
+        name = nmod_country.32.a
+        this.owner_main_species.home_planet.solar_system = {
+            add_claims = { who = root num_of_claims = 10 }
+        }
+        add_resource = { influence = 100 }
+        add_modifier = {
+            modifier = nmod_vengeful_return
+        }
+    }
+    # Conceding option
+    option = {
+        name = nmod_country.32.b
+        add_resource = { unity = 5000 }
+        add_modifier = {
+            modifier = nmod_a_gentler_path
+        }
+    }
+}
+

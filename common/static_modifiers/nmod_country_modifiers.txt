@@ -1,0 +1,10 @@
+# Lost Homeworld violent path
+nmod_vengeful_return = {
+    shipclass_military_build_speed_mult = 0.1
+    country_naval_cap_mult = 0.15
+}
+# Lost Homeworld peaceful path
+nmod_a_gentler_path = {
+    country_unity_produces_mult = 0.1
+    pc_nmod_arkship_habitability = 0.1
+}
