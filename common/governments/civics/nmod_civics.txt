@@ -89,9 +89,10 @@ civic_nmod_celestial_caravans = {
 	}
 }
 
-# Lost Homeworld (tomb world / dead)
+# Lost Homeworld (Evil machines took it)
 civic_nmod_lost_homeworld = {
 	description = "civic_nmod_lost_homeworld_effects"
+	modification = no
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
         origin = { value = origin_nmod_nomadic_race }
