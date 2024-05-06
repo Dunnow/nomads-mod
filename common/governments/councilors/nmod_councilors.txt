@@ -69,24 +69,6 @@ councilor_nmod_lost_homeworld = {
 	}
 }
 
-councilor_nmod_lost_homeworld = {
-	leader_class = { scientist commander }
-	is_leader_possible = {
-		OR = {
-			leader_class = scientist
-			leader_class = commander
-		}
-	}
-	civic = civic_nmod_lost_homeworld
-	#custom_tooltip = "councilor_nmod_adept_engineers_custom_modifier_desc"
-	modifier = {
-		country_unity_produces_mult = 0.02
-	}
-	ai_hiring_weight = {
-		inline_script = councilor_leader_weights
-	}
-}
-
 councilor_nmod_stellar_migrants = {
 	leader_class = { scientist commander }
 	is_leader_possible = {
