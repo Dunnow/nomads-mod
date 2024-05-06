@@ -123,8 +123,6 @@ can_specialise_arkship_further = {
 }
 
 # Allows future compatibility
-# TODO: add some handling for checking when we are a country scope, because apparently that happens? No gameplay effect but error spam
-# Alternately add a duplicate trigger for that
 nmod_is_arkship = {
     is_ship_size = nmod_arkship
 }
