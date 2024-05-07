@@ -75,4 +75,12 @@ spriteTypes = {
 		name = "GFX_planet_type_nmod_arkship"
 		textureFile = "gfx/interface/icons/nmod_arkship_planet_icon.dds"
 	}
+	spriteType = {
+		name = "GFX_wg_nmod_anti_ai_purge"
+		textureFile = "gfx/interface/icons/diplomacy/diplomacy_status_casus_belli_holder.dds"
+	}
+	spriteType = {
+		name = "GFX_wg_nmod_resist_ai_purge"
+		textureFile = "gfx/interface/icons/diplomacy/diplomacy_status_casus_belli_target.dds"
+	}
 }

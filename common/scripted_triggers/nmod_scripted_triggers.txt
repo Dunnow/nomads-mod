@@ -168,3 +168,17 @@ nmod_has_taken_long_voyage = {
         }
     }
 }
+
+# War scope
+nmod_is_at_war_with_country = {
+    OR = {
+        AND = {
+            is_war_participant = { who = $COUNTRY_A$ side = defenders }
+            is_war_participant = { who = $COUNTRY_B$  side = attackers }
+        }
+        AND = {
+            is_war_participant = { who = $COUNTRY_A$  side = attackers }
+            is_war_participant = { who = $COUNTRY_B$  side = defenders }
+        }
+    }
+}

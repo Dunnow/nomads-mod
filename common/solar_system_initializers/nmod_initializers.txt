@@ -118,6 +118,7 @@ nmod_lost_homeworld = {
 			}
 			last_created_country = {
 				save_event_target_as = nmod_lost_homeworld_parent
+				save_global_event_target_as = nmod_lost_homeworld_parent_of_@event_target:nmod_lost_homeworld_child
 				save_event_target_as = lost_colony_parent # We do this so we can piggyback of the vanilla lost colony code.
 				add_resource = {
 					minerals = 2400
