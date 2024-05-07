@@ -13,10 +13,23 @@
  nmod_celestial_caravans_trade_income_desc: "§WOur neighbours produce£trade_value£ §Y[solar_system.nmod_neighbour_trade]§!. We have been collecting §YTrade Value§! for §Y([solar_system.nmod_celestial_caravans_devastation]/60)§! months and are doing so at §Y[solar_system.nmod_neighbour_trade_mult_display]%§! efficiency§!\n\nThe goods of a hundred worlds aboard our ships mean our fleets are always greeted with warm welcomes and open pockets."
 
  nmod_a_gentler_path: "A Gentler Path"
- nmod_a_gentler_path_desc: "An eye for an optical processor makes the whole world blind. We must accept the loss of our homeworld and fully commit to our future in the stars."
+ nmod_a_gentler_path_desc: "An eye for an optical processor makes the whole world blind. We must accept that we may never recover our homeworld and fully commit to our future in the stars."
 
- nmod_vengeful_return: "A Vengeful Return"
+ nmod_vengeful_return: "Vengeful Return"
  nmod_vengeful_return_desc: "Centuries ago our ancestors were thrown from their home into the cold void. We will return, no matter what."
+
+ nmod_homeworld_crusade: "Homeworld Crusade"
+ nmod_homeworld_crusade_desc: "We were driven from our homes, forced into the void like vermin. Never again."
+
+ nmod_homewards_bound: "Homewards Bound"
+ nmod_homewards_bound_desc: "Our resolve must be unshakable in the recovery of our home."
+
+ # Casus Belli and War Goals
+ casus_belli_nmod_anti_ai_purge: "AI Purge"
+ war_goal_wg_nmod_anti_ai_purge: "Terminate Threat"
+ war_goal_wg_nmod_anti_ai_purge_desc: "War is waged to exterminate a hostile machine intelligence."
+ war_goal_wg_nmod_resist_ai_purge: "Resist Termination"
+ war_goal_wg_nmod_resist_ai_purge_desc: "War is waged to oppose termination."
 
  # Personality Loc
  personality_nmod_nomad_default_personality: "Voidborne Nomads"
