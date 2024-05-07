@@ -212,17 +212,25 @@ country_event = {
     # Confrontation option.
     option = {
         name = nmod_country.32.a
-        this.owner_main_species.home_planet.solar_system = {
-            add_claims = { who = root num_of_claims = 10 }
+        add_casus_belli = {
+            type = nmod_anti_ai_purge
+            who = from
+            days = -1
         }
-        add_resource = { influence = 100 }
+        add_resource = { unity = 5000 }
         add_modifier = {
             modifier = nmod_vengeful_return
+        }
+        hidden_effect = {
+            set_country_flag = nmod_homeworld_ai_purge
         }
     }
     # Conceding option
     option = {
         name = nmod_country.32.b
+        this.owner_main_species.home_planet.solar_system = {
+            add_claims = { who = root num_of_claims = 10 }
+        }
         add_resource = { unity = 5000 }
         add_modifier = {
             modifier = nmod_a_gentler_path
@@ -230,3 +238,90 @@ country_event = {
     }
 }
 
+# Lost homeworld first war with geth expy
+country_event = {
+    id = nmod_country.33
+    title = nmod_country.33.title
+    desc = {
+        trigger = {
+            NOT = { has_country_flag = nmod_lost_homeworld_fought_first_war }
+        }
+        text = nmod_country.33.firstwar.desc
+    }
+    desc = {
+        trigger = {
+            has_country_flag = nmod_lost_homeworld_fought_first_war
+        }
+        text = nmod_country.33.war.desc
+    }
+	picture  = GFX_evt_small_space_battle
+	location = root
+	show_sound = event_red_alert
+    is_triggered_only = yes
+
+    trigger = {
+		has_valid_civic = civic_nmod_lost_homeworld
+        from = { # From is the war scope
+            nmod_is_at_war_with_country = {
+                COUNTRY_A = root
+                COUNTRY_B = event_target:nmod_lost_homeworld_parent_of_@root
+            }
+		}
+	}
+
+    # Firm resolve
+    option = {
+        name = nmod_country.33.a
+        add_modifier = {
+            modifier = nmod_homewards_bound
+            years = 10
+        }
+        hidden_effect = {
+            set_country_flag = nmod_lost_homeworld_fought_first_war
+        }
+    }
+    # RIP AND TEAR
+    option = {
+        name = nmod_country.33.b
+        trigger = { has_modifier = nmod_vengeful_return}
+        add_modifier = {
+            modifier = nmod_homeworld_crusade
+            years = 10
+        }
+        hidden_effect = {
+            set_country_flag = nmod_lost_homeworld_fought_first_war
+        }
+    }
+}
+
+# Lost homeworld event for when we take ownership of our homeworld
+# From = new owner, fromfrom = old owner
+planet_event = {
+    id = nmod_country.34
+    title = nmod_country.34.title
+    desc = nmod_country.34.desc
+	picture  = GFX_evt_victorious_army
+	location = root
+    is_triggered_only = yes
+
+    trigger = {
+        AND = {
+            fromfrom = {
+                exists = this
+                has_country_flag = nmod_lost_homeworld_parent_of@prev.from# this might be dodgy
+            }
+            is_same_value = from.owner_main_species.home_planet
+        }
+    }
+
+    option = {
+        name = nmod_country.34.a
+        owner = {
+            add_resource = { unity = 10000 }
+        }
+        add_modifier = {
+            modifier = nmod_recovered_home
+            days = -1
+        }
+    }
+}
