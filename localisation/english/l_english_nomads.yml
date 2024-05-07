@@ -24,6 +24,9 @@
  nmod_homewards_bound: "Homewards Bound"
  nmod_homewards_bound_desc: "Our resolve must be unshakable in the recovery of our home."
 
+ nmod_recovered_home: "Recovered Home"
+ nmod_recovered_home_desc: "This world is the birthplace of our species. All shall contribute to building its future."
+
  # Casus Belli and War Goals
  casus_belli_nmod_anti_ai_purge: "AI Purge"
  war_goal_wg_nmod_anti_ai_purge: "Terminate Threat"
