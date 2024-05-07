@@ -26,6 +26,7 @@ origin_nmod_nomadic_race = {
 				# No low tech starts - those are dumb.
 				value = civic_eager_explorers
 				value = civic_privatized_exploration
+				value = civic_agrarian_idyll
 			}
 		}
 	}
