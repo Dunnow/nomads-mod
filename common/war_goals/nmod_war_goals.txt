@@ -59,13 +59,7 @@ wg_nmod_resist_ai_purge = {
 	surrender_acceptance = -1000
 
 	potential = {
-        always = no # TEMP TEST
-		from = {
-			OR = {
-				#has_valid_civic = civic_fanatic_purifiers
-				#has_valid_civic = civic_machine_terminator
-			}
-		}
+        always = no
 	}
 	possible = {
 		always = yes
