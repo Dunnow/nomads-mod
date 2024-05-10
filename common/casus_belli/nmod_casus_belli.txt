@@ -7,10 +7,14 @@ nmod_anti_ai_purge = {
             is_country_type = nomad_default
         }
         from = {
-            is_machine_empire = yes
+            OR = {
+                is_machine_empire = yes
+                is_individual_machine = yes
+            }
         }
         OR = {
             this = { has_country_flag = nmod_galactic_ai_purge }
+            this = { has_valid_civic = civic_nmod_butlerian_jihad }
             # For when we grant it by script
             AND = {
                 has_country_flag = nmod_homeworld_ai_purge
