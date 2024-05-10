@@ -143,6 +143,10 @@
  civic_nmod_lost_homeworld_desc: "Driven from their homeworld in the distant past, this race now wanders the stars, untethered from their home."
  civic_nmod_lost_homeworld_effects: "An §HAdvanced AI Empire§! will spawn on this empire's homeworld.\nThis Empire will receive special events focused around §Hrecovering§! their homeworld."
 
+ civic_nmod_butlerian_jihad: "AI Crusaders"
+ civic_nmod_butlerian_jihad_desc: "§rThou shalt not make a machine in the likeness of a sapient mind.§!\n\nThis society is utterly intolerant of machine civilizations and seeks to extinguish them wherever they are found."
+ civic_nmod_butlerian_jihad_effects: "Unlocks the §Y$casus_belli_nmod_anti_ai_purge$§! casus belli against all §YMachine Empires§!."
+
  # Councillor Loc
  councilor_nmod_adept_engineers: "Chief Engineer"
  councilor_nmod_adept_engineers_custom_modifier_desc: "Each £job_researcher£[GetResearcher] also provides §G+0.1§! £engineering_research£ §Y$ENGINEERING$§!"

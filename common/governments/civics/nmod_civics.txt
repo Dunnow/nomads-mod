@@ -103,3 +103,29 @@ civic_nmod_lost_homeworld = {
 		country_unity_produces_mult = 0.15
 	}
 }
+
+# Lost Homeworld (Evil machines took it)
+civic_nmod_butlerian_jihad = {
+	description = "civic_nmod_butlerian_jihad_effects"
+	potential = {
+		ethics = { NOT = { value = ethic_gestalt_consciousness } }
+
+		species_archetype = { NOT = { value = ROBOT} }
+		species_archetype = { NOT = { value = MACHINE } }
+	}
+	possible = {
+		ethics = {
+			OR = {
+				value = ethic_fanatic_spiritualist
+				value = ethic_spiritualist
+			}
+		}
+	}
+	random_weight = { base = 0 }
+
+	modifier = {
+		ship_fire_rate_mult = 0.25
+		country_naval_cap_mult = 0.15
+		starbase_shipyard_build_cost_mult = -0.15
+	}
+}
