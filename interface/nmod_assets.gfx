@@ -83,4 +83,12 @@ spriteTypes = {
 		name = "GFX_wg_nmod_resist_ai_purge"
 		textureFile = "gfx/interface/icons/diplomacy/diplomacy_status_casus_belli_target.dds"
 	}
+	spriteType = {
+		name = "GFX_text_nmod_lost_homeworld"
+		textureFile = "gfx/interface/icons/governments/civics/civic_nmod_lost_homeworld.dds"
+	}
+	spriteType = {
+		name = "GFX_text_nmod_butlerian_jihad"
+		textureFile = "gfx/interface/icons/governments/civics/civic_nmod_butlerian_jihad.dds"
+	}
 }

@@ -300,7 +300,7 @@ planet_event = {
     id = nmod_country.34
     title = nmod_country.34.title
     desc = nmod_country.34.desc
-	picture  = GFX_evt_victorious_army
+	picture  = GFX_evt_crisis_defeated
 	location = root
     is_triggered_only = yes
 
@@ -311,6 +311,15 @@ planet_event = {
                 has_country_flag = nmod_lost_homeworld_parent_of@prev.from# this might be dodgy
             }
             is_same_value = from.owner_main_species.home_planet
+        }
+    }
+
+    immediate = {
+        owner = {
+            country_event = {
+                id = nmod_country.35
+                days = 3600
+            }
         }
     }
 
@@ -325,3 +334,39 @@ planet_event = {
         }
     }
 }
+
+# Lost homeworld event for butlerian jihad
+country_event = {
+    id = nmod_country.35
+    title = nmod_country.35.title
+    desc = nmod_country.35.desc
+	picture  = GFX_evt_victorious_army
+	location = root
+    is_triggered_only = yes
+
+    option = {
+        name = nmod_country.35.a
+        hidden_effect = {
+            force_remove_civic = civic_nmod_lost_homeworld
+            force_add_civic = civic_nmod_butlerian_jihad
+            set_government_cooldown = no
+            if = {
+                limit = {
+                    NOT = {
+                        has_ethic = ethic_fanatic_spiritualist
+                    }
+                }
+                shift_ethic = ethic_spiritualist
+            }
+        }
+        allow = {
+            is_individual_machine = no
+        }
+        custom_tooltip = nmod_butlerian_switch
+    }
+
+    option = {
+        name = nmod_country.35.b
+    }
+}
+

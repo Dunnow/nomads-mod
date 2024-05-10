@@ -36,7 +36,7 @@
  nmod_country.20.a: "Excellent"
 
  nmod_country.30.title: "The Memory of Home"
- nmod_country.30.desc: "machines took my fucking planet man"
+ nmod_country.30.desc: "TODO"
  nmod_country.30.a: "One day we will see [This.owner_main_species.home_planet.GetName]'s skies again."
  nmod_country.30.b: "Sorry what does this have to do with us?"
 
@@ -51,6 +51,12 @@
  nmod_country.33.a: "We shall retake [This.owner_main_species.home_planet.GetName]." # Firm return
  nmod_country.33.b: "Vengeance for our ancestors! Destroy the machines!" # Angry return
 
- nmod_country.34.title: "TODO"
- nmod_country.34.desc: "TODO"
- nmod_country.34.a: "TODO"
+ nmod_country.34.title: "Homecoming"
+ nmod_country.34.desc: "We've done it.\n\nCenturies after our ancestors were driven from §Y[This.GetName]§! by the §Y[FromFrom.GetName]§! and forced into the stars, we have finally recaptured our homeworld.\n\nThere is still much work to be done, debris to be cleared, structures to demolish and cities to build, but at long last, the §Y[This.owner_main_species.GetName]§! people have a home again."
+ nmod_country.34.a: "At last."
+
+ nmod_country.35.title: "The Next Crusade"
+ nmod_country.35.desc: "Although we have beaten back the machines that occupied §Y[This.owner_main_species.home_planet.GetName]§! and liberated our home, the galaxy is not yet free from their kind.\n\nAmong the stars there are still machine empires. For as long as these soulless minds exist, organic life may never truly be safe from the iron menace.\n\nThere are some in our society who are unwilling to accept this danger. They insist that the "
+ nmod_country.35.a: "Eradicating AI from the galaxy is the §Y[This.owner_main_species.GetName]§! species' sacred duty."
+ nmod_country.35.b: "No, we've fought enough. Let us enjoy what we have."
+ nmod_butlerian_switch: "We will be able to use the §Y$casus_belli_nmod_anti_ai_purge$§! casus belli against all machine empires.\n\nReplace £nmod_lost_homeworld£ §Y$civic_nmod_lost_homeworld$§! with £nmod_butlerian_jihad£ §Y$civic_nmod_butlerian_jihad$§!\n\nOur ethics will shift towards §Y$ethic_spiritualist$§!"
