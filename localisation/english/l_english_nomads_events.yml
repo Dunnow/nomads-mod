@@ -36,7 +36,7 @@
  nmod_country.20.a: "Excellent"
 
  nmod_country.30.title: "The Memory of Home"
- nmod_country.30.desc: "TODO"
+ nmod_country.30.desc: "Centuries ago, our ancestors called §Y[This.owner_main_species.home_planet.GetName]§! home. It was where the first primordial §Y[This.owner_main_species.GetNamePlural]§! took their first steps. It was where our ancestors built great civilization and mighty works.\n\nIn their hubris our ancestors built machines and automata to aid them. Simple at first, but growing complexity and intelligence.\n\n When the end came, it was quicker than anyone could have realised. With their own weapons turned against them, our ancestors never stood a chance.\n\nOnly the descendants of miners and ship's crew in the outer system - our predecessors, were able to escape. For many years since we have wandered the void, untethered from our species cradle."
  nmod_country.30.a: "One day we will see [This.owner_main_species.home_planet.GetName]'s skies again."
  nmod_country.30.b: "Sorry what does this have to do with us?"
 

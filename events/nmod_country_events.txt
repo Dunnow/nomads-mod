@@ -164,6 +164,10 @@ country_event = {
 	location = root
     is_triggered_only = yes
 
+    trigger = {
+        has_valid_civic = civic_nmod_lost_homeworld
+    }
+
     option = {
         name = nmod_country.30.a
         trigger = { has_valid_civic = civic_nmod_lost_homeworld}
