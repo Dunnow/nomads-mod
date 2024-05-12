@@ -110,7 +110,7 @@
  district_nmod_culture: "Entertainment Zones"
  district_nmod_culture_desc: "Sections of the ship dedicated entirely to recreation and cultural practices."
  district_nmod_energy: "Reactor Zones"
- district_nmod_energy_desc: "Large scale reactor produce that power that drives a fleet through the stars."
+ district_nmod_energy_desc: "Large scale reactor produce the power that drives a fleet through the stars."
  district_nmod_mining: "Mineral Extraction Zones"
  district_nmod_mining_desc: "Dedicated shuttle teams meticulously gather resources from interstellar debris and local asteroids. "
  district_nmod_farming: "Hydroponics Zones"
@@ -122,6 +122,8 @@
  origin_tooltip_nmod_nomadic_race_effects: "go somewhere else"
  START_SCREEN_NMOD_NOMAD_DEFAULT: "We are a people without a home.\n\nThe [GetSpeciesName] are not a planet-bound race. Adrift among the stars, our civilization depends upon massive arkships for habitation, foodstuffs and survival.\n\nThe recent discovery of FTL travel promises to revolutionize our way of life. Journeys that once took a lifetime can now be completed in mere months. Our path to the stars is open."
 
+ nmod_nomad_default_start_NAME: "Nomads"
+ nmod_nomad_default_start_DESC: "This will always be the starting system when using the $origin_nmod_nomadic_race$ Origin"
 
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"

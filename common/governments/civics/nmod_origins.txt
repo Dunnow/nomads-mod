@@ -9,7 +9,7 @@ origin_nmod_nomadic_race = {
 	# TODO: Add initializers
 
 	# STAND IN
-	initializers = { void_dweller_system }
+	initializers = { nmod_nomad_default_start }
 
 	non_colonizable_planet_class_neighbor = yes
 
