@@ -104,7 +104,6 @@ building_nmod_engineering_workshop = {
 		NOR = {
 			has_modifier = resort_colony
 			has_modifier = slave_colony
-			has_modifier = crucible_colony
 		}
 		OR = {
 			owner = {
@@ -121,7 +120,6 @@ building_nmod_engineering_workshop = {
 		OR = {
 			has_modifier = resort_colony
 			has_modifier = slave_colony
-			has_modifier = crucible_colony
 		}
 	}
 

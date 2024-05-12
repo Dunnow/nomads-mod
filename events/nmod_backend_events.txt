@@ -983,14 +983,15 @@ fleet_event = {
 		fromfrom = {
 			planet_event = { id = nmod_backend.71 }
 		}
-		solar_system = {
-			starbase.fleet = {
-				add_modifier = {
-					modifier = nmod_celestial_caravans_trade_collection_buff
-					days = -1
-				}
-			}
-		}
+		# This doesn't seem to work, so the commented out
+		#solar_system = {
+		#	starbase.fleet = {
+		#		add_modifier = {
+		#			modifier = nmod_celestial_caravans_trade_collection_buff
+		#			days = -1
+		#		}
+		#	}
+		#}
 	}
 }
 

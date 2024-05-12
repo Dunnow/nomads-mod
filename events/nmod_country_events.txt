@@ -310,10 +310,7 @@ planet_event = {
 
     trigger = {
         AND = {
-            fromfrom = {
-                exists = this
-                has_country_flag = nmod_lost_homeworld_parent_of@prev.from# this might be dodgy
-            }
+            from = { has_valid_civic = civic_nmod_lost_homeworld }
             is_same_value = from.owner_main_species.home_planet
         }
     }
