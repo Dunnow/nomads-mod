@@ -887,17 +887,6 @@ fleet_event = {
 				nmod_set_country_type = { COUNTRY_TYPE = default }
 			}
 		}
-		# Check for stellar pilgrims
-		if = {
-			limit = {
-				owner = {
-					has_valid_civic = civic_nmod_stellar_migrants
-				}
-			}
-			fromfrom = {
-				planet_event = { id = nmod_country.20}
-			}
-		}
 	}
 }
 
