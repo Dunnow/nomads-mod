@@ -181,7 +181,7 @@ planet_event = {
     is_triggered_only = yes
 
 	trigger = {
-		nmod_is_arkship = yes
+		is_planet_class = pc_nmod_arkship
 	}
 
     immediate = {
