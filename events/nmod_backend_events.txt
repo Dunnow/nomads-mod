@@ -174,10 +174,15 @@ planet_event = {
 	}
 }
 
+# This event may be redundant, but I'm keeping it for now
 planet_event = {
     id = nmod_backend.20
     hide_window = yes
     is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
 
     immediate = {
 		remove_all_buildings = yes
