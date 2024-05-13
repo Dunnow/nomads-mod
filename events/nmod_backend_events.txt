@@ -200,7 +200,7 @@ planet_event = {
     is_triggered_only = yes
 
 	# For sanity's sake please keep this minimised.
-	# It'd be nice to trim this down to buildings that are valid only
+	# TODO: Trim this down to only include buildings that are valid
 	immediate = {
 		# Save the temp variable
 		export_trigger_value_to_variable = {
@@ -214,11 +214,10 @@ planet_event = {
 				value = prev.nmod_temp_building_count_display_value
 			}
 		}
-		
 		# nmod buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING =  building_nmod_engineering_workshop }
-		# Vanilla 3.10.4 buildings, without holdings / branch office buildings
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_engineering_workshop }
+		# Vanilla 3.12.1 buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_major_capital }
@@ -239,6 +238,14 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_machine_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_hive_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_major_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_system_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_deployment_post_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_major_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_system_capital_nanotech }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_plant }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_complex }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_assembly_plant }
@@ -277,6 +284,7 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_energy_nexus }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_resource_silo }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_1 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_3 }
@@ -402,32 +410,157 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_instrument_sanctum }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_whisperers_sanctum }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_control_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_hive_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_palace }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_hab_fe_capital }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_master_archive }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_empyrean_shrine }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_cryo_chamber }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_emporium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_complex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_replicator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_3_singularity }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_micro_forge }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_sky_dome }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_dome }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_fortress }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_stronghold }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_security_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_security_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_market_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_market_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_private_mining_consortium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_food_conglomerate }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_virtual_entertainment_studios }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_private_shipyards }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_military_contractors }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_public_relations_office }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_private_research_initiative }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_amusement_megaplex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_commercial_forum }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_corporate_embassy }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_wildcat_miners }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_bio_reprocessing_facilities }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_underground_chemists }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_wrecking_yards }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_pirate_haven }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_underground_clubs }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_syndicate_outreach_office }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_illicit_research_labs }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_smuggling_rings }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_disinformation_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_subversive_shrine }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_temple_of_prosperity }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_executive_retreat }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_xeno_tourism_agency }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_concession_port }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_knightly_theme_park }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_corporate_clinics }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_augmentation_bazaars_branch }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_garrison }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_orbital_assembly_complex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_propaganda_office }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_satellite_campus }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_emporium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_aid_agency }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_energy_requisitorium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_material_requisitorium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_produce_requisitorium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_splinter_hive }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_distributed_processing }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_offspring_nest }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_offworld_foundry }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_overlord_vigil_command }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_parasitic_algorithms }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_noble_vacation_homes }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_dread_outpost }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_communal_housing_outreach }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_idyllic_bloom }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_reemployment_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_recruitment_office }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_park_ranger_lodge }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_tree_of_life_sapling }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_experimental_crater }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_organic_sanctuary }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_franchise_headquarters }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_sacrificial_shrine }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_toxic_bath }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_toxic_bath_hive }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_toxic_bath_machine }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_knight_commandery }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = holding_transcendental_retreat }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_scrap_refinery }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_admin_hub }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_power_plant }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_farm }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_research_lab }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_paragon_origin_academy }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_paragon_memory_vaults }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_beholder }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_contained_ecosphere }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_1 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_3 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_augmentation_bazaars }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_transcendental_retreat }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_hive_transcendental_retreat }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_amphitheater_of_the_mind }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_concert_hall_of_the_mind }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_battlement_of_steel }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_battlements_of_steel }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_sanctuary_of_toil }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_cathedral_of_toil }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_forge_of_the_fellowship }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_forge_of_the_fellowship }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_sanctum_of_augmentation }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_united_sanctum_of_augmentation }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_identity_repository }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_abandoned_gene_clinic }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_major_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_super_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_resonator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_stabilisator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_overclocker }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_preserver }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_reactor }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_life_support }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_cogitator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_validator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_augmentation_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_cyberdome }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_identity_complex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ai_emporium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_clear_thought_clinic }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanolab_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanolab_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanotech_cauldron }
 	}
 
 }
