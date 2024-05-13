@@ -51,3 +51,36 @@ country_event = {
         }
     }
 }
+
+# Setup for the bad guys in Lost Homeworld content
+country_event = {
+    id = nmod_setup_events.10
+    hide_window = yes
+    is_triggered_only = yes
+
+    trigger = { has_valid_civic = civic_nmod_lost_homeworld }
+
+    immediate = {
+        random_country = {
+            limit = {
+                has_country_flag = nmod_lost_homeworld_parent_of_@root
+            }
+            capital_scope = {
+                change_pc = root.species
+                set_name = root.capital_scope
+            }
+            every_owned_planet = {
+                limit = { has_planet_flag = lost_colony_planet }
+                change_pc = root.species
+            }
+            species = {
+                modify_species = {
+                    ideal_planet_class = home_planet
+                }
+            }
+        }
+        root.capital_scope = {
+            set_name = random
+        }
+    }
+}
