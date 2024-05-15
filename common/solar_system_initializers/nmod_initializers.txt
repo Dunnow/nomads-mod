@@ -103,18 +103,29 @@ nmod_lost_homeworld = {
 				save_event_target_as = nmod_lost_homeworld_child
 			}
 
-			lost_colony_generate_parent_effect = yes
+			#lost_colony_generate_parent_effect = yes
+			create_species = {
+				name = random
+				#plural = <string>/this
+				class = MACHINE
+				portrait = random
+				homeworld = prev
+				traits = random
+				#gender = <species/leader>/male/female/indeterminate/not_set
+				namelist = random_class
+				effect = {}
+			}
 
 			create_country = {
-				species = random
-				name_list = random # TODO: Need to make thsi a random machine namelist (or pre-scripted)
+				species = last_created_species
+				name_list = random # TODO: Need to make this a random machine namelist (or pre-scripted)
 				type = default
 				origin = "origin_default"
 				authority = auth_machine_intelligence
-				#civics = {
-				#	civic = random
-				#	civic = random
-				#}
+				civics = {
+					civic = civic_machine_terminator
+					civic = random
+				}
 			}
 			last_created_country = {
 				save_event_target_as = nmod_lost_homeworld_parent
@@ -146,7 +157,7 @@ nmod_lost_homeworld = {
 				create_starting_leaders = yes
 				set_country_flag = is_nmod_lost_homeworld_parent
 				set_country_flag = special_intro_for@event_target:nmod_lost_homeworld_child
-				set_country_flag = nmod_lost_homeworld_parent_of@event_target:nmod_lost_homeworld_child
+				set_country_flag = nmod_lost_homeworld_parent_of_@event_target:nmod_lost_homeworld_child
 				country_event = { id = game_start.9 }
 				country_event = { id = game_start.33 days = 1 } # needs delay for system ownership to settle
 				owner_species = { set_species_homeworld = prevprev }
