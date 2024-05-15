@@ -883,7 +883,7 @@ fleet_event = {
 		# Reset to a normal empire.
 		owner = {
 			if = {
-				limit = { num_owned_planets = 1 }
+				limit = { NOT = { is_country_type = default } }
 				nmod_set_country_type = { COUNTRY_TYPE = default }
 			}
 		}
