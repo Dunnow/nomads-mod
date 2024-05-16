@@ -220,6 +220,7 @@ nmod_decode_species_variables = {
     remove_species_flag = nmod_pops_aboard_@prev
 }
 
+# TODO: this should be refactored with a wrapper and an effect that accepts an argument
 # Fleet scope, points to planet
 nmod_load_modifiers = {
     event_target:nmod_static_arkship_source = {
@@ -269,9 +270,15 @@ nmod_take_control_of_system = {
         }
         # TODO: Ownership transfer doesnt work right, fix it
         starbase = {
+            owner = {  save_event_target_as = nmod_starbase_original_owner }
             set_starbase_flag = nmod_previously_owned_by@owner
             # TODO: Give the owner an event over the system being squatted
             set_owner = event_target:nmod_static_arkship_source.owner # This is the nomads country
+            owner = {  save_event_target_as = nmod_nomad_squatters }
+            solar_system = { save_event_target_as = nmod_squatted_system }
+            event_target:nmod_starbase_original_owner = {
+                country_event = { id = nmod_country.40 }
+            }
         }
     }
     else = {

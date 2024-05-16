@@ -371,3 +371,80 @@ country_event = {
     }
 }
 
+# Warning event for system owner that nomads are squatting
+country_event = {
+    id = nmod_country.40
+    title = nmod_country.40.title
+    desc = nmod_country.40.desc
+	picture  = GFX_evt_ship_in_orbit
+	location = event_target:nmod_squatted_system
+    is_triggered_only = yes
+
+    # TODO: This needs some AI weights added, since the player will be experiencing this
+
+    # Bump them along
+    option = {
+        name = nmod_country.40.a
+        hidden_effect = {
+            event_target:nmod_squatted_system = {
+                # Ultimatum event. No option to refuse for now.
+                system_event = { id = nmod_country.41 }
+            }
+        }
+        custom_tooltip = nmod_country.40.a.tooltip
+        ai_chance = {
+            base = 10
+        }
+    }
+
+    # Accept it
+    option = {
+        name = nmod_country.40.b
+        custom_tooltip = nmod_country.40.b.tooltip
+        ai_chance = {
+            base = 10
+            # We like them.
+            modifier = {
+                factor = 2
+                opinion_level = { who = event_target:nmod_nomad_squatters level >= good }
+            }
+            # We dislike them.
+            modifier = {
+                factor = 0.5
+                opinion_level = { who = event_target:nmod_nomad_squatters level < neutral }
+            }
+            # We hate them.
+            modifier = {
+                factor = 0
+                opinion_level = { who = event_target:nmod_nomad_squatters level = terrible }
+            }
+        }
+    }
+}
+
+# Eviction notice to nomads
+# TODO: It'd be nice to add an option to refuse, but that probably entails a custom cb, which is out of scope for now.
+system_event = {
+    id = nmod_country.41
+    title = nmod_country.41.title
+    desc = nmod_country.41.desc
+	picture  = GFX_evt_fleet_neutral
+	location = event_target:nmod_squatted_system
+    is_triggered_only = yes
+
+    # Bump them along
+    option = {
+        name = nmod_country.41.a
+        hidden_effect = {
+            # TODO: apply an immunity to settling here for 5 years
+            every_system_colony = {
+                limit = {
+                    is_planet_class = pc_nmod_arkship
+                }
+                nmod_packup_planet = yes
+            }
+        }
+        custom_tooltip = nmod_country.41.a.tooltip
+    }
+}
+

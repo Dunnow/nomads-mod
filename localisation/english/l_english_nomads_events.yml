@@ -60,3 +60,15 @@
  nmod_country.35.a: "Eradicating AI from the galaxy is the §Y[This.owner_main_species.GetName]§! species' sacred duty."
  nmod_country.35.b: "No, we've fought enough. Let us enjoy what we have."
  nmod_butlerian_switch: "We will be able to use the §Y$casus_belli_nmod_anti_ai_purge$§! casus belli against all machine empires.\n\nReplace £nmod_lost_homeworld£ §Y$civic_nmod_lost_homeworld$§! with £nmod_butlerian_jihad£ §Y$civic_nmod_butlerian_jihad$§!\n\nOur ethics will shift towards §Y$ethic_spiritualist$§!"
+
+ nmod_country.40.title: "Uninvited Guests"
+ nmod_country.40.desc: "A flotilla of §Y[event_target:nmod_nomad_squatters.GetAdj]§! ships have established themselves in the §Y[event_target:nmod_squatted_system.GetName]§! system!\n\nIt is unclear how long they intend to remain, but the presence of an §YArkship§! in their fleet suggests that these squatters intend to stay for some time."
+ nmod_country.40.a: "This is unacceptable."
+ nmod_country.40.a.tooltip: "§LThe nomads will be removed immediately and unable to settle in our territory for the next five years.§!"
+ nmod_country.40.b: "Leave them be."
+ nmod_country.40.b.tooltip: "§LWe will regain control of the system after the nomads move on.§!"
+
+ nmod_country.41.title: "Eviction Notice"
+ nmod_country.41.desc: "Our attempts at settling in the territories of the §Y[event_target:nmod_starbase_original_owner.GetName]§! in the §Y[event_target:nmod_squatted_system.GetName]§! system has been met with a strong response. The aliens are not willing to allow our ships to moor.\n\nThey have ordered us to leave their territories immediately."
+ nmod_country.41.a: "We have no choice but to accept."
+ nmod_country.41.a.tooltip: "§LAll §YArkships§! within the system will leave their mooring and we will be unable to settle in §Y[event_target:nmod_starbase_original_owner.GetName]§! space for five years.§!"
