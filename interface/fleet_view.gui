@@ -397,10 +397,17 @@ guiTypes = {
 						vertical_alignment = top
 						effect = nmod_pop_growth_generic
 				}
+				effectButtonType = {
+					name = "nmod_arkship_population_overbutton"
+					position = { x = 5 y = 10 }
+					quadTextureSprite = "GFX_nmod_blank_95x20"
+					clicksound = no_sound
+					effect = nmod_pop_growth_generic
+				}
 
 				# Individual bar increments, iterations of 10%
 				containerWindowType = {
-					name = "nmod_arkship_stats_container"
+					name = "nmod_arkship_growth_stats_container"
 					position = { x = 10 y = 35 }
 					size = { width = 70 height = 14 }
 
@@ -483,6 +490,13 @@ guiTypes = {
 						alwaysTransparent = yes
 						effect = nmod_pop_growth_bar_100_button
 					}
+					effectButtonType = {
+						name = "nmod_arkship_population_growth_bar_overbutton"
+						position = { x = -10 y = 0 }
+						quadTextureSprite = "GFX_nmod_blank_95x20"
+						clicksound = no_sound
+						effect = nmod_pop_growth_generic
+					}
 				}
 
 				effectButtonType = {
@@ -503,6 +517,13 @@ guiTypes = {
 						vertical_alignment = top
 						effect = nmod_building_count_button
 				}
+				effectButtonType = {
+					name = "nmod_number_of_buildings_overbutton"
+					position = { x = 5 y = 57 }
+					quadTextureSprite = "GFX_nmod_blank_95x20"
+					clicksound = no_sound
+					effect = nmod_building_count_button
+				}
 
 				effectButtonType = {
 					name = "nmod_number_of_districts_image"
@@ -522,6 +543,13 @@ guiTypes = {
 						vertical_alignment = top
 						effect = nmod_district_count_button
 				}
+				effectButtonType = {
+					name = "nmod_number_of_districts_overbutton"
+					position = { x = 5 y = 82 }
+					quadTextureSprite = "GFX_nmod_blank_95x20"
+					clicksound = no_sound
+					effect = nmod_district_count_button
+				}
 
 				effectButtonType = {
 					name = "nmod_distance_travelled_image"
@@ -540,6 +568,13 @@ guiTypes = {
 						format = left
 						vertical_alignment = top
 						effect = nmod_voyage_length_button
+				}
+				effectButtonType = {
+					name = "nmod_distance_travelled_overbutton"
+					position = { x = 5 y = 105 }
+					quadTextureSprite = "GFX_nmod_blank_95x20"
+					clicksound = no_sound
+					effect = nmod_voyage_length_button
 				}
 			}
 		}

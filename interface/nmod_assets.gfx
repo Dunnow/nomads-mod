@@ -33,6 +33,11 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_nmod_blank_95x20"
+		texturefile = "gfx/interface/nmod_blank_95x20.dds"
+	}
+
+	spriteType = {
 		name = "GFX_nmod_fleet_action_park_ship"
 		texturefile = "gfx/interface/fleet_view/fleet_action_nmod_park_ship.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
