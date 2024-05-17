@@ -1108,6 +1108,26 @@ fleet_event = {
 	}
 }
 
+# Arkship has been parked. Add extra pops grown
+# fromfrom = target planet
+fleet_event = {
+	id = nmod_backend.66
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		fromfrom = {
+			while = {
+				count = prev.nmod_arkship_pops_grown_in_voyage
+				create_pop = {
+					species = this.owner_main_species
+					ethos = random
+				}
+			}
+		}
+	}
+}
+
 # Gatekeeper event for Celestial Caravans
 fleet_event = {
 	id = nmod_backend.70

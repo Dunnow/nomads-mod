@@ -271,11 +271,9 @@ nmod_take_control_of_system = {
                 NOT = { is_same_empire = event_target:nmod_static_arkship_source.owner }
             }
         }
-        # TODO: Ownership transfer doesnt work right, fix it
         starbase = {
             owner = {  save_event_target_as = nmod_starbase_original_owner }
             set_starbase_flag = nmod_previously_owned_by@owner
-            # TODO: Give the owner an event over the system being squatted
             set_owner = event_target:nmod_static_arkship_source.owner # This is the nomads country
             owner = {  save_event_target_as = nmod_nomad_squatters }
             solar_system = { save_event_target_as = nmod_squatted_system }
@@ -284,12 +282,11 @@ nmod_take_control_of_system = {
             }
         }
     }
+    # This seems to be triggering in such a way that it causes errors in the log, but it's not an issue as far as I can tell
     else = {
         create_starbase = {
             owner = event_target:nmod_static_arkship_source.owner
             size = starbase_outpost
-            #module = <starbase_module>
-            #building = <starbase_building>
             # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
             effect = { set_starbase_flag = nmod_temporary_encampment }
         }
