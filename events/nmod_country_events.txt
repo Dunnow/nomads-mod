@@ -380,8 +380,6 @@ country_event = {
 	location = event_target:nmod_squatted_system
     is_triggered_only = yes
 
-    # TODO: This needs some AI weights added, since the player will be experiencing this
-
     # Bump them along
     option = {
         name = nmod_country.40.a
@@ -424,6 +422,7 @@ country_event = {
 
 # Eviction notice to nomads
 # TODO: It'd be nice to add an option to refuse, but that probably entails a custom cb, which is out of scope for now.
+# TODO: Perhaps make it extremely expensive in influence to say no + grant a claim on the system?
 system_event = {
     id = nmod_country.41
     title = nmod_country.41.title
@@ -436,12 +435,17 @@ system_event = {
     option = {
         name = nmod_country.41.a
         hidden_effect = {
-            # TODO: apply an immunity to settling here for 5 years
             every_system_colony = {
                 limit = {
                     is_planet_class = pc_nmod_arkship
                 }
                 nmod_packup_planet = yes
+            }
+            event_target:nmod_starbase_original_owner = {
+                set_timed_country_flag = {
+                    flag = nmod_nomads_banned
+                    years = 5
+                }
             }
         }
         custom_tooltip = nmod_country.41.a.tooltip

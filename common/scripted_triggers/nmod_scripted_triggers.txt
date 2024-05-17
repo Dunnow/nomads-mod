@@ -139,6 +139,14 @@ nmod_can_park_ship_in_system = {
         }
         #custom_tooltip_fail = { text = nmod_cant_settle_colonised_system }
 
+        # No if nomads are banned
+        solar_system = {
+            exists = owner
+            owner = {
+                has_country_flag = nmod_nomads_banned
+            }
+        }
+
         # No if it has a starbase
         solar_system = {
             exists = starbase # is this needed?

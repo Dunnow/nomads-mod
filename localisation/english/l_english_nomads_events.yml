@@ -64,7 +64,7 @@
  nmod_country.40.title: "Uninvited Guests"
  nmod_country.40.desc: "A flotilla of §Y[event_target:nmod_nomad_squatters.GetAdj]§! ships have established themselves in the §Y[event_target:nmod_squatted_system.GetName]§! system!\n\nIt is unclear how long they intend to remain, but the presence of an §YArkship§! in their fleet suggests that these squatters intend to stay for some time."
  nmod_country.40.a: "This is unacceptable."
- nmod_country.40.a.tooltip: "§LThe nomads will be removed immediately and unable to settle in our territory for the next five years.§!"
+ nmod_country.40.a.tooltip: "§LThe nomads will be removed immediately and no further nomads will able to settle in our territory for the next five years.§!"
  nmod_country.40.b: "Leave them be."
  nmod_country.40.b.tooltip: "§LWe will regain control of the system after the nomads move on.§!"
 
