@@ -267,6 +267,9 @@ nmod_take_control_of_system = {
     if = {
         limit = {
             exists = starbase
+            owner = {
+                NOT = { is_same_empire = event_target:nmod_static_arkship_source.owner }
+            }
         }
         # TODO: Ownership transfer doesnt work right, fix it
         starbase = {
