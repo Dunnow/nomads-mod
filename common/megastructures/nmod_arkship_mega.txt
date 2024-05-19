@@ -5,9 +5,8 @@
 @central_orbital_influence_cost = 200
 
 nmod_arkship_construction_site = {
-	# TODO: replace these entities
-	entity = "habitat_phase_03_entity"
-	construction_entity = "habitat_phase_03_entity"
+	entity = "nmod_arkship_ship_entity"
+	construction_entity = "nmod_arkship_ship_entity"
 	portrait = "GFX_megastructure_habitat_background"
 	place_entity_on_planet_plane = no
 	show_galactic_map_icon = no

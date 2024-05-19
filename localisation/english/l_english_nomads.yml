@@ -85,10 +85,21 @@
  # Ship loc
  nmod_arkship: "$pc_nmod_arkship$"
  nmod_arkship_plural: "$pc_nmod_arkship$s"
+ mod_shipsize_nmod_arkship_build_speed_mult: "$nmod_arkship$ Build Speed"
+ mod_shipsize_nmod_arkship_hull_mult: "$nmod_arkship$ Hull Points"
+ mod_shipsize_nmod_arkship_hull_add: "$mod_shipsize_nmod_arkship_hull_mult$"
+ mod_shipsize_nmod_arkship_disengage_chance_mult: "$nmod_arkship$ Disengage Chance"
+
  nmod_mobile_shipyard: "Mobile Shipyard"
  nmod_mobile_shipyard_plural: "$nmod_mobile_shipyard$s"
  nmod_mobile_shipyard_fleet_name: "$nmod_mobile_shipyard$"
  nmod_mobile_shipyard_ship_name: "$nmod_mobile_shipyard$"
+
+ mod_shipsize_nmod_mobile_shipyard_build_speed_mult: "$nmod_mobile_shipyard$ Build Speed"
+ mod_shipsize_nmod_mobile_shipyard_hull_mult: "$nmonmod_mobile_shipyard$ Hull Points"
+ mod_shipsize_nmod_mobile_shipyard_hull_add: "$mod_shipsize_nmod_mobile_shipyard_hull_mult$"
+ mod_shipsize_nmod_mobile_shipyard_disengage_chance_mult: "$nmod_mobile_shipyard$ Disengage Chance"
+
 
  nmod_arkship_mid_section: "Liveship"
  nmod_mobile_shipyard_mid_section: "Fabricator"
