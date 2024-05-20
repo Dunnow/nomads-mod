@@ -100,9 +100,12 @@
  mod_shipsize_nmod_mobile_shipyard_hull_add: "$mod_shipsize_nmod_mobile_shipyard_hull_mult$"
  mod_shipsize_nmod_mobile_shipyard_disengage_chance_mult: "$nmod_mobile_shipyard$ Disengage Chance"
 
-
  nmod_arkship_mid_section: "Liveship"
  nmod_mobile_shipyard_mid_section: "Fabricator"
+
+ # Trait Loc
+ trait_nmod_nomad_living: "Nomadic Origins"
+ trait_nmod_nomad_living_desc: "Centuries of adaptation to life aboard starships has left this species' biology vulnerable and unfamiliar with life in planetary environments."
 
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"

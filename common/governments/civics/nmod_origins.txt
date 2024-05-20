@@ -34,6 +34,8 @@ origin_nmod_nomadic_race = {
 	description = "origin_tooltip_nmod_nomadic_race_effects"
 	flags = { custom_start_screen }
 
+	traits = { trait = trait_nmod_nomad_living }
+
 	advanced_start = no
 
 	random_weight = {
