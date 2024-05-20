@@ -6,7 +6,7 @@ decision_nmod_embark_ship = {
 	resources = {
 		category = decisions
 		cost = {
-			influence = 0
+			influence = 50
 		}
 	}
 
