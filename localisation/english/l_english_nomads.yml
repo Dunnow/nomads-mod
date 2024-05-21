@@ -9,6 +9,12 @@
  nmod_research_specialty: "Research Specialty"
  nmod_culture_specialty: "Cultural Specialty"
 
+ nmod_system_prospecting: "System Prospecting"
+ nmod_system_prospecting_desc: "Gathering accessible resources from celestial bodies in the §Y[solar_system.GetName]§! system gives us a §Y25%§! boost to output from jobs.\n\nWe have gathered §Y[solar_system.nmod_sysres_devastation]§! deposits out of §Y[solar_system.nmod_sysres_total_resources]§! and are gathering §Y[solar_system.nmod_sysres_consumption]§! per month.\n\n§LThis modifier will expire when we have gathered all deposits.§!"
+
+ nmod_system_recovery_tracker: "Harvested System"
+ nmod_system_recovery_tracker_desc: "Nomadic groups have recently stripped this system of its most accessible resources. Until natural processes reveal new deposits, any further attempts will be less effective.\n\n§Y[solar_system.nmod_sysres_devastation]§! deposits out of §Y[solar_system.nmod_sysres_total_resources]§! have been harvested."
+
  nmod_celestial_caravans_trade_income: "Neighbouring System Trade Income"
  nmod_celestial_caravans_trade_income_desc: "§WOur neighbours produce£trade_value£ §Y[solar_system.nmod_neighbour_trade]§!. We have been collecting §YTrade Value§! for §Y([solar_system.nmod_celestial_caravans_devastation]/60)§! months and are doing so at §Y[solar_system.nmod_neighbour_trade_mult_display]%§! efficiency§!\n\nThe goods of a hundred worlds aboard our ships mean our fleets are always greeted with warm welcomes and open pockets."
 

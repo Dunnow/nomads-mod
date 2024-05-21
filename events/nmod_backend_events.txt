@@ -1254,3 +1254,65 @@ system_event = {
 		}
 	}
 }
+# System prospecting devastation tick
+country_event = {
+	id = nmod_backend.80
+	hide_window = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		every_system_within_border = {
+			limit = {
+				any_system_planet = {
+					AND = {
+						is_planet_class = pc_nmod_arkship
+						is_colony = yes
+					}
+				}
+			}
+			nmod_iterate_resource_consumption = yes
+			nmod_set_system_resource_modifier = yes
+		}
+	}
+}
+
+# System prospecting recovery gatekeeper
+planet_event = {
+	id = nmod_backend.81
+	hide_window = yes
+	is_triggered_only = yes
+
+	# TODO: the trigger on this doesn't fire correctly. I think it's being called before the colony is deleted. If that's the case then just change the trigger to check if the count =1
+	trigger = {
+		solar_system = {
+			count_system_planet = {
+				count <= 1 # We can allow 1, since the colony this is called on isn't destroyed yet
+				limit = {
+					is_colony = yes
+					is_planet_class = pc_nmod_arkship
+				}
+			}
+		}
+	}
+
+	immediate = {
+		solar_system = { system_event = { id = nmod_backend.82  } }
+	}
+}
+
+# System prospecting recovery
+system_event = {
+	id = nmod_backend.82
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_recover_system_devastation = yes
+		if = {
+			limit = {
+				is_variable_set = nmod_sysres_devastation
+			}
+			system_event = { id = nmod_backend.82 days = 30 }
+		}
+	}
+}

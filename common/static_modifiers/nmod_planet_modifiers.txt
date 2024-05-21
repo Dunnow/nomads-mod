@@ -43,8 +43,15 @@ nmod_recovered_home = {
 	icon_frame = 1
 }
 
-#nmod_increased_extraction_modifier = {
-#
-#	icon = "gfx/interface/icons/planet_modifiers/pm_default.dds"
-#	icon_frame = 1
-#}
+nmod_system_prospecting = {
+	planet_jobs_produces_mult = 0.25
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_space_walk.dds"
+	icon_frame = 1
+}
+
+nmod_system_recovery_tracker = {
+
+	icon = "gfx/interface/icons/planet_modifiers/pm_trash_rings.dds"
+	icon_frame = 2
+}
