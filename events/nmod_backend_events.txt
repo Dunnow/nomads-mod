@@ -1259,7 +1259,7 @@ country_event = {
 	id = nmod_backend.80
 	hide_window = yes
 	is_triggered_only = yes
-	
+
 	immediate = {
 		every_system_within_border = {
 			limit = {

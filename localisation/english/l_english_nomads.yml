@@ -139,11 +139,17 @@
  # Origin Loc
  origin_nmod_nomadic_race: "Nomadic Race"
  origin_nmod_nomadic_race_desc: "$personality_nmod_nomad_default_personality_desc$"
- origin_tooltip_nmod_nomadic_race_effects: "go somewhere else"
+ origin_tooltip_nmod_nomadic_race_effects: "- Homeworld: ['concept_pc_nmod_arkship']\n- Species Traits: ['concept_nmod_nomad_living']\n- ['concept_guaranteed_colonies']: Are NOT spawned"
  START_SCREEN_NMOD_NOMAD_DEFAULT: "We are a people without a home.\n\nThe [GetSpeciesName] are not a planet-bound race. Adrift among the stars, our civilization depends upon massive arkships for habitation, foodstuffs and survival.\n\nThe recent discovery of FTL travel promises to revolutionize our way of life. Journeys that once took a lifetime can now be completed in mere months. Our path to the stars is open."
 
  nmod_nomad_default_start_NAME: "Nomads"
  nmod_nomad_default_start_DESC: "This will always be the starting system when using the $origin_nmod_nomadic_race$ Origin"
+
+ # Concepts Loc
+ concept_pc_nmod_arkship: "$pc_nmod_arkship$"
+ concept_pc_nmod_arkship_desc: "- Base Habitability: §Y60%§!\n- §YCan be relocated between star systems or planets§!\n\n§L$pc_nmod_arkship_desc$§!"
+ concept_nmod_nomad_living: "$trait_nmod_nomad_living$"
+ concept_nmod_nomad_living_desc: "- $pc_nmod_arkship$ Habitability: §G80%§!\n- Habitability: §R60%§!\n\n§L$trait_nmod_nomad_living_desc$§!"
 
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
