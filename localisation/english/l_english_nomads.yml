@@ -69,6 +69,28 @@
  nmod_add_agriculture_specialty_tt: "We will unlock the ability to construct §H$district_nmod_farming$§!"
  nmod_remove_agriculture_specialty_tt: "We will no longer be able to construct §H$district_nmod_farming$§!\n§RAny existing districts will be removed.§!"
 
+ # Colony Types Loc
+ nmod_ark_default: "Arkship"
+ nmod_ark_default_desc: "An immense vessel akin to a city, suitable for long term deep space habitation and traversal."
+ nmod_ark_trade: "Trade Ship"
+ nmod_ark_trade_desc: "Enormous cargo holds carry the wealth of a dozen worlds."
+ nmod_ark_mining: "Mining Ship"
+ nmod_ark_mining_desc: "Mining drones and shuttles stand ready to plunder the resources of any valuable planetoid."
+ nmod_ark_farming: "Liveship"
+ nmod_ark_farming_desc: "Massive hydroponics facilities produce foodstuffs to feed a fleet."
+ nmod_ark_energy: "Reactor Ship"
+ nmod_ark_energy_desc: "Banks of oversized reactors allow this ship to take on particularly energy-intensive tasks."
+ nmod_ark_industrial: "Industrial Ship"
+ nmod_ark_industrial_desc: "An endless flow of parts, trinkets and components are churned out daily."
+ nmod_ark_foundry: "Foundry Ship"
+ nmod_ark_foundry_desc: "Zero-gravity presents interesting challenges to large scale forging processes."
+ nmod_ark_factory: "Factory Ship"
+ nmod_ark_factory_desc: "Sophisticated production systems facilitate complex supply chains in the void."
+ nmod_ark_bureau: "Culture Ship"
+ nmod_ark_bureau_desc: "Here we keep the traditions and histories of our people alive."
+ nmod_ark_research: "Research Ship"
+ nmod_ark_research_desc: "This vessel houses cutting-edge research facilities."
+
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"
  nmod_central_reactor_deposit_desc: "TODO"
