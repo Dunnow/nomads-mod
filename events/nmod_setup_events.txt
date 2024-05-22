@@ -13,6 +13,7 @@ country_event = {
     immediate = {
         # Add some funding to build mining stations if you want
         add_resource = { minerals = 500 }
+        add_resource = { influence = 50 } # Lets you move all 3 arkship on game start
 
         # Clear buildings, deposits and districts.
         every_owned_planet = {
