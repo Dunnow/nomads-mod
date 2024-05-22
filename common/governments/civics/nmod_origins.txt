@@ -31,6 +31,12 @@ origin_nmod_nomadic_race = {
 		}
 	}
 
+	modifier = {
+		station_gatherers_produces_mult = 0.15
+		station_researchers_produces_mult = 0.15
+		shipclass_mining_station_build_cost_mult = -0.25
+	}
+
 	description = "origin_tooltip_nmod_nomadic_race_effects"
 	flags = { custom_start_screen }
 

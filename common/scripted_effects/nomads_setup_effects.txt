@@ -95,7 +95,7 @@ nmod_init_ship_districts = {
         limit = { has_modifier = nmod_culture_specialty }
 
         while = {
-            count = 1 # These are not efficient early game starts
+            count = 0 # These are not efficient early game starts
             add_district = district_nmod_culture
         }
     }
