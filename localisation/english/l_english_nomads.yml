@@ -46,13 +46,11 @@
 
  # Decision Loc
  decision_nmod_embark_ship: "Embark Ship"
- decision_nmod_embark_ship_desc: "TODO"
+ decision_nmod_embark_ship_desc: "We must once more break orbit and chart a course to new stars."
  decision_nmod_specialise_arkship: "Specialise Arkship"
  decision_nmod_specialise_arkship_desc: "With space aboard at a premium, careful decisions must be made on to use it best."
- nmod_embark_ship_tt: "TODO"
+ nmod_embark_ship_tt: "The §Y[This.GetName]§! will become a §YMobile Arkship§!."
  nmod_specialise_ship_tt: "Select up to §Y4§! §HSpecialisations§!, enabling the construction of dedicated §HDistricts§!."
- nmod_increase_extraction_tt: "TODO"
- nmod_decrease_extraction_tt: "TODO"
 
  # Tooltips
  nmod_too_many_specialties_tt: "Number of chosen Specialties is less than §Y4§!"
@@ -93,7 +91,7 @@
 
  # Deposit Loc
  nmod_central_reactor_deposit: "Central Reactor"
- nmod_central_reactor_deposit_desc: "TODO"
+ nmod_central_reactor_deposit_desc: "An enormous reactor provides power for the essential life support and propulsion systems of the ship."
  nmod_cargo_bay_deposit: "Cargo Bay"
  nmod_cargo_bay_deposit_desc: "TODO"
  
@@ -137,10 +135,10 @@
 
  # Building Loc
  building_nmod_arkship_capital: "Arkship Bridge"
- building_nmod_arkship_capital_desc: "TODO"
+ building_nmod_arkship_capital_desc: "The nerve center of a mobile world, where voyages are charted."
 
  building_nmod_engineering_workshop: "Engineering Workshop"
- building_nmod_engineering_workshop_desc: "TODO"
+ building_nmod_engineering_workshop_desc: "Artisanal workbenches and sophisticated machining systems exist side by side to produce a never-ending supply of essential goods."
 
  # District Loc
  district_nmod_housing: "Habitation Zones"
@@ -217,7 +215,7 @@
  # Jobs Loc
  job_nmod_captain: "Captain"
  job_nmod_captain_plural: "Captains"
- job_nmod_captain_desc: "TODO"
+ job_nmod_captain_desc: "Piloting an interstellar city-ship is different to planetary governance, but no less challenging."
  mod_job_nmod_captain_add: "$job_nmod_captain$ Jobs"
 
  job_nmod_reactor_engineer: "Reactor Engineer"

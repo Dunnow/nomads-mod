@@ -1,0 +1,13 @@
+# TODO: Celestial caravans notification
+# Cut this for 1.0
+#message_type = {
+#	key = "NMOD_CARAVANS_EXHAUSTED"
+#	icon = "GFX_message_megastructure_upgraded"
+#	icon_frame = 1
+#
+#	name = "MESSAGE_MEGASTRUCTURE_UPGRADED_TITLE"
+#	sound = "notification"
+#	ping = "ping_notification_green"
+#
+#	category = economy
+#}
