@@ -11,6 +11,9 @@ country_event = {
     trigger = { has_origin = origin_nmod_nomadic_race }
 
     immediate = {
+        # Add some funding to build mining stations if you want
+        add_resource = { minerals = 500 }
+
         # Clear buildings, deposits and districts.
         every_owned_planet = {
             nmod_arkship_constructs_init = yes
