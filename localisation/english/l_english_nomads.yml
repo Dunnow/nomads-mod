@@ -142,18 +142,25 @@
 
  # District Loc
  district_nmod_housing: "Habitation Zones"
+ district_nmod_housing_plural: "Habitation Zones"
  district_nmod_housing_desc: "Comfortable albeit small residences for the shipboard population. "
  district_nmod_science: "Research Zones"
+ district_nmod_science_plural: "Research Zones"
  district_nmod_science_desc: "Despite their limited space, these laboratories are capable of the cutting edge of scientific research."
  district_nmod_industry: "Fabrication Zones"
+ district_nmod_industry_plural: "Fabrication Zones"
  district_nmod_industry_desc: "Large scale machinery and small workshops alike churn out a continuous stream of essential parts and goods."
  district_nmod_culture: "Entertainment Zones"
+ district_nmod_culture_plural: "Entertainment Zones"
  district_nmod_culture_desc: "Sections of the ship dedicated entirely to recreation and cultural practices."
  district_nmod_energy: "Reactor Zones"
+ district_nmod_energy_plural: "Reactor Zones"
  district_nmod_energy_desc: "Large scale reactor produce the power that drives a fleet through the stars."
  district_nmod_mining: "Mineral Extraction Zones"
+ district_nmod_mining_plural: "Mineral Extraction Zones"
  district_nmod_mining_desc: "Dedicated shuttle teams meticulously gather resources from interstellar debris and local asteroids. "
  district_nmod_farming: "Hydroponics Zones"
+ district_nmod_farming_plural: "Hydroponics Zones"
  district_nmod_farming_desc: "Special sections of the ship, given over entirely to producing the essential foodstuffs to fuel a population."
 
  # Origin Loc
