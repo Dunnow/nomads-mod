@@ -23,7 +23,7 @@ nmod_arkship_construction_site = {
 		}
 	}
 	
-	construction_blocks_and_blocked_by = self_type
+	construction_blocks_and_blocked_by = none
 
 	potential = {
 		OR = {
