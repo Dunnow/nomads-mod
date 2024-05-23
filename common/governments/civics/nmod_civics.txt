@@ -107,6 +107,8 @@ civic_nmod_lost_homeworld = {
 # Lost Homeworld (Evil machines took it)
 civic_nmod_butlerian_jihad = {
 	description = "civic_nmod_butlerian_jihad_effects"
+	pickable_at_start = no
+	modification = no
 	potential = {
 		ethics = { NOT = { value = ethic_gestalt_consciousness } }
 
