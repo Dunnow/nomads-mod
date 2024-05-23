@@ -8,6 +8,7 @@ nmod_packup_planet = {
     }
     nmod_save_population = yes
     nmod_save_modifiers = yes
+    nmod_save_colony_designation = yes
     nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
     nmod_resolve_starbase_ownership = yes
     destroy_colony = yes
@@ -164,6 +165,7 @@ nmod_increment_pop_count_variable = {
     }
 }
 
+# This could and probably should be refactored into a generic thing.
 # Planet scope
 nmod_save_modifiers = {
     # Save the capital
@@ -250,6 +252,58 @@ nmod_resolve_starbase_ownership = {
                 # Deletes the starbase
                 fleet = { delete_fleet = this }
             }
+        }
+    }
+}
+
+nmod_save_colony_designation = {
+    switch = {
+        trigger = has_designation
+        nmod_ark_default = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_default" }
+        }
+        nmod_ark_trade = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_trade" }
+        }
+        nmod_ark_mining = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_mining" }
+        }
+        nmod_ark_farming = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_farming" }
+        }
+        nmod_ark_energy = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_energy" }
+        }
+        nmod_ark_industrial = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_industrial" }
+        }
+        nmod_ark_foundry = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_foundry" }
+        }
+        nmod_ark_factory = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_factory" }
+        }
+        nmod_ark_bureau = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_bureau" }
+        }
+        nmod_ark_research = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_research" }
+        }
+        # Capital Classes
+        col_capital = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital" }
+        }
+        col_capital_foundry = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_foundry" }
+        }
+        col_capital_factory = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_factory" }
+        }
+        col_capital_trade = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_trade" }
+        }
+        col_capital_extraction = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_extraction" }
         }
     }
 }

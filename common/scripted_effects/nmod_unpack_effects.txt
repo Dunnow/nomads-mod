@@ -114,6 +114,7 @@ nmod_unpack_planet = {
         set_name = event_target:nmod_static_arkship_source
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
+    nmod_load_colony_designation = yes
     nmod_load_constructions = yes
 
     event_target:nmod_static_arkship_source = {
@@ -289,6 +290,60 @@ nmod_take_control_of_system = {
             size = starbase_outpost
             # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
             effect = { set_starbase_flag = nmod_temporary_encampment }
+        }
+    }
+}
+
+nmod_load_colony_designation = {
+    event_target:nmod_static_arkship_source = {
+        switch = {
+            trigger = has_fleet_flag
+            nmod_ark_default= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_default }
+            }
+            nmod_ark_trade= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_trade }
+            }
+            nmod_ark_mining= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_mining }
+            }
+            nmod_ark_farming= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_farming }
+            }
+            nmod_ark_energy= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_energy }
+            }
+            nmod_ark_industrial= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_industrial }
+            }
+            nmod_ark_foundry= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_foundry }
+            }
+            nmod_ark_factory= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_factory }
+            }
+            nmod_ark_bureau= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_bureau }
+            }
+            nmod_ark_research= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_research }
+            }
+            # Capital Classes
+            col_capital = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital }
+            }
+            col_capital_foundry = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_foundry }
+            }
+            col_capital_factory = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_factory }
+            }
+            col_capital_trade = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_trade }
+            }
+            col_capital_extraction = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_extraction }
+            }
         }
     }
 }
