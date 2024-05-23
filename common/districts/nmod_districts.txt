@@ -277,7 +277,7 @@ district_nmod_industry = {
 			OR = {
 				has_designation = col_factory
 				has_designation = col_capital_factory
-				has_designation = nmod_ark_foundry
+				has_designation = nmod_ark_factory
 			}
 
 			exists = owner
