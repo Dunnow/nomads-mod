@@ -1,6 +1,8 @@
 trait_nmod_nomad_living = {
 	icon = "gfx/interface/icons/traits/trait_nmod_nomad_living.dds"
 
+	initial = no
+
 	species_possible_remove = {
 		if = {
 			limit = {
