@@ -179,6 +179,11 @@ nmod_set_system_resource_modifier = {
             add_modifier = { modifier = nmod_system_prospecting }
         }
     }
+    else = {
+        star = {
+            add_modifier = { modifier = nmod_system_recovery_tracker }
+        }
+    }
 }
 
 # Solar system scope
