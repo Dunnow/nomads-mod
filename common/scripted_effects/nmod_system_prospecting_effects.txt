@@ -1,8 +1,8 @@
-@nmod_star_resource_weight = 5
-@nmod_habitable_resource_weight = 10
-@nmod_planet_resource_weight = 2
-@nmod_asteroid_resource_weight = 1
-@nmod_moon_resource_weight = 1
+@nmod_star_resource_weight = 10
+@nmod_habitable_resource_weight = 20
+@nmod_planet_resource_weight = 4
+@nmod_asteroid_resource_weight = 2
+@nmod_moon_resource_weight = 2
 
 @nmod_system_consumption_rate = 1 # This is per arkship
 @nmod_system_recovery_rate = 1

@@ -44,7 +44,7 @@ nmod_recovered_home = {
 }
 
 nmod_system_prospecting = {
-	planet_jobs_produces_mult = 0.25
+	planet_jobs_produces_mult = 0.5
 
 	icon = "gfx/interface/icons/planet_modifiers/pm_space_walk.dds"
 	icon_frame = 1
