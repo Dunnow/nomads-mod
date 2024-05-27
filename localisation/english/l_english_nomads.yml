@@ -187,6 +187,9 @@
  MESSAGE_NMOD_RESOURCE_DEPOSITS_EXHAUSTED_TEXT: "Our arkships have exhausted all exploitable deposits in the §Y[This.GetName]§! System"
  MESSAGE_NMOD_CARAVANS_EXHAUSTED_TITLE: "Trade Bonus Expired"
 
+ # System Tooltips Loc
+ nmod_sys_tooltip_resource_deposits: "§EExtractable Deposits§!\n\t- Total Resource Deposits: §Y[Root.nmod_sysres_total_resources]§!"
+
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
  civic_nmod_adept_engineers_desc: "This society has a strong tradition of engineering and treasures mechanical skills - essential for a fleet bound civilization."

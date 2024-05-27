@@ -1318,3 +1318,16 @@ system_event = {
 		}
 	}
 }
+
+# System prospecting precalc total resources at game start
+event = {
+	id = nmod_backend.83
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			nmod_calculate_system_resources = yes
+		}
+	}
+}

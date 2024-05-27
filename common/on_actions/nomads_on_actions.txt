@@ -12,6 +12,12 @@ on_game_start_country = {
 	}
 }
 
+on_game_start = {
+	events = {
+		nmod_backend.83 # Calculate system resources
+	}
+}
+
 on_colonized = {
 	events = {
 		nmod_backend.20 # Misc planet cleanup for parked arkships. Could be refactored?
