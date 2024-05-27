@@ -140,6 +140,10 @@
  building_nmod_engineering_workshop: "Engineering Workshop"
  building_nmod_engineering_workshop_desc: "Artisanal workbenches and sophisticated machining systems exist side by side to produce a never-ending supply of essential goods."
 
+ building_nmod_recycling_centre: "Recycling Center"
+ building_nmod_recycling_centre_desc: "In deep space, waste processing is an essential, if thankless, task."
+
+
  # District Loc
  district_nmod_housing: "Habitation Zones"
  district_nmod_housing_plural: "Habitation Zones"
@@ -235,3 +239,9 @@
  job_nmod_ship_engineer_desc: "The endless work required to keep an interstellar arkship functioning is thankless, but important."
  mod_job_nmod_ship_engineer_add: "$job_nmod_ship_engineer$ Jobs"
  job_nmod_ship_engineer_effect_desc: "£job_nmod_ship_engineer£$job_nmod_ship_engineer_plural$ turn §Y£minerals£$minerals$§! into §Y£alloys£$alloys$§! and §Y£engineering_research£$engineering_research$§!"
+
+ job_nmod_recycler: "Recycler"
+ job_nmod_recycler_plural: "Recyclers"
+ job_nmod_recycler_desc: "In the confined spaces of an interstellar vessel, waste management is an essential part of daily life."
+ mod_job_nmod_recycler_add: "$job_nmod_recycler$ Jobs"
+ job_nmod_recycler_effect_desc: "£job_nmod_recycler£$job_nmod_recycler_plural$ turn §Y£consumer_goods£$consumer_goods$§! into $r_amenities$§! and reduce §YPop Upkeep§!"

@@ -92,7 +92,6 @@ building_nmod_arkship_capital = {
 	}
 }
 
-# TODO: add engineering workshop building
 building_nmod_engineering_workshop = {
 	base_buildtime = 360
 	base_cap_amount = 1
@@ -148,5 +147,60 @@ building_nmod_engineering_workshop = {
 			exists = owner
 		}
 		text = job_nmod_ship_engineer_effect_desc
+	}
+}
+
+building_nmod_recycling_centre = {
+	base_buildtime = 360
+	base_cap_amount = 1
+
+	category = amenity
+
+	potential = {
+		exists = owner
+		# check the empire is valid
+		owner = {
+			AND = {
+				is_individual_machine = no
+				is_gestalt = no
+			}
+		}
+		planet = {
+			is_planet_class = pc_nmod_arkship
+		}
+	}
+
+	destroy_trigger = {
+		AND = {
+			exists = owner
+			owner = {
+				OR = {
+					is_individual_machine = yes
+					is_gestalt = yes
+				}
+			}
+		}
+	}
+
+	planet_modifier = {
+		job_nmod_recycler_add = 2
+	}
+
+	resources = {
+		category = planet_buildings
+		cost = {
+			minerals = 400
+		}
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	prerequisites = {
+		tech_basic_industry
+	}
+
+	triggered_desc = {
+		text = job_nmod_recycler_effect_desc
 	}
 }

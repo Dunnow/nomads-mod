@@ -217,6 +217,7 @@ planet_event = {
 		# nmod buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_engineering_workshop }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_recycling_centre }
 		# Vanilla 3.12.1 buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_capital }
@@ -517,6 +518,7 @@ fleet_event = {
 		# nmod buildings
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_engineering_workshop }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_recycling_centre }
 		# Vanilla 3.12.1 buildings
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_capital }
