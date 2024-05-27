@@ -116,6 +116,7 @@ nmod_unpack_planet = {
     nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_colony_designation = yes
     nmod_load_constructions = yes
+    nmod_load_governor = yes
 
     event_target:nmod_static_arkship_source = {
         fire_on_action = {
@@ -351,6 +352,22 @@ nmod_load_colony_designation = {
             col_capital_extraction = {
                 event_target:nmod_static_arkship_target = { set_colony_type = col_capital_extraction }
             }
+        }
+    }
+}
+
+# It might be nice to make leaders the captain of the ship then make them governors again, but that's too much for now.
+nmod_load_governor = {
+    owner = {
+        every_owned_leader = {
+            limit = {
+                has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+                is_idle = yes
+            }
+            event_target:nmod_static_arkship_target = {
+                assign_leader = prev
+            }
+            remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
         }
     }
 }

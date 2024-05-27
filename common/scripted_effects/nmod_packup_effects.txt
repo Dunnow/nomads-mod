@@ -11,6 +11,7 @@ nmod_packup_planet = {
     nmod_save_colony_designation = yes
     nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
     nmod_resolve_starbase_ownership = yes
+    nmod_save_governor = yes
     destroy_colony = yes
     remove_planet = yes
 }
@@ -312,6 +313,18 @@ nmod_save_colony_designation = {
         }
         col_capital_extraction = {
             event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_extraction" }
+        }
+    }
+}
+
+# It might be nice to make leaders the captain of the ship then make them governors again, but that's too much for now.
+nmod_save_governor = {
+    if = {
+        limit = {
+            exists = leader
+        }
+        leader = {
+            set_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_arkship_target
         }
     }
 }
