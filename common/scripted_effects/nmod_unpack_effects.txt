@@ -289,7 +289,7 @@ nmod_take_control_of_system = {
             owner = event_target:nmod_static_arkship_source.owner
             size = starbase_outpost
             # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
-            effect = { set_starbase_flag = nmod_temporary_encampment }
+            effect = { set_starbase_flag = nmod_temp_starbase }
         }
     }
 }

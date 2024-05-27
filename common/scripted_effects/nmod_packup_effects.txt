@@ -241,7 +241,6 @@ nmod_resolve_starbase_ownership = {
                             has_starbase_flag = "nmod_previously_owned_by@prev"
                         }
                     }
-                    # TODO: Give the owner a notification of this
                     event_target:nmod_starbase_to_resolve = {
                         set_owner = prev
                         remove_starbase_flag = nmod_previously_owned_by@prev
@@ -250,7 +249,16 @@ nmod_resolve_starbase_ownership = {
             }
             else = {
                 # Deletes the starbase
-                fleet = { delete_fleet = this }
+                if = {
+                    limit = {
+                        AND = {
+                            has_starbase_flag = nmod_temp_starbase
+                             # We don't give back starbases as those where upgraded by the nomads
+                            NOT = { has_starbase_size > starbase_outpost}
+                        }
+                    }
+                    fleet = { delete_fleet = this }
+                }
             }
         }
     }
