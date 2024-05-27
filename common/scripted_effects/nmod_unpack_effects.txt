@@ -285,11 +285,18 @@ nmod_take_control_of_system = {
     }
     # This seems to be triggering in such a way that it causes errors in the log, but it's not an issue as far as I can tell
     else = {
-        create_starbase = {
-            owner = event_target:nmod_static_arkship_source.owner
-            size = starbase_outpost
-            # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
-            effect = { set_starbase_flag = nmod_temp_starbase }
+        if = {
+            limit = {
+                AND = {
+                    exists = owner
+                }
+            }
+            create_starbase = {
+                owner = event_target:nmod_static_arkship_source.owner
+                size = starbase_outpost
+                # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
+                effect = { set_starbase_flag = nmod_temp_starbase }
+            }
         }
     }
 }
