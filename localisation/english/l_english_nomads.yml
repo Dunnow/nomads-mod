@@ -180,7 +180,12 @@
  concept_pc_nmod_arkship: "$pc_nmod_arkship$"
  concept_pc_nmod_arkship_desc: "- Base Habitability: §Y60%§!\n- §YCan be relocated between star systems or planets§!\n\n§L$pc_nmod_arkship_desc$§!"
  concept_nmod_nomad_living: "$trait_nmod_nomad_living$"
- concept_nmod_nomad_living_desc: "- $pc_nmod_arkship$ Habitability: §G80%§!\n- Habitability: §R60%§!\n\n§L$trait_nmod_nomad_living_desc$§!"
+ concept_nmod_nomad_living_desc: "- $pc_nmod_arkship$ Habitability: §G80%§!\n- Habitability: §R-40%§!\n\n§L$trait_nmod_nomad_living_desc$§!"
+
+ # Notifications Loc
+ MESSAGE_NMOD_RESOURCE_DEPOSITS_EXHAUSTED_TITLE: "Extractable Deposits Depleted"
+ MESSAGE_NMOD_RESOURCE_DEPOSITS_EXHAUSTED_TEXT: "Our arkships have exhausted all exploitable deposits in the §Y[This.GetName]§! System"
+ MESSAGE_NMOD_CARAVANS_EXHAUSTED_TITLE: "Trade Bonus Expired"
 
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"

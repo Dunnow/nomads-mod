@@ -178,10 +178,24 @@ nmod_set_system_resource_modifier = {
             }
             add_modifier = { modifier = nmod_system_prospecting }
         }
+        set_star_flag = nmod_not_yet_depleted_resources
     }
     else = {
         star = {
             add_modifier = { modifier = nmod_system_recovery_tracker }
+        }
+        if = {
+            limit = {
+                has_star_flag = nmod_not_yet_depleted_resources
+            }
+            remove_star_flag = nmod_not_yet_depleted_resources
+            create_message = {
+                type = NMOD_RESOURCE_DEPOSITS_EXHAUSTED
+                localization = MESSAGE_NMOD_RESOURCE_DEPOSITS_EXHAUSTED_TEXT
+                days = 180
+
+                target = this
+            }
         }
     }
 }
