@@ -3,7 +3,7 @@ nmod_arkship = {
 	max_speed = 75 #@speed_very_slow
 	acceleration = 0.3
 	rotation_speed = 0.2
-	max_hitpoints = 8000#@colony_hp
+	max_hitpoints = 16000#@colony_hp
 	modifier = {
 		ship_evasion_add = 0#@colony_evasion
 	}
