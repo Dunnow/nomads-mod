@@ -93,7 +93,9 @@
  nmod_central_reactor_deposit: "Central Reactor"
  nmod_central_reactor_deposit_desc: "An enormous reactor provides power for the essential life support and propulsion systems of the ship."
  nmod_cargo_bay_deposit: "Cargo Bay"
- nmod_cargo_bay_deposit_desc: "TODO"
+ nmod_cargo_bay_deposit_desc: "All the provisions and supplies one could possibly want for a voyage through interstellar space."
+ nmod_automated_mining_bays: "Automated Mining Bays"
+ nmod_automated_mining_bays_desc: "Machine learning algorithms and advanced robotics allow valuable bodies to be stripped and mined with minimal organic oversight."
  
  # Planet loc
  pc_nmod_arkship: "Arkship"

@@ -866,6 +866,7 @@ planet_event = {
 	immediate = {
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
 	}
 }
 
@@ -880,6 +881,7 @@ fleet_event = {
 	immediate = {
 		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
 	}
 }
 
