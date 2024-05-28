@@ -835,6 +835,7 @@ planet_event = {
 		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
 	}
 }
+
 # Load districts on planet when unpack happens.
 # from = arkship fleet
 # fromfrom = target planet
@@ -851,6 +852,34 @@ fleet_event = {
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
+	}
+}
+
+# Save deposits on planet when packup happens.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.42
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+	}
+}
+
+# Load deposits on planet when unpack happens.
+# from = arkship fleet
+# fromfrom = target planet
+fleet_event = {
+    id = nmod_backend.43
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 	}
 }
 
