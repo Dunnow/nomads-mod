@@ -38,6 +38,11 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_ap_nmod_voidfarers"
+		textureFile = "gfx/interface/icons/ascension_perks/ap_nmod_voidfarers.dds"
+	}
+
+	spriteType = {
 		name = "GFX_nmod_fleet_action_park_ship"
 		texturefile = "gfx/interface/fleet_view/fleet_action_nmod_park_ship.dds"
 		effectFile = "gfx/FX/buttonstate_onlydisable.shader"

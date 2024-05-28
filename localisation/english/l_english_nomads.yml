@@ -176,6 +176,11 @@
  nmod_nomad_default_start_NAME: "Nomads"
  nmod_nomad_default_start_DESC: "This will always be the starting system when using the $origin_nmod_nomadic_race$ Origin"
 
+ # Ascension Perks Loc
+ ap_nmod_voidfarers: "Nomadic Voidfarers"
+ ap_nmod_voidfarers_desc: "Generations of life in the endless infinity of space have given our people a familiarity and aptitude for the void that few can match."
+ ap_nmod_voidfarers_effects: "§Y$nmod_arkship$§! Migration £influence£ $INFLUENCE$ cost: §G-50%§!"
+
  # Concepts Loc
  concept_pc_nmod_arkship: "$pc_nmod_arkship$"
  concept_pc_nmod_arkship_desc: "- Base Habitability: §Y60%§!\n- §YCan be relocated between star systems or planets§!\n\n§L$pc_nmod_arkship_desc$§!"
