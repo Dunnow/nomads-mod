@@ -1,3 +1,5 @@
+@nmod_district_cost = 300
+
 district_nmod_housing = {
 	base_buildtime = 300
 	is_capped_by_modifier = no
@@ -16,7 +18,7 @@ district_nmod_housing = {
 	resources = {
 		category = planet_districts
 		cost = {
-			minerals = 500
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 2
@@ -85,7 +87,7 @@ district_nmod_science = {
 	resources = {
 		category = planet_districts_hab_research
 		cost = {
-			minerals = 500
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 2
@@ -139,7 +141,7 @@ district_nmod_industry = {
 	resources = {
 		category = planet_districts_industrial
 		cost = {
-			minerals = 500
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 2
@@ -415,7 +417,7 @@ district_nmod_culture = {
 	resources = {
 		category = planet_districts_farming
 		cost = {
-			minerals = 500
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 2
@@ -495,7 +497,7 @@ district_nmod_energy = {
 	resources = {
 		category = planet_districts_generator
 		cost = {
-			minerals = 300
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 1
@@ -543,7 +545,7 @@ district_nmod_mining = {
 	resources = {
 		category = planet_districts_mining
 		cost = {
-			minerals = 300
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 1
@@ -607,7 +609,7 @@ district_nmod_farming = {
 	resources = {
 		category = planet_districts_farming
 		cost = {
-			minerals = 300
+			minerals = @nmod_district_cost
 		}
 		upkeep = {
 			energy = 1
