@@ -68,14 +68,14 @@ nmod_on_action_save_constructions = {
 	events = {
 		nmod_backend.30 # Encode buildings
 		nmod_backend.40 # Encode districts
-		nmod_backend.40 # Encode deposits
+		nmod_backend.42 # Encode deposits
 	}
 }
 nmod_on_action_load_constructions = {
 	events = {
 		nmod_backend.31# Decode buildings
 		nmod_backend.41# Decode districts
-		nmod_backend.41# Decode deposits
+		nmod_backend.43# Decode deposits
 	}
 }
 nmod_on_action_misc_packup_effects = {

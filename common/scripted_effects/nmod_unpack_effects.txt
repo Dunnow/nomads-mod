@@ -37,7 +37,6 @@ nmod_create_arkship_planet = {
     }
 }
 
-
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
 nmod_choose_static_arkship_source = {
     solar_system = {
