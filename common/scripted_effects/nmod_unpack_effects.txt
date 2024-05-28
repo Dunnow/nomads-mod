@@ -288,7 +288,7 @@ nmod_take_control_of_system = {
     else = {
         if = {
             limit = {
-                AND = {
+                NOT = {
                     exists = owner
                 }
             }
