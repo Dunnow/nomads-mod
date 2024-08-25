@@ -1,6 +1,6 @@
 # Planet scope. First Step
 nmod_park_planet = {
-    set_planet_flag = "nomad_arkship_anchor_site"
+    #set_planet_flag = "nomad_arkship_anchor_site" # We don't use this
     solar_system = {
         root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
         nmod_create_arkship_planet = yes
@@ -31,16 +31,10 @@ nmod_create_arkship_planet = {
         init_effect = {
             set_planet_flag = nomad_mod_arkship
 		    set_planet_flag = colony_event # This is to prevent colony events appearing
-            nmod_set_default_arkship_deposits = yes # Always present so no need to save/load
             prevent_anomaly = yes
             save_event_target_as = nmod_static_arkship_target
         }
     }
-}
-
-# These are deposits that every arkship will have
-nmod_set_default_arkship_deposits = {
-    add_deposit = nmod_central_reactor_deposit
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
@@ -114,7 +108,9 @@ nmod_unpack_planet = {
         set_name = event_target:nmod_static_arkship_source
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
+    nmod_load_colony_designation = yes
     nmod_load_constructions = yes
+    nmod_load_governor = yes
 
     event_target:nmod_static_arkship_source = {
         fire_on_action = {
@@ -220,6 +216,7 @@ nmod_decode_species_variables = {
     remove_species_flag = nmod_pops_aboard_@prev
 }
 
+# TODO: this should be refactored with a wrapper and an effect that accepts an argument
 # Fleet scope, points to planet
 nmod_load_modifiers = {
     event_target:nmod_static_arkship_source = {
@@ -266,22 +263,105 @@ nmod_take_control_of_system = {
     if = {
         limit = {
             exists = starbase
+            owner = {
+                NOT = { is_same_empire = event_target:nmod_static_arkship_source.owner }
+            }
         }
-        # TODO: Ownership transfer doesnt work right, fix it
         starbase = {
+            owner = {  save_event_target_as = nmod_starbase_original_owner }
             set_starbase_flag = nmod_previously_owned_by@owner
-            # TODO: Give the owner an event over the system being squatted
             set_owner = event_target:nmod_static_arkship_source.owner # This is the nomads country
+            owner = {  save_event_target_as = nmod_nomad_squatters }
+            solar_system = { save_event_target_as = nmod_squatted_system }
+            event_target:nmod_starbase_original_owner = {
+                country_event = { id = nmod_country.40 }
+            }
         }
     }
+    # This seems to be triggering in such a way that it causes errors in the log, but it's not an issue as far as I can tell
     else = {
-        create_starbase = {
-            owner = event_target:nmod_static_arkship_source.owner
-            size = starbase_outpost
-            #module = <starbase_module>
-            #building = <starbase_building>
-            # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
-            effect = { set_starbase_flag = nmod_temporary_encampment }
+        if = {
+            limit = {
+                NOT = {
+                    exists = owner
+                }
+            }
+            create_starbase = {
+                owner = event_target:nmod_static_arkship_source.owner
+                size = starbase_outpost
+                # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
+                effect = { set_starbase_flag = nmod_temp_starbase }
+            }
+        }
+    }
+}
+
+nmod_load_colony_designation = {
+    event_target:nmod_static_arkship_source = {
+        switch = {
+            trigger = has_fleet_flag
+            nmod_ark_default= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_default }
+            }
+            nmod_ark_trade= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_trade }
+            }
+            nmod_ark_mining= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_mining }
+            }
+            nmod_ark_farming= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_farming }
+            }
+            nmod_ark_energy= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_energy }
+            }
+            nmod_ark_industrial= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_industrial }
+            }
+            nmod_ark_foundry= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_foundry }
+            }
+            nmod_ark_factory= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_factory }
+            }
+            nmod_ark_bureau= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_bureau }
+            }
+            nmod_ark_research= {
+                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_research }
+            }
+            # Capital Classes
+            col_capital = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital }
+            }
+            col_capital_foundry = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_foundry }
+            }
+            col_capital_factory = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_factory }
+            }
+            col_capital_trade = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_trade }
+            }
+            col_capital_extraction = {
+                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_extraction }
+            }
+        }
+    }
+}
+
+# It might be nice to make leaders the captain of the ship then make them governors again, but that's too much for now.
+nmod_load_governor = {
+    owner = {
+        every_owned_leader = {
+            limit = {
+                has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+                is_idle = yes
+            }
+            event_target:nmod_static_arkship_target = {
+                assign_leader = prev
+            }
+            remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
         }
     }
 }

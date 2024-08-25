@@ -2,7 +2,8 @@
 pc_nmod_arkship = {
 	habitat = yes
 	entity = "nmod_arkship_planet"
-	icon = GFX_planet_type_habitat
+	preview_entity = "nmod_arkship_planet_preview_entity"
+	icon = GFX_planet_type_nmod_arkship
 	entity_scale = 1.0
 	enable_tilt = no
 	fixed_entity_scale = yes
@@ -20,6 +21,7 @@ pc_nmod_arkship = {
 	moon_size = 1
 	colonizable = yes
 	district_set = nmod_arkship
+	initial = yes
 #	ideal = yes
 	starting_planet = no
 	orbit_lines = no
@@ -30,7 +32,7 @@ pc_nmod_arkship = {
 
 	modifier = {
 		planet_colony_development_speed_mult = 2.0 # Habitats should be fast to colonize
-		pop_environment_tolerance = 0.80
+		pop_environment_tolerance = 0.60
 	}
 
 	carry_cap_per_free_district = @carry_cap_low

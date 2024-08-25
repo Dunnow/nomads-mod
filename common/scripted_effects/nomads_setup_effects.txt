@@ -8,7 +8,6 @@ nmod_arkship_constructs_init = {
 
     set_planet_flag = nomad_mod_arkship
     set_planet_size = 12
-
 }
 
 nmod_clear_starting_stations = {
@@ -20,6 +19,13 @@ nmod_clear_starting_stations = {
             delete_fleet = this
         }
     }
+}
+
+# These are deposits that every arkship will have. Only used on initing a new ship
+nmod_set_default_arkship_deposits = {
+    add_deposit = nmod_central_reactor_deposit
+    add_deposit = nmod_cargo_bay_deposit
+    add_deposit = nmod_automated_mining_bays
 }
 
 # We don't care about species here since this is a setup event only and we don't support multispecies starts.
@@ -96,7 +102,7 @@ nmod_init_ship_districts = {
         limit = { has_modifier = nmod_culture_specialty }
 
         while = {
-            count = 1 # These are not efficient early game starts
+            count = 0 # These are not efficient early game starts
             add_district = district_nmod_culture
         }
     }

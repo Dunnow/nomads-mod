@@ -52,7 +52,7 @@ nmod_save_district_count = {
             }
             set_variable = {
                 which = nmod_district_count_$DISTRICT$
-                value  = 0
+                value = 0
             }
             while = {
                 limit = {
@@ -81,6 +81,50 @@ nmod_load_district_count = {
             count = nmod_district_count_$DISTRICT$
             $TARGET$ = {
                 add_district = $DISTRICT$
+            }
+        }
+    }
+}
+
+# Planet scope. Single district type
+# DISTRICT = district name, TARGET = arkship fleet
+nmod_save_deposit_count = {
+    $TARGET$ = {
+        if = {
+            limit = {
+                prev = { has_deposit = $DEPOSIT$ }
+            }
+            set_variable = {
+                which = nmod_deposit_count_$DEPOSIT$
+                value  = 0
+            }
+            while = {
+                limit = {
+                    prev = {
+                        has_deposit = $DEPOSIT$
+                    }
+                }
+                change_variable = {
+                    which = nmod_deposit_count_$DEPOSIT$
+                    value = 1
+                }
+                prev = { remove_deposit = $DEPOSIT$ }
+            }
+        }
+    }
+}
+
+# Fleet scope. Single deposit type
+# BUILDING = building name, TARGET = planet
+nmod_load_deposit_count = {
+    if = {
+        limit = {
+            is_variable_set = nmod_deposit_count_$DEPOSIT$
+        }
+        while = {
+            count = nmod_deposit_count_$DEPOSIT$
+            $TARGET$ = {
+                add_deposit = $DEPOSIT$
             }
         }
     }

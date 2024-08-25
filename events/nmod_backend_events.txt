@@ -23,71 +23,166 @@ planet_event = {
 	option = {
 		name = nmod_backend.10.research
         trigger = { NOT = { has_modifier = nmod_research_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+		custom_tooltip =  nmod_add_research_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_research_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_research
         trigger = { has_modifier = nmod_research_specialty }
+		custom_tooltip = nmod_remove_research_specialty_tt
         remove_modifier = nmod_research_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
     # Industry Specialty
 	option = {
 		name = nmod_backend.10.industry
         trigger = { NOT = { has_modifier = nmod_industry_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+		custom_tooltip = nmod_add_industry_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_industry_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_industry
         trigger = { has_modifier = nmod_industry_specialty }
+		custom_tooltip = nmod_remove_industry_specialty_tt
         remove_modifier = nmod_industry_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
+	}
+	# Culture
+	option = {
+		name = nmod_backend.10.culture
+        trigger = { NOT = { has_modifier = nmod_culture_specialty }}
+		custom_tooltip = nmod_add_culture_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
+        add_modifier = { modifier = nmod_culture_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
+	}
+	option = {
+		name = nmod_backend.10.remove_culture
+        trigger = { has_modifier = nmod_culture_specialty }
+		custom_tooltip = nmod_remove_culture_specialty_tt
+        remove_modifier = nmod_culture_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
     # Energy Specialty
 	option = {
 		name = nmod_backend.10.energy
         trigger = { NOT = { has_modifier = nmod_energy_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+		custom_tooltip = nmod_add_energy_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_energy_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_energy
         trigger = { has_modifier = nmod_energy_specialty }
+		custom_tooltip = nmod_remove_energy_specialty_tt
         remove_modifier = nmod_energy_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
     # Mining Specialty
 	option = {
 		name = nmod_backend.10.minerals
         trigger = { NOT = { has_modifier = nmod_mining_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+		custom_tooltip = nmod_add_mining_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_mining_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_minerals
         trigger = { has_modifier = nmod_mining_specialty }
+		custom_tooltip = nmod_remove_mining_specialty_tt
         remove_modifier = nmod_mining_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
     # Agriculture Specialty
 	option = {
 		name = nmod_backend.10.food
         trigger = { NOT = { has_modifier = nmod_agriculture_specialty }}
-		allow = { can_specialise_arkship_further = yes custom_tooltip_fail = nmod_too_many_specialties }
+		custom_tooltip = nmod_add_agriculture_specialty_tt
+		allow = {
+			custom_tooltip_fail = {
+				can_specialise_arkship_further = yes
+				text = nmod_too_many_specialties_tt
+			}
+		}
         add_modifier = { modifier = nmod_agriculture_specialty }
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_food
         trigger = { has_modifier = nmod_agriculture_specialty }
+		custom_tooltip = nmod_remove_agriculture_specialty_tt
         remove_modifier = nmod_agriculture_specialty
+		hidden_effect = {
+			planet_event = { id = nmod_backend.10 }
+		}
 	}
 	option = {
 		name = nmod_backend.10.close
 	}
 }
 
+# This event may be redundant, but I'm keeping it for now
 planet_event = {
     id = nmod_backend.20
     hide_window = yes
     is_triggered_only = yes
+
+	trigger = {
+		is_planet_class = pc_nmod_arkship
+	}
 
     immediate = {
 		remove_all_buildings = yes
@@ -105,7 +200,7 @@ planet_event = {
     is_triggered_only = yes
 
 	# For sanity's sake please keep this minimised.
-	# It'd be nice to trim this down to buildings that are valid only
+	# TODO: Trim this down to only include buildings that are valid
 	immediate = {
 		# Save the temp variable
 		export_trigger_value_to_variable = {
@@ -119,10 +214,11 @@ planet_event = {
 				value = prev.nmod_temp_building_count_display_value
 			}
 		}
-		
 		# nmod buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
-		# Vanilla 3.10.4 buildings, without holdings / branch office buildings
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_engineering_workshop }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nmod_recycling_centre }
+		# Vanilla 3.12.1 buildings
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_major_capital }
@@ -143,6 +239,14 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_machine_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_imperial_hive_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_major_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_system_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_deployment_post_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_major_capital_nanotech }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_system_capital_nanotech }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_plant }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_complex }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_machine_assembly_plant }
@@ -181,6 +285,7 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_energy_nexus }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_resource_silo }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_1 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_foundry_3 }
@@ -306,32 +411,95 @@ planet_event = {
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_instrument_sanctum }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_whisperers_sanctum }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_control_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_hive_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_palace }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_hab_fe_capital }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_master_archive }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_empyrean_shrine }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_ancient_cryo_chamber }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_emporium }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_complex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_replicator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_3_singularity }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_micro_forge }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_sky_dome }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_dome }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_fortress }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_stronghold }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_security_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_security_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_market_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_market_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_scrap_refinery }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_admin_hub }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_power_plant }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_farm }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_capital }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_low_tech_research_lab }
-		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_paragon_origin_academy }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_paragon_memory_vaults }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_beholder }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_contained_ecosphere }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_1 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_2 }
 		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_3 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_augmentation_bazaars }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_transcendental_retreat }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_hive_transcendental_retreat }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_amphitheater_of_the_mind }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_concert_hall_of_the_mind }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_battlement_of_steel }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_battlements_of_steel }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_sanctuary_of_toil }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_cathedral_of_toil }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_forge_of_the_fellowship }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_grand_forge_of_the_fellowship }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_sanctum_of_augmentation }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_the_united_sanctum_of_augmentation }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_identity_repository }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_abandoned_gene_clinic }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_major_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_super_capital }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_resonator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_stabilisator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_overclocker }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_preserver }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_reactor }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_life_support }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_cogitator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_lathe_validator }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_augmentation_center }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_cyberdome }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_identity_complex }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanolab_1 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanolab_2 }
+		nmod_save_building_count = { TARGET = fromfrom BUILDING = building_nanotech_cauldron }
 	}
 
 }
@@ -345,11 +513,13 @@ fleet_event = {
     is_triggered_only = yes
 
 	# For sanity's sake please keep this minimised.
-	# It'd be nice to trim this down to buildings that are valid only
+	# TODO: Trim this to only check for buildings that are possible
 	immediate = {
 		# nmod buildings
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_arkship_capital }
-		# Vanilla 3.10.4 buildings, without holdings / branch office buildings
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_engineering_workshop }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nmod_recycling_centre }
+		# Vanilla 3.12.1 buildings
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_major_capital }
@@ -370,6 +540,14 @@ fleet_event = {
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_imperial_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_imperial_machine_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_imperial_hive_capital }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_colony_shelter_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_capital_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_major_capital_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_system_capital_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_deployment_post_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_machine_capital_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_machine_major_capital_nanotech }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_machine_system_capital_nanotech }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_plant }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_robot_assembly_complex }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_machine_assembly_plant }
@@ -408,6 +586,7 @@ fleet_event = {
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_energy_nexus }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_resource_silo }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_bio_reactor_2 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_foundry_1 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_foundry_2 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_foundry_3 }
@@ -533,33 +712,95 @@ fleet_event = {
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_instrument_sanctum }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_whisperers_sanctum }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_ancient_control_center }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_ancient_hive_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_ancient_palace }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_hab_fe_capital }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_master_archive }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_empyrean_shrine }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_ancient_cryo_chamber }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_xeno_zoo }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_affluence_emporium }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_affluence_center }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nourishment_complex }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nourishment_center }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_dimensional_replicator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_dimensional_fabricator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_class_3_singularity }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_class_4_singularity }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_micro_forge }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nano_forge }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_sky_dome }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_dome }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_fortress }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_stronghold }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_hive_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_administration_machine_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_temple_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_assembly_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_clinic_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_security_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_security_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_market_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_market_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_silo_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_entertainment_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_lab_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_fe_mine_2 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_scrap_refinery }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_admin_hub }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_power_plant }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_farm }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_capital }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_low_tech_research_lab }
-		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_paragon_origin_academy }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_paragon_memory_vaults }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_the_beholder }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_contained_ecosphere }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_1 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_2 }
 		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_astral_siphon_3 }
-
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_augmentation_bazaars }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_transcendental_retreat }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_hive_transcendental_retreat }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_amphitheater_of_the_mind }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_grand_concert_hall_of_the_mind }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_battlement_of_steel }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_grand_battlements_of_steel }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_sanctuary_of_toil }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_grand_cathedral_of_toil }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_forge_of_the_fellowship }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_grand_forge_of_the_fellowship }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_the_sanctum_of_augmentation }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_the_united_sanctum_of_augmentation }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_identity_repository }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_abandoned_gene_clinic }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_capital }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_major_capital }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_super_capital }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_resonator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_stabilisator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_overclocker }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_preserver }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_reactor }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_life_support }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_cogitator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_lathe_validator }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_augmentation_center }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_cyberdome }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_identity_complex }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nanolab_1 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nanolab_2 }
+		nmod_load_building_count = { TARGET = fromfrom BUILDING = building_nanotech_cauldron }
 	}
 }
 
@@ -594,7 +835,8 @@ planet_event = {
 		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
 	}
 }
-# Load buildings on planet when unpack happens.
+
+# Load districts on planet when unpack happens.
 # from = arkship fleet
 # fromfrom = target planet
 fleet_event = {
@@ -610,6 +852,36 @@ fleet_event = {
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
 		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
+	}
+}
+
+# Save deposits on planet when packup happens.
+# from = planet
+# fromfrom = arkship fleet
+planet_event = {
+    id = nmod_backend.42
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
+	}
+}
+
+# Load deposits on planet when unpack happens.
+# from = arkship fleet
+# fromfrom = target planet
+fleet_event = {
+    id = nmod_backend.43
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
 	}
 }
 
@@ -644,19 +916,8 @@ fleet_event = {
 		# Reset to a normal empire.
 		owner = {
 			if = {
-				limit = { num_owned_planets = 1 }
+				limit = { NOT = { is_country_type = default } }
 				nmod_set_country_type = { COUNTRY_TYPE = default }
-			}
-		}
-		# Check for stellar pilgrims
-		if = {
-			limit = {
-				owner = {
-					has_valid_civic = civic_nmod_stellar_migrants
-				}
-			}
-			fromfrom = {
-				planet_event = { id = nmod_country.20}
 			}
 		}
 	}
@@ -743,6 +1004,9 @@ planet_event = {
 				which = nmod_arkship_voyage_length
 				value = 0
 			} # Track the number of unique systems we've moved through
+			solar_system = { # Prevent this star from being counted in journey lengths
+				set_star_flag = nmod_was_visited_by_@prev
+			}
 		}
 	}
 }
@@ -829,6 +1093,272 @@ country_event = {
 					value = 1
 				}
 			}
+		}
+	}
+}
+
+# Fleet has entered new system, increment voyage length
+fleet_event = {
+    id = nmod_backend.64
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { solar_system = { has_star_flag = nmod_was_visited_by_@root} }
+			}
+			change_variable = {
+				which = nmod_arkship_voyage_length
+				value = 1
+			}
+		}
+		solar_system = {
+			set_star_flag = nmod_was_visited_by_@root
+		}
+	}
+}
+
+# Fleet has been parked. Clear all visited flags
+fleet_event = {
+    id = nmod_backend.65
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
+
+	immediate = {
+		every_system = {
+			limit = { has_star_flag = nmod_was_visited_by_@root }
+			remove_star_flag = nmod_was_visited_by_@root
+		}
+	}
+}
+
+# Arkship has been parked. Add extra pops grown
+# fromfrom = target planet
+fleet_event = {
+	id = nmod_backend.66
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		fromfrom = {
+			while = {
+				count = prev.nmod_arkship_pops_grown_in_voyage
+				create_pop = {
+					species = this.owner_main_species
+					ethos = random
+				}
+			}
+		}
+	}
+}
+
+# Gatekeeper event for Celestial Caravans
+fleet_event = {
+	id = nmod_backend.70
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# fromfrom is the planet scope
+		fromfrom = {
+			planet_event = { id = nmod_backend.71 }
+		}
+		# This doesn't seem to work, so the commented out
+		#solar_system = {
+		#	starbase.fleet = {
+		#		add_modifier = {
+		#			modifier = nmod_celestial_caravans_trade_collection_buff
+		#			days = -1
+		#		}
+		#	}
+		#}
+	}
+}
+
+# Celestial Caravans trade leech starter
+planet_event = {
+	id = nmod_backend.71
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		owner = {
+			has_valid_civic = civic_nmod_celestial_caravans
+		}
+	}
+
+	immediate = {
+		solar_system = {
+			if = {
+				limit = { NOT = { is_variable_set = nmod_celestial_caravans_devastation }}
+				set_variable = {
+					which = nmod_celestial_caravans_devastation
+					value = 0
+				}
+			}
+			else = {
+				change_variable = {
+					which = nmod_celestial_caravans_devastation
+					value = 1
+				}
+			}
+			nmod_get_neighbouring_trade_value = yes
+			nmod_set_neighbouring_trade_collection_mult = yes
+			set_variable = {
+				which = nmod_neighbour_trade_collectable
+				value = nmod_neighbour_trade
+			}
+			multiply_variable = {
+				which = nmod_neighbour_trade_collectable
+				value = nmod_neighbour_trade_mult
+			} # This is the number we actually check
+		}
+		remove_modifier = nmod_celestial_caravans_trade_income
+		add_modifier = { modifier = nmod_celestial_caravans_trade_income mult = solar_system.nmod_neighbour_trade_collectable }
+		# Repeat event next month to update modifiers
+		planet_event = { id = nmod_backend.71 days = 30 }
+	}
+}
+
+# Celestial Caravans cleanup gatekeeper
+planet_event = {
+	id = nmod_backend.72
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		solar_system = {
+			system_event = { id = nmod_backend.73 }
+		}
+	}
+}
+
+# Celestial Caravans trade leech recovery
+system_event = {
+	id = nmod_backend.73
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		solar_system = {
+			not = {
+				# We only trigger this event when the last arkship leaves
+				any_system_planet = {
+					is_planet_class = pc_nmod_arkship
+				}
+			}
+		}
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				is_variable_set = nmod_celestial_caravans_devastation
+			}
+			subtract_variable = {
+				which = nmod_celestial_caravans_devastation
+				value = 0.5
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = nmod_celestial_caravans_devastation
+						value > 0
+					}
+				}
+				system_event = { id = nmod_backend.73 days = 30 } # Decreases at 1 per month
+			}
+			else = {
+				clear_variable = nmod_celestial_caravans_devastation
+				clear_variable = nmod_neighbour_trade_mult
+				clear_variable = nmod_neighbour_trade_attrition_mult
+				clear_variable = nmod_neighbour_trade
+				clear_variable = nmod_neighbour_trade_collectable
+			}
+		}
+	}
+}
+# System prospecting devastation tick
+country_event = {
+	id = nmod_backend.80
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_system_within_border = {
+			limit = {
+				any_system_planet = {
+					AND = {
+						is_planet_class = pc_nmod_arkship
+						is_colony = yes
+					}
+				}
+			}
+			nmod_iterate_resource_consumption = yes
+			nmod_set_system_resource_modifier = yes
+		}
+	}
+}
+
+# System prospecting recovery gatekeeper
+planet_event = {
+	id = nmod_backend.81
+	hide_window = yes
+	is_triggered_only = yes
+
+	# TODO: the trigger on this doesn't fire correctly. I think it's being called before the colony is deleted. If that's the case then just change the trigger to check if the count =1
+	trigger = {
+		solar_system = {
+			count_system_planet = {
+				count <= 1 # We can allow 1, since the colony this is called on isn't destroyed yet
+				limit = {
+					is_colony = yes
+					is_planet_class = pc_nmod_arkship
+				}
+			}
+		}
+	}
+
+	immediate = {
+		solar_system = { system_event = { id = nmod_backend.82  } }
+	}
+}
+
+# System prospecting recovery
+system_event = {
+	id = nmod_backend.82
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_recover_system_devastation = yes
+		if = {
+			limit = {
+				is_variable_set = nmod_sysres_devastation
+			}
+			system_event = { id = nmod_backend.82 days = 30 }
+		}
+	}
+}
+
+# System prospecting precalc total resources at game start
+event = {
+	id = nmod_backend.83
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_system = {
+			nmod_calculate_system_resources = yes
 		}
 	}
 }

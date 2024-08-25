@@ -23,7 +23,7 @@ nmod_cargo_bay_deposit = {
 	is_for_colonizable = yes
 	category = deposit_cat_rare # Might not want these
 
-	icon = d_station_cargo
+	icon = d_station_junk
 	resources = {
 		category = planet_deposits
 		#produces = {
@@ -36,7 +36,29 @@ nmod_cargo_bay_deposit = {
 	}
 
     triggered_planet_modifier = {
-		job_turtle_miner_gestalt_add = 1
+		job_clerk_add = 1
+    }
+
+	drop_weight = {
+		weight = 0
+	}
+}
+
+# TODO: This might be better by giving a custom strong job?
+nmod_automated_mining_bays = {
+	is_for_colonizable = yes
+	category = deposit_cat_rare # Might not want these
+
+	icon = d_station_cargo
+	resources = {
+		category = planet_deposits
+		produces = {
+			minerals = 10
+		}
+	}
+
+    triggered_planet_modifier = {
+		job_miner_add = 1
     }
 
 	drop_weight = {

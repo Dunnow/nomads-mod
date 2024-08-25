@@ -8,8 +8,10 @@ nmod_packup_planet = {
     }
     nmod_save_population = yes
     nmod_save_modifiers = yes
+    nmod_save_colony_designation = yes
     nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
     nmod_resolve_starbase_ownership = yes
+    nmod_save_governor = yes
     destroy_colony = yes
     remove_planet = yes
 }
@@ -19,6 +21,13 @@ nmod_create_arkship = {
         save_event_target_as = nmod_arkship_owner
         create_fleet = {
             name = event_target:nmod_arkship_source
+			settings = {
+				can_upgrade = no
+				can_change_composition = no
+				can_change_leader = yes
+				uses_naval_capacity = no
+				spawn_debris = no
+			}
             effect = {
                 set_owner = prev
                 set_location = event_target:nmod_arkship_source
@@ -157,6 +166,7 @@ nmod_increment_pop_count_variable = {
     }
 }
 
+# This could and probably should be refactored into a generic thing.
 # Planet scope
 nmod_save_modifiers = {
     # Save the capital
@@ -232,7 +242,6 @@ nmod_resolve_starbase_ownership = {
                             has_starbase_flag = "nmod_previously_owned_by@prev"
                         }
                     }
-                    # TODO: Give the owner a notification of this
                     event_target:nmod_starbase_to_resolve = {
                         set_owner = prev
                         remove_starbase_flag = nmod_previously_owned_by@prev
@@ -241,8 +250,81 @@ nmod_resolve_starbase_ownership = {
             }
             else = {
                 # Deletes the starbase
-                fleet = { delete_fleet = this }
+                if = {
+                    limit = {
+                        AND = {
+                            has_starbase_flag = nmod_temp_starbase
+                             # We don't give back starbases as those where upgraded by the nomads
+                            NOT = { has_starbase_size > starbase_outpost}
+                        }
+                    }
+                    fleet = { delete_fleet = this }
+                }
             }
+        }
+    }
+}
+
+nmod_save_colony_designation = {
+    switch = {
+        trigger = has_designation
+        nmod_ark_default = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_default" }
+        }
+        nmod_ark_trade = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_trade" }
+        }
+        nmod_ark_mining = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_mining" }
+        }
+        nmod_ark_farming = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_farming" }
+        }
+        nmod_ark_energy = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_energy" }
+        }
+        nmod_ark_industrial = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_industrial" }
+        }
+        nmod_ark_foundry = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_foundry" }
+        }
+        nmod_ark_factory = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_factory" }
+        }
+        nmod_ark_bureau = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_bureau" }
+        }
+        nmod_ark_research = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "nmod_ark_research" }
+        }
+        # Capital Classes
+        col_capital = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital" }
+        }
+        col_capital_foundry = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_foundry" }
+        }
+        col_capital_factory = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_factory" }
+        }
+        col_capital_trade = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_trade" }
+        }
+        col_capital_extraction = {
+            event_target:nmod_arkship_target = { set_fleet_flag = "col_capital_extraction" }
+        }
+    }
+}
+
+# It might be nice to make leaders the captain of the ship then make them governors again, but that's too much for now.
+nmod_save_governor = {
+    if = {
+        limit = {
+            exists = leader
+        }
+        leader = {
+            set_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_arkship_target
         }
     }
 }
