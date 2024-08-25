@@ -93,6 +93,7 @@ nmod_calculate_system_resources = {
     nmod_get_resource_value = { BODY_COUNT = nmod_sysres_planet_count WEIGHT = @nmod_planet_resource_weight }
     nmod_get_resource_value = { BODY_COUNT = nmod_sysres_asteroid_count WEIGHT = @nmod_asteroid_resource_weight }
     nmod_get_resource_value = { BODY_COUNT = nmod_sysres_moon_count WEIGHT = @nmod_moon_resource_weight }
+    nmod_system_resources_cleanup = yes # Remove this for debugging or to improve system exposure to user
 }
 
 # Solar system scope
@@ -124,7 +125,6 @@ nmod_system_resources_cleanup = {
 # Solar system scope
 nmod_iterate_resource_consumption = {
     nmod_calculate_system_resources = yes # This may have performance implications, review if it's an issue
-    nmod_system_resources_cleanup = yes # Remove this for debugging or to improve system exposure to user
     set_variable = {
         which = nmod_sysres_consumption
         value = 0
