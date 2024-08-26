@@ -215,56 +215,56 @@ nmod_set_display_values = {
     if = {
         limit = { is_variable_set = nmod_resource_balance_volatile_motes}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_volatile_motes
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_exotic_gases}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_exotic_gases
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_rare_crystals}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_rare_crystals
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_sr_living_metal}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_sr_living_metal
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_sr_zro}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkshipnmod_arkship_strat_resources_display_income_research_display_income
             value = nmod_resource_balance_sr_zro
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_sr_dark_matter}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_sr_dark_matter
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_sr_nanites}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_sr_nanites
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_minor_artifacts}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_strat_resources_display_income
             value = nmod_resource_balance_minor_artifacts
         }
     }
@@ -277,14 +277,14 @@ nmod_set_display_values = {
     if = {
         limit = { is_variable_set = nmod_resource_balance_astral_threads}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_other_resources_display_income
             value = nmod_resource_balance_astral_threads
         }
     }
     if = {
         limit = { is_variable_set = nmod_resource_balance_menace}
         change_variable = {
-            which = nmod_arkship_research_display_income
+            which = nmod_arkship_other_resources_display_income
             value = nmod_resource_balance_menace
         }
     }
