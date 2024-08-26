@@ -1,0 +1,141 @@
+# Scripted effects to control ai
+
+nmod_choose_next_ark_destination = {
+    # TODO: Add real criteria here.
+    # It can't be in a system we aren't able to colonise.
+    # It can't be in a system with hostiles
+    # The journey can't take us through hostiles. (Not sure what to do if no planet is possible? Maybe repark the ark?)
+    # We should weight it by the number of arks that are going there (we can set a variable on it), the resource count and the distance.
+    # We will assume 3 months to cross a system. (This might be over optimistic, but it's an ok heuristic)
+    # The final formula should be (resources / arkships present) - 3 * number of jumps
+
+    # We will run an on action for every system we jump into to check if there are hostiles. If there are, we abort, run away and rerun the ark ai.
+
+    # This is not performance friendly, so try to avoid it.
+    every_galaxy_planet = {
+        remove_planet_flag = nmod_arkship_new_destination_@root
+    }
+
+    random_galaxy_planet = {
+        set_planet_flag = nmod_arkship_new_destination_@root
+        weights = {
+            # Don't go if we can't access it or there are hostiles there.
+            modifier = {
+                mult = 0
+                solar_system = {
+                    OR = {
+                        any_system_planet = {
+                            owner = {
+                                is_hostile = root.owner
+                            }
+                        }
+                        any_fleet_in_system = {
+                            owner = {
+                                is_hostile = root.owner
+                            }
+                        }
+                        root = {
+                            NOT = { can_access_system = prev }
+                        }
+                    }
+                    nmod_can_park_ship_in_system = no
+                }
+            }
+            # 2x bias to close systems
+            modifier = {
+                mult = 2
+                distance = {
+                    source = root
+                    max_jumps < 20
+                    type = hyperlane
+                }
+            }
+            # 2x bias to very close systems
+            modifier = {
+                mult = 2
+                distance = {
+                    source = root
+                    max_jumps < 10
+                    type = hyperlane
+                }
+            }
+            # 0.25x bias to systems already being harvested
+            modifier = {
+                mult = 0.25
+                solar_system = {
+                    any_system_colony = {
+                        is_planet_class = pc_nmod_arkship
+                    }
+                }
+            }
+            # 2x bias to very rich (>= 70)
+            modifier = {
+                mult = 2
+                solar_system = {
+                    check_variable_arithmetic = {
+                        which = nmod_sysres_total_resources
+                        subtract = nmod_sysres_devastation
+                        value >= 70
+                    }
+                }
+            }
+            # 2x bias to  rich (>= 50)
+            modifier = {
+                mult = 2
+                solar_system = {
+                    check_variable_arithmetic = {
+                        which = nmod_sysres_total_resources
+                        subtract = nmod_sysres_devastation
+                        value >= 50
+                    }
+                }
+            }
+            # 2x bias to decent (>= 30)
+            modifier = {
+                mult = 2
+                solar_system = {
+                    check_variable_arithmetic = {
+                        which = nmod_sysres_total_resources
+                        subtract = nmod_sysres_devastation
+                        value >= 30
+                    }
+                }
+            }
+        }
+    }
+}
+
+# Fleet scope. Core ai loop. Called when the ship is packed up.
+nmod_arkship_ai = {
+    clear_fleet_actions = this
+    clear_orders = yes
+    save_event_target_as = nmod_arkship_fleet
+
+    nmod_choose_next_ark_destination = yes
+
+    queue_actions = {
+        find_closest_planet = {
+            trigger = {
+                id = nmod.arkship_core_ai.closest_system_trigger
+                has_planet_flag = nmod_arkship_new_destination_@root
+            }
+            found_planet = {
+                orbit_planet = THIS
+                effect = {
+                    id = arkship_core_ai.park_on_planet_effect
+                    remove_planet_flag = nmod_arkship_new_destination_@root
+                    fire_on_action = {
+                        on_action = nmod_unpack_planet_action
+                    }
+                }
+            }
+            failed = {
+                effect = {
+                    # This should never trigger. If it does seem to be triggering, then we may need to improve this logic.
+                    id = nmod.arkship_core_ai.target_not_found
+                    nmod_choose_next_ark_destination = yes
+                }
+            }
+        }
+    }
+}
