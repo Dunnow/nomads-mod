@@ -64,8 +64,8 @@ def get_resource_list(resource_path, ignore_list=['time']):
 
 # main
 
-output_directory = f'C:/Users/Oliver/Documents/Paradox Interactive/Stellaris/mod/nomads/test' #input('Please input an output directory for the patch files:')                         
-stellaris_directory = f'E:/SteamLibrary/steamapps/common/Stellaris'#input('Please input your Stellaris install location:')
+output_directory = input('Please input an output directory for the patch files:')                         
+stellaris_directory = input('Please input your Stellaris install location:')
 install_directories = [stellaris_directory]
 
 finished = False
