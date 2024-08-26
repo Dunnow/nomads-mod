@@ -297,4 +297,4 @@
  job_nmod_recycler_plural: "Recyclers"
  job_nmod_recycler_desc: "In the confined spaces of an interstellar vessel, waste management is an essential part of daily life."
  mod_job_nmod_recycler_add: "$job_nmod_recycler$ Jobs"
- job_nmod_recycler_effect_desc: "£job_nmod_recycler£$job_nmod_recycler_plural$ turn §Y£consumer_goods£$consumer_goods$§! into $r_amenities$§! and reduce §YPop Upkeep§!"
+ job_nmod_recycler_effect_desc: "£job_nmod_recycler£$job_nmod_recycler_plural$ turn §Y£consumer_goods£$consumer_goods$§! into $r_amenities$ and reduce §YPop Upkeep§!"

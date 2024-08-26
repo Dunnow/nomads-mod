@@ -1,6 +1,5 @@
 # Planet scope. First Step
 nmod_park_planet = {
-    #set_planet_flag = "nomad_arkship_anchor_site" # We don't use this
     solar_system = {
         root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
         nmod_create_arkship_planet = yes
