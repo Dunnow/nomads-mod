@@ -130,6 +130,11 @@ nmod_is_arkship = {
 # Any system object scope
 nmod_can_park_ship_in_system = {
     NOR = {
+        # No if it's Chor's compass
+        solar_system = {
+            has_star_flag = caravaneer_home
+        }
+
         # No if it has a non nomad colony. (This is a hack because we can't get to the fleet country)
         solar_system = {
             count_system_colony= {

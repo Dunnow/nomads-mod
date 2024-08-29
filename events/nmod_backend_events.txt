@@ -1362,3 +1362,22 @@ event = {
 		}
 	}
 }
+
+# Ai support. Fires when a fleet enters orbit. This lets us sidestep the need for unique effect IDs
+fleet_event = {
+    id = nmod_backend.90
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		owner = { is_ai = yes }
+		has_fleet_flag = nmod_arkship_looking_to_resettle
+	}
+
+    immediate = {
+		# Planet Scope
+		from = {
+			fire_on_action = { on_action = nmod_unpack_planet_action }
+		}
+    }
+}

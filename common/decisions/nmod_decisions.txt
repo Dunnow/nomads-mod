@@ -38,6 +38,28 @@ decision_nmod_embark_ship = {
 
 	ai_weight = {
 		weight = 1
+		modifier = {
+			factor = 0
+			solar_system = {
+				check_variable_arithmetic = {
+					which = nmod_sysres_total_resources
+					subtract = nmod_sysres_devastation
+					subtract = nmod_sysres_consumption
+					value > 5
+				}
+			}
+		}
+		modifier = {
+			add = 100
+			solar_system = {
+				check_variable_arithmetic = {
+					which = nmod_sysres_total_resources
+					subtract = nmod_sysres_devastation
+					subtract = nmod_sysres_consumption
+					value <= 0
+				}
+			}
+		}
 	}
 }
 
