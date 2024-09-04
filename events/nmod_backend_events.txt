@@ -1339,6 +1339,16 @@ system_event = {
 	hide_window = yes
 	is_triggered_only = yes
 
+	trigger = {
+		count_system_planet = {
+			count <= 1 # We can allow 1, since the colony this is called on isn't destroyed yet
+			limit = {
+				is_colony = yes
+				is_planet_class = pc_nmod_arkship
+			}
+		}
+	}
+
 	immediate = {
 		nmod_recover_system_devastation = yes
 		if = {
@@ -1418,7 +1428,23 @@ country_event = {
 			}
 			nmod_arkship_ai = yes
 		}
+		# Tidyup any arkships that failed to find a target
+		country_event = { id = nmod_backend.92 days = 15 }
+	}
+}
 
+# Tidyup event, fired after a delay
+country_event = {
+    id = nmod_backend.92
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_nomad_empire = yes
+	}
+
+    immediate = {
 		# Tidyup any arkships that failed to find a target
 		every_owned_fleet = {
 			limit = {
@@ -1427,5 +1453,5 @@ country_event = {
 			}
 			nmod_arkship_ai_orbit_system_planet = yes
 		}
-	}
+    }
 }

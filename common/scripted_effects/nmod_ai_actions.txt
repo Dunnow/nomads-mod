@@ -1,6 +1,5 @@
 # Fleet scope. Core ai loop. Called when the ship is packed up.
 nmod_arkship_ai = {
-    log = "Doing Arkship AI - DEBUG"
     clear_fleet_actions = this
     clear_orders = yes
 
