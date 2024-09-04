@@ -1418,5 +1418,14 @@ country_event = {
 			}
 			nmod_arkship_ai = yes
 		}
+
+		# Tidyup any arkships that failed to find a target
+		every_owned_fleet = {
+			limit = {
+				is_fleet_idle = yes
+				nmod_is_arkship = yes
+			}
+			nmod_arkship_ai_orbit_system_planet = yes
+		}
 	}
 }
