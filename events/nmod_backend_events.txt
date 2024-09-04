@@ -1381,3 +1381,42 @@ fleet_event = {
 		}
     }
 }
+
+# AI Support, unsticks arkship planets that aren't moving when resources are depleted
+country_event = {
+	id = nmod_backend.91
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_nomad_empire = yes
+	}
+
+	immediate = {
+		every_owned_planet = {
+			limit = {
+				AND = {
+					nmod_is_arkship_planet = yes
+					solar_system = {
+						check_variable_arithmetic = {
+							which = nmod_sysres_total_resources
+							subtract = nmod_sysres_devastation
+							subtract = nmod_sysres_consumption
+							value <= 0
+						}
+					}
+				}
+			}
+			nmod_packup_planet = yes
+		}
+
+		every_owned_fleet = {
+			limit = {
+				is_fleet_idle = yes
+				nmod_is_arkship = yes
+			}
+			nmod_arkship_ai = yes
+		}
+	}
+}
