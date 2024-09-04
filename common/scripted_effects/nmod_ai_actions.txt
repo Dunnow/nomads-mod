@@ -3,7 +3,6 @@ nmod_arkship_ai = {
     log = "Doing Arkship AI - DEBUG"
     clear_fleet_actions = this
     clear_orders = yes
-    save_event_target_as = nmod_arkship_fleet
 
     set_fleet_flag = nmod_arkship_looking_to_resettle
 
@@ -14,8 +13,15 @@ nmod_arkship_ai = {
             not = { is_same_value = prev.solar_system}
             distance = {
                 source = prev
-                max_jumps <= 5
+                max_jumps <= 10
                 bypass_empire = root.owner
+            }
+            not = {
+                any_fleet_in_system = {
+                    owner = {
+                        is_hostile = prevprevprev.owner
+                    }
+                }
             }
         }
         random_system_planet = {
