@@ -16,6 +16,9 @@ nmod_arkship_ai = {
                 max_jumps <= 10
                 bypass_empire = root.owner
             }
+            prev = {
+                can_access_system = prev
+            }
             not = {
                 any_fleet_in_system = {
                     owner = {
@@ -62,6 +65,23 @@ nmod_arkship_ai = {
             modifier = {
                 mult = 0.25
                 is_variable_set = nmod_sysres_consumption
+            }
+        }
+    }
+}
+
+nmod_arkship_ai_orbit_system_planet = {
+    clear_fleet_actions = this
+    clear_orders = yes
+
+    set_fleet_flag = nmod_arkship_looking_to_resettle
+
+    solar_system = {
+        random_system_planet = {
+            prevprev = {
+                queue_actions = {
+                    orbit_planet = prev
+                }
             }
         }
     }
