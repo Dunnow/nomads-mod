@@ -98,6 +98,8 @@
  nmod_automated_mining_bays_desc: "Machine learning algorithms and advanced robotics allow valuable bodies to be stripped and mined with minimal organic oversight."
  nmod_integrated_hydroponics: "Integrated Hydroponics"
  nmod_integrated_hydroponics_desc: "A small agricultural facility supports the crew's needs in long journeys through space."
+ nmod_spacefarers_workshops: "Spacefarer's Workshops"
+ nmod_spacefarers_workshops_desc: "Centuries of life aboard these ships has given its crew the ability to source any component imaginable."
  
  # Planet loc
  pc_nmod_arkship: "Arkship"

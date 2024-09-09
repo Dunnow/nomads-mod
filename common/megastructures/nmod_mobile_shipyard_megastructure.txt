@@ -19,7 +19,6 @@ nmod_mobile_shipyard_construction_site = {
 	resources = {
 		category = megastructures_habitat
 		cost = {
-            # TODO: set costs
 			alloys = @mobile_shipyard_orbital_alloy_cost
 			influence = @mobile_shipyard_orbital_influence_cost
 		}

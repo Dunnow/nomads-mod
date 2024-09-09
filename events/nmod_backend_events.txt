@@ -347,10 +347,11 @@ planet_event = {
     is_triggered_only = yes
 
 	immediate = {
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_spacefarers_workshops }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
-		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_integrated_hydroponics }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 	}
 }
 
@@ -363,10 +364,11 @@ fleet_event = {
     is_triggered_only = yes
 
 	immediate = {
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_spacefarers_workshops }
 		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
-		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
 		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_integrated_hydroponics }
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 	}
 }
 

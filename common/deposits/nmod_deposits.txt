@@ -5,9 +5,9 @@ nmod_central_reactor_deposit = {
 	icon = d_station_reactor
 	resources = {
 		category = planet_deposits
-		#produces = {
-		#	alloys = 5
-		#}
+		produces = {
+			energy = 10
+		}
 	}
 
     triggered_planet_modifier = {
@@ -81,6 +81,24 @@ nmod_integrated_hydroponics = {
     triggered_planet_modifier = {
 		job_farmer_add = 1
     }
+
+	drop_weight = {
+		weight = 0
+	}
+}
+
+nmod_spacefarers_workshops = {
+	is_for_colonizable = yes
+	category = deposit_cat_rare # Might not want these
+
+	icon = d_tradestation_interior
+	resources = {
+		category = planet_deposits
+		produces = {
+			alloys = 5
+			consumer_goods = 5
+		}
+	}
 
 	drop_weight = {
 		weight = 0

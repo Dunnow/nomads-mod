@@ -32,6 +32,7 @@ country_event = {
             add_modifier = { modifier = nmod_culture_specialty}
             add_modifier = { modifier = nmod_energy_specialty}
 
+            add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
         }
         # Clear Stations
@@ -47,6 +48,7 @@ country_event = {
             add_modifier = { modifier = nmod_mining_specialty}
             add_modifier = { modifier = nmod_agriculture_specialty}
 
+            add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
         }
         nmod_create_blank_starting_arkship = yes
@@ -58,6 +60,7 @@ country_event = {
             add_modifier = { modifier = nmod_mining_specialty}
             add_modifier = { modifier = nmod_agriculture_specialty}
 
+            add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
         }
     }
