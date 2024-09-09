@@ -33,9 +33,9 @@ origin_nmod_nomadic_race = {
 
 	modifier = {
 		country_starbase_influence_cost_mult  = 0.5
+		science_ship_survey_speed = 0.25
 		station_gatherers_produces_mult = 0.15
 		station_researchers_produces_mult = 0.15
-		shipclass_mining_station_build_cost_mult = -0.25
 	}
 
 	description = "origin_tooltip_nmod_nomadic_race_effects"
