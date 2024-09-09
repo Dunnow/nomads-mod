@@ -35,7 +35,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -45,6 +45,13 @@ planet_event = {
         remove_modifier = nmod_research_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Industry Specialty
@@ -63,7 +70,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -73,6 +80,13 @@ planet_event = {
         remove_modifier = nmod_industry_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
 	# Culture
@@ -91,7 +105,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -101,6 +115,13 @@ planet_event = {
         remove_modifier = nmod_culture_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Energy Specialty
@@ -119,7 +140,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -129,6 +150,13 @@ planet_event = {
         remove_modifier = nmod_energy_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Mining Specialty
@@ -147,7 +175,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -157,6 +185,13 @@ planet_event = {
         remove_modifier = nmod_mining_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Agriculture Specialty
@@ -175,7 +210,7 @@ planet_event = {
 			planet_event = { id = nmod_backend.10 }
 		}
 		ai_chance = {
-			base = 1
+			base = 10
 		}
 	}
 	option = {
@@ -186,10 +221,25 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
+		}
 	}
 	option = {
 		name = nmod_backend.10.close
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 10
+				can_specialise_arkship_further = no
+			}
+		}
 	}
+
 }
 
 # This event may be redundant, but I'm keeping it for now

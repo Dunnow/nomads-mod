@@ -165,10 +165,25 @@ nmod_arkship_construction_site = {
 		event_target:nmod_static_arkship_target = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes
+			# This is to cope with the fact the ai barely colonises these properly
+			if = {
+				limit = {
+					from = {
+						is_ai = yes
+					}
+				}
+				# Force fire the specialisation event
+				planet_event = { id = nmod_backend.10 }
+				create_colony = {
+					owner = from
+					species = from.owner_main_species
+					ethos = random
+				}
+			}
 		}
 
 		remove_megastructure = fromfrom
         #TODO: Have a proper notification here too
-		from = { country_event = { id = megastructures.10 } }
+		#from = { country_event = { id = megastructures.10 } }
 	}
 }
