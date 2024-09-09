@@ -1476,14 +1476,7 @@ country_event = {
 			limit = {
 				AND = {
 					nmod_is_arkship_planet = yes
-					solar_system = {
-						check_variable_arithmetic = {
-							which = nmod_sysres_total_resources
-							subtract = nmod_sysres_devastation
-							subtract = nmod_sysres_consumption
-							value <= 0
-						}
-					}
+					nmod_ai_should_move_arkship = yes
 				}
 			}
 			nmod_packup_planet = yes

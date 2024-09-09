@@ -203,3 +203,38 @@ nmod_is_at_war_with_country = {
         }
     }
 }
+
+nmod_has_vulnerable_megastructure_construction = {
+    AND = {
+        solar_system = {
+            any_fleet_in_system = {
+                is_constructing = megastructure
+            }
+        }
+        starbase = {
+            AND = {
+                has_starbase_flag = nmod_temp_starbase
+                has_starbase_size = starbase_outpost
+            }
+        }
+    }
+}
+
+# Planet scope
+nmod_ai_should_move_arkship = {
+    AND = {
+        NOR = {
+            nmod_has_vulnerable_megastructure_construction = yes
+            has_building_construction = yes
+        }
+        # Check devastation
+        solar_system = {
+            check_variable_arithmetic = {
+                which = nmod_sysres_total_resources
+                subtract = nmod_sysres_devastation
+                subtract = nmod_sysres_consumption
+                value <= 0
+            }
+        }
+    }
+}
