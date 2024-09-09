@@ -12,7 +12,7 @@ nmod_arkship_ai = {
             not = { is_same_value = prev.solar_system}
             distance = {
                 source = prev
-                max_jumps <= 10
+                max_jumps <= 15
                 bypass_empire = root.owner
             }
             prev = {
@@ -64,6 +64,14 @@ nmod_arkship_ai = {
             modifier = {
                 mult = 0.25
                 is_variable_set = nmod_sysres_consumption
+            }
+            modifier = {
+                mult = 0.5
+                distance = {
+                    source = root
+                    max_jumps <= 5
+                    bypass_empire = root.owner
+                }
             }
         }
     }
