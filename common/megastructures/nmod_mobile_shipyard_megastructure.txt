@@ -1,8 +1,8 @@
 # see README.txt for example
 
-@central_orbital_build_time = 1800
-@central_orbital_alloy_cost = 1500
-@central_orbital_influence_cost = 200
+@mobile_shipyard_orbital_build_time = 900
+@mobile_shipyard_orbital_alloy_cost = 800
+@mobile_shipyard_orbital_influence_cost = 50
 
 nmod_mobile_shipyard_construction_site = {
 	# TODO: replace these entities
@@ -14,14 +14,14 @@ nmod_mobile_shipyard_construction_site = {
 	hide_name = yes
 	show_in_outliner = no
 	entity_offset = { x = 7 y = -7 }
-	build_time = @central_orbital_build_time
+	build_time = @mobile_shipyard_orbital_build_time
 
 	resources = {
 		category = megastructures_habitat
 		cost = {
             # TODO: set costs
-			alloys = @central_orbital_alloy_cost
-			influence = @central_orbital_influence_cost
+			alloys = @mobile_shipyard_orbital_alloy_cost
+			influence = @mobile_shipyard_orbital_influence_cost
 		}
 	}
 

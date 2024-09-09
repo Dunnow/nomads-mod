@@ -1,6 +1,6 @@
 #root = system
 #from = player
-ice_tooltip = {
+nmod_system_resources_tooltip = {
 	custom_tooltip = {
 		success_text = nmod_sys_tooltip_resource_deposits
 

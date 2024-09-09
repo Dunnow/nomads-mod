@@ -1,0 +1,71 @@
+# Overwrite
+alloys_expenditure_starbases = {
+	resource = alloys
+	type = expenditure
+	category = starbases
+
+	potential = {
+		NOT = {
+			is_country_type = fallen_empire
+		}
+	}
+
+	weight = {
+		weight = 0.4
+
+		# spend more on starbase upgrades if at fleet cap
+		modifier = {
+			factor = 2
+			used_naval_capacity_percent >= 1.0
+		}
+
+		# Reduce spending on claiming new systems if we have unclaimed planets
+		modifier = {
+			is_machine_empire = yes
+			has_country_resource = { type = alloys amount < 450 }
+			factor = 0.25 # more aggresive saving for robots since their colony ships cost more
+			ai_colonize_plans > 0
+		}
+		# Reduce spending on claiming new systems if we have unclaimed planets
+		modifier = {
+			is_machine_empire = no
+			has_country_resource = { type = alloys amount < 250 }
+			factor = 0.50
+			ai_colonize_plans > 0
+		}
+
+		modifier = {
+			factor = 1.5
+			used_starbase_capacity_percent < 1
+			any_owned_starbase = {
+				can_be_upgraded = yes
+			}
+		}
+		modifier = {
+			factor = 1.5
+			OR = {
+				any_owned_starbase = {
+					NOT = { has_starbase_size = starbase_outpost }
+					can_be_upgraded = yes
+				}
+				any_owned_nonprimary_starbase = {
+					can_be_upgraded = yes
+				}
+			}
+		}
+        # NMOD OVERWRITE
+        # Reduce ai weight for building starbases if nomad empire.
+        modifier = {
+			factor = 0.5
+			is_nomad_empire = yes
+            # TODO: put in a check for the AP which makes this not count
+		}
+	}
+	desired_max = {
+		base = 500
+		modifier = {
+			add = 5000
+			has_ascension_perk = ap_cosmogenesis
+		}
+	}
+}

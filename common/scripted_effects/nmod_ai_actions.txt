@@ -1,0 +1,95 @@
+# Fleet scope. Core ai loop. Called when the ship is packed up.
+nmod_arkship_ai = {
+    clear_fleet_actions = this
+    clear_orders = yes
+
+    set_fleet_flag = nmod_arkship_looking_to_resettle
+
+    # Find closest system
+    random_system = {
+        limit = {
+            is_variable_set = nmod_sysres_total_resources
+            not = { is_same_value = prev.solar_system}
+            distance = {
+                source = prev
+                max_jumps <= 15
+                bypass_empire = root.owner
+            }
+            prev = {
+                can_access_system = prev
+            }
+            not = {
+                any_fleet_in_system = {
+                    owner = {
+                        is_hostile = prevprevprev.owner
+                    }
+                }
+            }
+        }
+        random_system_planet = {
+            prevprev = {
+                queue_actions = {
+                    orbit_planet = prev
+                }
+            }
+        }
+
+        weights = {
+            base = 1
+            modifier = {
+                mult = 1.5
+                check_variable = {
+                    which = nmod_sysres_total_resources
+                    value >= 70
+                }
+            }
+            modifier = {
+                mult = 1.5
+                check_variable = {
+                    which = nmod_sysres_total_resources
+                    value >= 50
+                }
+            }
+            modifier = {
+                mult = 1.5
+                check_variable = {
+                    which = nmod_sysres_total_resources
+                    value >= 30
+                }
+            }
+            modifier = {
+                mult = 0.5
+                is_variable_set = nmod_sysres_devastation
+            }
+            modifier = {
+                mult = 0.25
+                is_variable_set = nmod_sysres_consumption
+            }
+            modifier = {
+                mult = 0.5
+                distance = {
+                    source = root
+                    max_jumps <= 5
+                    bypass_empire = root.owner
+                }
+            }
+        }
+    }
+}
+
+nmod_arkship_ai_orbit_system_planet = {
+    clear_fleet_actions = this
+    clear_orders = yes
+
+    set_fleet_flag = nmod_arkship_looking_to_resettle
+
+    solar_system = {
+        random_system_planet = {
+            prevprev = {
+                queue_actions = {
+                    orbit_planet = prev
+                }
+            }
+        }
+    }
+}

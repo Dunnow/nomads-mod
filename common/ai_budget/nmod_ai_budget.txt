@@ -1,0 +1,130 @@
+alloys_expenditure_nmod_arkships = {
+	resource = alloys
+	type = expenditure
+	category = megastructures_habitat
+
+	potential = { nmod_ai_should_build_arkships = yes }
+
+	weight = {
+		weight = 0.2
+		modifier = {
+			factor = 5
+			is_nomad_empire = yes
+		}
+        modifier = {
+			factor = 5
+			is_nomad_empire = yes
+			count_owned_planet = {
+				limit = { is_planet_class = pc_nmod_arkship }
+				count < 2
+			}
+		}
+		modifier = {
+			factor = 2
+			is_nomad_empire = yes
+			count_owned_planet = {
+				limit = { is_planet_class = pc_nmod_arkship }
+				count < 4
+			}
+		}
+		modifier = {
+			factor = 2
+			is_nomad_empire = yes
+			count_owned_planet = {
+				limit = { is_planet_class = pc_nmod_arkship }
+				count < 6
+			}
+		}
+		modifier = {
+			factor = 5
+			mid_game_years_passed > 0
+			num_owned_planets < 12
+		}
+		modifier = {
+			factor = 0.5
+			has_trait = trait_aquatic
+		}
+		modifier = {
+			factor = 0.5
+			is_at_war = yes
+		}
+	}
+
+	desired_min = {
+		base = 1500
+	}
+	desired_max = {
+		base = 1500
+	}
+}
+
+# INFLUENCE
+
+influence_expenditure_nmod_stations = {
+	resource = influence
+	type = expenditure
+	category = stations
+
+	potential = {
+		has_ai_expansion_plan = yes
+	}
+
+	weight = {
+		weight = 0.50
+        modifier = {
+			factor = 0.05
+			is_nomad_empire = yes
+		}
+	}
+}
+
+influence_expenditure_nmod_arkships = {
+	resource = influence
+	type = expenditure
+	category = megastructures_habitat
+	potential = { nmod_ai_should_build_arkships = yes }
+
+	weight = {
+		weight = 0.2
+		modifier = {
+			factor = 5
+			is_nomad_empire = yes
+		}
+		modifier = {
+			factor = 2
+			is_nomad_empire = yes
+			count_owned_planet = {
+				limit = { is_planet_class = pc_nmod_arkship }
+				count < 4
+			}
+		}
+		modifier = {
+			factor = 2
+			is_nomad_empire = yes
+			count_owned_planet = {
+				limit = { is_planet_class = pc_nmod_arkship }
+				count < 6
+			}
+		}
+		modifier = {
+			factor = 5
+			mid_game_years_passed > 0
+			num_owned_planets < 12
+		}
+		modifier = {
+			factor = 0.5
+			has_trait = trait_aquatic
+		}
+		modifier = {
+			factor = 0.5
+			is_at_war = yes
+		}
+	}
+
+	desired_min = {
+		base = 150
+	}
+	desired_max = {
+		base = 150
+	}
+}

@@ -1,8 +1,8 @@
 # see README.txt for example
 
-@central_orbital_build_time = 1800
-@central_orbital_alloy_cost = 1500
-@central_orbital_influence_cost = 200
+@arkship_orbital_build_time = 1800
+@arkship_orbital_alloy_cost = 1500
+@arkship_influence_cost = 150
 
 nmod_arkship_construction_site = {
 	entity = "nmod_arkship_ship_entity"
@@ -13,13 +13,13 @@ nmod_arkship_construction_site = {
 	hide_name = yes
 	show_in_outliner = no
 	entity_offset = { x = 7 y = -7 }
-	build_time = @central_orbital_build_time
+	build_time = @arkship_orbital_build_time
 
 	resources = {
 		category = megastructures_habitat
 		cost = {
-			alloys = @central_orbital_alloy_cost
-			influence = @central_orbital_influence_cost
+			alloys = @arkship_orbital_alloy_cost
+			influence = @arkship_influence_cost
 		}
 	}
 	
@@ -55,10 +55,6 @@ nmod_arkship_construction_site = {
 					who = prev.from
 					status = yes
 				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
 			}
 			custom_tooltip = {
 				fail_text = "requires_no_anomaly"
@@ -115,6 +111,41 @@ nmod_arkship_construction_site = {
 		factor = 5
 
 		modifier = {
+			# Prioritise expanding eco if sitting on spare alloys
+			add = 100
+			owner = {
+				resource_stockpile_compare = {
+					resource = alloys
+					value > 2000
+				}
+			}
+		}
+
+		modifier = {
+			# Try to get up to a large-ish number of ships
+			add = 10
+			owner = {
+				count_planet_within_border = {
+					limit = {
+						nmod_is_arkship_planet = yes
+					}
+					# Because some ships may be in transit, we'll slightly overbuild this target. That's ok
+					count < 8
+				}
+			}
+		}
+
+		modifier = {
+			# Try to grow if we have too many pops without jobs
+			factor = 10
+			owner = {
+				any_owned_planet = {
+					num_unemployed > 0
+				}
+			}
+		}
+
+		modifier = {
 			# AI shouldn't build habitats if they have any uncolonised arkships.
 			factor = 0
 			owner = {
@@ -134,10 +165,25 @@ nmod_arkship_construction_site = {
 		event_target:nmod_static_arkship_target = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes
+			# This is to cope with the fact the ai barely colonises these properly
+			if = {
+				limit = {
+					from = {
+						is_ai = yes
+					}
+				}
+				# Force fire the specialisation event
+				planet_event = { id = nmod_backend.10 }
+				create_colony = {
+					owner = from
+					species = from.owner_main_species
+					ethos = random
+				}
+			}
 		}
 
 		remove_megastructure = fromfrom
         #TODO: Have a proper notification here too
-		from = { country_event = { id = megastructures.10 } }
+		#from = { country_event = { id = megastructures.10 } }
 	}
 }

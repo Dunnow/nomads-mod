@@ -1,6 +1,5 @@
 trait_nmod_nomad_living = {
 	icon = "gfx/interface/icons/traits/trait_nmod_nomad_living.dds"
-
 	initial = no
 
 	species_possible_remove = {
@@ -27,8 +26,10 @@ trait_nmod_nomad_living = {
 	sorting_priority = 30
 	modifier = {
 		pc_nmod_arkship_habitability = 0.8
-		pop_environment_tolerance = -0.4
+		pop_environment_tolerance = -0.8
 	}
+
+
 	ai_weight = {
 		weight = 0
 	}

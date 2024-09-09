@@ -34,6 +34,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_research
@@ -42,6 +45,13 @@ planet_event = {
         remove_modifier = nmod_research_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Industry Specialty
@@ -59,6 +69,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_industry
@@ -67,6 +80,13 @@ planet_event = {
         remove_modifier = nmod_industry_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
 	# Culture
@@ -84,6 +104,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_culture
@@ -92,6 +115,13 @@ planet_event = {
         remove_modifier = nmod_culture_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Energy Specialty
@@ -109,6 +139,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_energy
@@ -117,6 +150,13 @@ planet_event = {
         remove_modifier = nmod_energy_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Mining Specialty
@@ -134,6 +174,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_minerals
@@ -142,6 +185,13 @@ planet_event = {
         remove_modifier = nmod_mining_specialty
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
 		}
 	}
     # Agriculture Specialty
@@ -159,6 +209,9 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 10
+		}
 	}
 	option = {
 		name = nmod_backend.10.remove_food
@@ -168,10 +221,25 @@ planet_event = {
 		hidden_effect = {
 			planet_event = { id = nmod_backend.10 }
 		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 0
+				can_specialise_arkship_further = no
+			}
+		}
 	}
 	option = {
 		name = nmod_backend.10.close
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = 10
+				can_specialise_arkship_further = no
+			}
+		}
 	}
+
 }
 
 # This event may be redundant, but I'm keeping it for now
@@ -754,6 +822,16 @@ system_event = {
 	hide_window = yes
 	is_triggered_only = yes
 
+	trigger = {
+		count_system_planet = {
+			count <= 1 # We can allow 1, since the colony this is called on isn't destroyed yet
+			limit = {
+				is_colony = yes
+				is_planet_class = pc_nmod_arkship
+			}
+		}
+	}
+
 	immediate = {
 		nmod_recover_system_devastation = yes
 		if = {
@@ -776,4 +854,80 @@ event = {
 			nmod_calculate_system_resources = yes
 		}
 	}
+}
+
+# Ai support. Fires when a fleet enters orbit. This lets us sidestep the need for unique effect IDs
+fleet_event = {
+    id = nmod_backend.90
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		owner = { is_ai = yes }
+		has_fleet_flag = nmod_arkship_looking_to_resettle
+	}
+
+    immediate = {
+		# Planet Scope
+		from = {
+			fire_on_action = { on_action = nmod_unpack_planet_action }
+		}
+    }
+}
+
+# AI Support, unsticks arkship planets that aren't moving when resources are depleted
+country_event = {
+	id = nmod_backend.91
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_nomad_empire = yes
+	}
+
+	immediate = {
+		every_owned_planet = {
+			limit = {
+				AND = {
+					nmod_is_arkship_planet = yes
+					nmod_ai_should_move_arkship = yes
+				}
+			}
+			nmod_packup_planet = yes
+		}
+
+		every_owned_fleet = {
+			limit = {
+				is_fleet_idle = yes
+				nmod_is_arkship = yes
+			}
+			nmod_arkship_ai = yes
+		}
+		# Tidyup any arkships that failed to find a target
+		country_event = { id = nmod_backend.92 days = 15 }
+	}
+}
+
+# Tidyup event, fired after a delay
+country_event = {
+    id = nmod_backend.92
+    hide_window = yes
+    is_triggered_only = yes
+
+	trigger = {
+		is_ai = yes
+		is_nomad_empire = yes
+	}
+
+    immediate = {
+		# Tidyup any arkships that failed to find a target
+		every_owned_fleet = {
+			limit = {
+				is_fleet_idle = yes
+				nmod_is_arkship = yes
+			}
+			nmod_arkship_ai_orbit_system_planet = yes
+		}
+    }
 }
