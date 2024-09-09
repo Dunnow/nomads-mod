@@ -2,6 +2,10 @@
 # Unfortunately we have to manually define these. For compatibility with other resources, corresponding modifiers need
 # to be created. There is a python script to generate this.
 
+nmod_arkship_advanced_logic_income = {
+	country_base_advanced_logic_produces_add = 1
+	hide_from_country_list = yes
+}
 nmod_arkship_alloys_income = {
 	country_base_alloys_produces_add = 1
 	hide_from_country_list = yes

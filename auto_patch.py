@@ -70,7 +70,7 @@ install_directories = [stellaris_directory]
 
 finished = False
 while not finished:
-    modded_input = input('Please enter the install location of any mods you want to add compatibility for. Type "a" to finish:')
+    modded_input = input('Please enter the install location of any mods you want to add compatibility for. This should include the nomad mod location. Type "a" to finish:')
     if modded_input.lower() == 'a':
         finished = True
     else:
@@ -120,7 +120,7 @@ for element in all_resources_list:
 
 sorted_list.sort()
 for element in sorted_list:
-    resource_modifier_entries.append('nmod_arkship_'+element+'_income = {'+'\n\t'+'country_base_'+element+'_produces_add = 1'+'\n\t'+'hide_from_country_list = yes'+'\n'+'}')
+    resource_modifier_entries.append('nmod_arkship_'+element+'_income = {'+'\n\t'+'country_base_'+element+'_produces_add = 1'+'\n\t'+'hide_from_country_list = yes'+'\n'+'}'+'\n')
     resource_encoding_stockpile_entries = resource_encoding_stockpile_entries + '\n\t' + 'nmod_encode_resource = { RESOURCE = '+element+' }'
     resource_decoding_stockpile_entries = resource_decoding_stockpile_entries + '\n\t' + 'nmod_decode_resource = { RESOURCE = '+element+' }'
     resource_encoding_resource_income = resource_encoding_resource_income + '\n\t' + 'nmod_encode_resource_income = { RESOURCE = '+element+' }'
