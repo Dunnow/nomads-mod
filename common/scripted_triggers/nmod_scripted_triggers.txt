@@ -131,6 +131,10 @@ nmod_is_arkship_planet = {
     is_planet_class = pc_nmod_arkship
 }
 
+nmod_ai_should_build_arkships = {
+    is_nomad_empire = yes
+}
+
 # Any system object scope
 nmod_can_park_ship_in_system = {
     NOR = {
