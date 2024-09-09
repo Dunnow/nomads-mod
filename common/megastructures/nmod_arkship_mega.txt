@@ -115,6 +115,41 @@ nmod_arkship_construction_site = {
 		factor = 5
 
 		modifier = {
+			# Prioritise expanding eco if sitting on spare alloys
+			add = 100
+			owner = {
+				resource_stockpile_compare = {
+					resource = alloys
+					value > 2000
+				}
+			}
+		}
+
+		modifier = {
+			# Try to get up to a large-ish number of ships
+			add = 10
+			owner = {
+				count_planet_within_border = {
+					limit = {
+						nmod_is_arkship_planet = yes
+					}
+					# Because some ships may be in transit, we'll slightly overbuild this target. That's ok
+					count < 8
+				}
+			}
+		}
+
+		modifier = {
+			# Try to grow if we have too many pops without jobs
+			factor = 10
+			owner = {
+				any_owned_planet = {
+					num_unemployed > 0
+				}
+			}
+		}
+
+		modifier = {
 			# AI shouldn't build habitats if they have any uncolonised arkships.
 			factor = 0
 			owner = {
