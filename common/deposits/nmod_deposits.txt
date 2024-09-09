@@ -65,3 +65,24 @@ nmod_automated_mining_bays = {
 		weight = 0
 	}
 }
+
+nmod_integrated_hydroponics = {
+	is_for_colonizable = yes
+	category = deposit_cat_rare # Might not want these
+
+	icon = d_nmod_hydroponics
+	resources = {
+		category = planet_deposits
+		produces = {
+			food = 10
+		}
+	}
+
+    triggered_planet_modifier = {
+		job_farmer_add = 1
+    }
+
+	drop_weight = {
+		weight = 0
+	}
+}

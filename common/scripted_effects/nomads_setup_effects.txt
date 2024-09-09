@@ -26,6 +26,7 @@ nmod_set_default_arkship_deposits = {
     add_deposit = nmod_central_reactor_deposit
     add_deposit = nmod_cargo_bay_deposit
     add_deposit = nmod_automated_mining_bays
+    add_deposit = nmod_integrated_hydroponics
 }
 
 # We don't care about species here since this is a setup event only and we don't support multispecies starts.

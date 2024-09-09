@@ -96,6 +96,8 @@
  nmod_cargo_bay_deposit_desc: "All the provisions and supplies one could possibly want for a voyage through interstellar space."
  nmod_automated_mining_bays: "Automated Mining Bays"
  nmod_automated_mining_bays_desc: "Machine learning algorithms and advanced robotics allow valuable bodies to be stripped and mined with minimal organic oversight."
+ nmod_integrated_hydroponics: "Integrated Hydroponics"
+ nmod_integrated_hydroponics_desc: "A small agricultural facility supports the crew's needs in long journeys through space."
  
  # Planet loc
  pc_nmod_arkship: "Arkship"

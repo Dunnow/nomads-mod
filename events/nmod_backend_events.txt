@@ -350,6 +350,7 @@ planet_event = {
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
 		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
+		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_integrated_hydroponics }
 	}
 }
 
@@ -363,8 +364,9 @@ fleet_event = {
 
 	immediate = {
 		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_central_reactor_deposit }
-		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
-		nmod_save_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_cargo_bay_deposit }
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_automated_mining_bays }
+		nmod_load_deposit_count = { TARGET = fromfrom DEPOSIT = nmod_integrated_hydroponics }
 	}
 }
 
