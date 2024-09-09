@@ -13,7 +13,14 @@ country_event = {
     immediate = {
         # Add some funding to build mining stations if you want
         add_resource = { minerals = 500 }
+        add_resource = { consumer_goods = 200 } # Stops AI dying
         add_resource = { influence = 50 } # Lets you move all 3 arkship on game start
+
+        # Give hydroponics as a starting tech.
+        give_technology = {
+            tech = tech_hydroponics
+            message = no
+        }
 
         # Clear buildings, deposits and districts.
         every_owned_planet = {
