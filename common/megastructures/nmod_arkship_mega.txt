@@ -1,8 +1,8 @@
 # see README.txt for example
 
-@central_orbital_build_time = 1800
-@central_orbital_alloy_cost = 1500
-@central_orbital_influence_cost = 200
+@arkship_orbital_build_time = 1800
+@arkship_orbital_alloy_cost = 1500
+@arkship_influence_cost = 150
 
 nmod_arkship_construction_site = {
 	entity = "nmod_arkship_ship_entity"
@@ -13,13 +13,13 @@ nmod_arkship_construction_site = {
 	hide_name = yes
 	show_in_outliner = no
 	entity_offset = { x = 7 y = -7 }
-	build_time = @central_orbital_build_time
+	build_time = @arkship_orbital_build_time
 
 	resources = {
 		category = megastructures_habitat
 		cost = {
-			alloys = @central_orbital_alloy_cost
-			influence = @central_orbital_influence_cost
+			alloys = @arkship_orbital_alloy_cost
+			influence = @arkship_influence_cost
 		}
 	}
 	
@@ -55,10 +55,6 @@ nmod_arkship_construction_site = {
 					who = prev.from
 					status = yes
 				}
-			}
-			custom_tooltip = {
-				fail_text = "requires_not_star"
-				is_star = no
 			}
 			custom_tooltip = {
 				fail_text = "requires_no_anomaly"
