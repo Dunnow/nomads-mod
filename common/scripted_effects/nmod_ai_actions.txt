@@ -9,7 +9,7 @@ nmod_arkship_ai = {
     random_system = {
         limit = {
             is_variable_set = nmod_sysres_total_resources
-            not = { is_same_value = prev.solar_system}
+            not = { is_same_value = prev.solar_system }
             distance = {
                 source = prev
                 max_jumps <= 15

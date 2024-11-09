@@ -386,6 +386,12 @@ planet_event = {
 			if = {
 				limit = { num_owned_planets = 1 }
 				nmod_set_country_type = { COUNTRY_TYPE = nomad_default }
+
+    			solar_system = {
+					random_system_planet = {
+						set_capital = yes
+					}
+				}
 			}
 		}
 	}
