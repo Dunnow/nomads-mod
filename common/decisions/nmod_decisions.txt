@@ -36,31 +36,31 @@ decision_nmod_embark_ship = {
 		custom_tooltip = nmod_embark_ship_tt
 	}
 
-	ai_weight = {
-		weight = 1
-		modifier = {
-			factor = 0
-			solar_system = {
-				check_variable_arithmetic = {
-					which = nmod_sysres_total_resources
-					subtract = nmod_sysres_devastation
-					subtract = nmod_sysres_consumption
-					value > 5
-				}
-			}
-		}
-		modifier = {
-			add = 100
-			solar_system = {
-				check_variable_arithmetic = {
-					which = nmod_sysres_total_resources
-					subtract = nmod_sysres_devastation
-					subtract = nmod_sysres_consumption
-					value <= 0
-				}
-			}
-		}
-	}
+	#ai_weight = {
+	#	weight = 1
+	#	modifier = {
+	#		factor = 0
+	#		solar_system = {
+	#			check_variable_arithmetic = {
+	#				which = nmod_sysres_total_resources
+	#				subtract = nmod_sysres_devastation
+	#				subtract = nmod_sysres_consumption
+	#				value > 5
+	#			}
+	#		}
+	#	}
+	#	modifier = {
+	#		add = 100
+	#		solar_system = {
+	#			check_variable_arithmetic = {
+	#				which = nmod_sysres_total_resources
+	#				subtract = nmod_sysres_devastation
+	#				subtract = nmod_sysres_consumption
+	#				value <= 0
+	#			}
+	#		}
+	#	}
+	#}
 }
 
 decision_nmod_specialise_arkship = {
