@@ -130,87 +130,71 @@ nmod_unpack_planet = {
 nmod_decode_species_variables = {
     # Because dynamic flags with event targets dont seem to work when using has_flag, we assume that prev is
     # event_target:nmod_arkship_static_source
+    # I'd like to make this a generic inline script to encode values on an arbitrary scope
 
-    # Max supported number is 400
-    # 200
-    if = {
-        limit = {
-            has_species_flag = nmod_200_pops_aboard_@prev
-        }
-        while = { count = 200 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_200_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 32768
     }
-    # 100
-    if = {
-        limit = {
-            has_species_flag = nmod_100_pops_aboard_@prev
-        }
-        while = { count = 100 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_100_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 16384
     }
-    # 50
-    if = {
-        limit = {
-            has_species_flag = nmod_50_pops_aboard_@prev
-        }
-        while = { count = 50 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_50_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 8192
     }
-    # 25
-    if = {
-        limit = {
-            has_species_flag = nmod_25_pops_aboard_@prev
-        }
-        while = { count = 25 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_25_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 4096
     }
-    # 10
-    if = {
-        limit = {
-            has_species_flag = nmod_10_pops_aboard_@prev
-        }
-        while = { count = 10 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_10_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 2048
     }
-    # 5
-    if = {
-        limit = {
-            has_species_flag = nmod_5_pops_aboard_@prev
-        }
-        while = { count = 5 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_5_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 1024
     }
-    # 4
-    if = {
-        limit = {
-            has_species_flag = nmod_4_pops_aboard_@prev
-        }
-        while = { count = 4 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_4_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 512
     }
-    # 3
-    if = {
-        limit = {
-            has_species_flag = nmod_3_pops_aboard_@prev
-        }
-        while = { count = 3 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_3_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 256
     }
-    # 2
-    if = {
-        limit = {
-            has_species_flag = nmod_2_pops_aboard_@prev
-        }
-        while = { count = 2 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_2_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 128
     }
-    # 1
-    if = {
-        limit = {
-            has_species_flag = nmod_1_pops_aboard_@prev
-        }
-        while = { count = 1 nmod_increment_pop_count_variable = yes }
-        remove_species_flag = nmod_1_pops_aboard_@prev
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 64
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 32
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 16
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 8
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 4
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 2
+    }
+    inline_script = {
+        script = nmod_inline_scripts/decode_species_variable
+        VALUE = 1
     }
     remove_species_flag = nmod_pops_aboard_@prev
 }

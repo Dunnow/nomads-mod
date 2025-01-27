@@ -69,87 +69,71 @@ nmod_save_population = {
 }
 
 nmod_encode_species_variables = {
-    # Max supported number is 400
     set_species_flag = nmod_pops_aboard_@event_target:nmod_arkship_target
-    # 200
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 200 }
-        }
-        set_species_flag = nmod_200_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 200 }
+    # It's a 16 bit integer, max supported is 65k pops per species
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 32768
     }
-    # 100
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 100 }
-        }
-        set_species_flag = nmod_100_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 100 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 16384
     }
-    # 50
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 50 }
-        }
-        set_species_flag = nmod_50_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 50 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 8192
     }
-    # 25
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 25 }
-        }
-        set_species_flag = nmod_25_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 25 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 4096
     }
-    # 10
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 10 }
-        }
-        set_species_flag = nmod_10_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 10 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 2048
     }
-    # 5
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 5 }
-        }
-        set_species_flag = nmod_5_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 5 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 1024
     }
-    # 4
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 4 }
-        }
-        set_species_flag = nmod_4_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 4 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 512
     }
-    # 3
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 3 }
-        }
-        set_species_flag = nmod_3_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 3 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 256
     }
-    # 2
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 2 }
-        }
-        set_species_flag = nmod_2_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 2 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 128
     }
-    # 1
-    if = {
-        limit = {
-            check_variable = { which = nmod_species_pop_count value >= 1 }
-        }
-        set_species_flag = nmod_1_pops_aboard_@event_target:nmod_arkship_target
-        subtract_variable = { which = nmod_species_pop_count value = 1 }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 64
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 32
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 16
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 8
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 4
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 2
+    }
+    inline_script = {
+        script = nmod_inline_scripts/encode_species_variable
+        VALUE = 1
     }
     clear_variable = nmod_species_pop_count
 }

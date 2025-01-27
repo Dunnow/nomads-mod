@@ -1,0 +1,7 @@
+if = {
+    limit = {
+        has_species_flag = nmod_$VALUE$_pops_aboard_@prev
+    }
+    while = { count = $VALUE$ nmod_increment_pop_count_variable = yes }
+    remove_species_flag = nmod_$VALUE$_pops_aboard_@prev
+}
