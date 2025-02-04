@@ -1,15 +1,3 @@
-num_system_arkships = {
-	complex_trigger_modifier = {
-		trigger = count_system_planet
-		parameters = {
-			limit = {
-				has_planet_flag = nomad_mod_arkship
-			}
-		}
-		mode = set
-	}
-}
-
 nmod_arkship_size = {
 	add = nmod_arkship_tier
 	min = 1
@@ -24,4 +12,23 @@ nmod_arkship_distance = {
 	min = 0
 	multiply = $SCALE$ # PLANET_ORBIT_DISTANCE_SIZE_SCALE = 0.33
 	add = $BASE$ # PLANET_SHIP_ORBIT_DISTANCE = 10
+	add = value:nmod_arkship_distance_offset
+}
+
+nmod_arkship_distance_offset = {
+	base = 0
+	add = value:num_orbit_arkships
+	multiply = 5
+}
+
+num_orbit_arkships = {
+	complex_trigger_modifier = {
+		trigger = count_moon
+		parameters = {
+			limit = {
+				is_planet_class = pc_nmod_arkship
+			}
+		}
+		mode = set
+	}
 }

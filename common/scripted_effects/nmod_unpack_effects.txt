@@ -40,7 +40,6 @@ nmod_create_arkship_planet = {
         }
     }
 }
-
 # Creates a starbase in orbit of an owned arkship planet
 # Planet Scope
 nmod_create_arkship_planet_station = {

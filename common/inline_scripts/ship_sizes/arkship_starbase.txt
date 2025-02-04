@@ -1,0 +1,28 @@
+entity = nmod_arkship_stationary_entity
+
+max_speed = 0.0
+acceleration = 0.0
+rotation_speed = 0.0
+
+# resources = {
+# 	category = starbase_stations
+# 	cost = {
+# 		alloys = $ALLOY_COST$	
+# 	}
+# }
+
+
+
+is_space_station = yes
+can_disable = yes
+flip_control_on_disable = no
+scales_with_planet = yes
+
+
+required_component_set = "power_core"
+required_component_set = "sensor_components"
+# required_component_set = "combat_computers" #TODO: CUSTOM ARKSHIP COMBAT COMPUTERS
+required_component_set = "ftl_inhibitor"
+
+
+	

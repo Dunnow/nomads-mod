@@ -115,9 +115,16 @@ change_arkship_type_tier = {
                     nmod_is_arkship_starbase = yes
                 }
             }
+            log = "converting arkship ship design"
             set_ship_design = { random_existing_design = nmod_arkship_$TYPE$_$TIER$ }
-            starbase = { set_starbase_size = nmod_arkship_$TYPE$_$TIER$ }
+            save_event_target_as = nmod_arkship_conversion_target
+            log = "converting successful"
         }
+    }
+    event_target:nmod_arkship_conversion_target = {
+        log = "converting arkship starbase level"
+        starbase = { set_starbase_size = nmod_arkship_$TYPE$_$TIER$ }
+        log = "conversion successful"
     }
 }
 

@@ -1,37 +1,25 @@
 # Planet scope
 nmod_packup_planet = {
     save_event_target_as = nmod_arkship_source
-    log = "Step 1: Saved event target as nmod_arkship_source"
     nmod_create_arkship = yes
-    log = "Step 2: Created arkship"
     fire_on_action = {
         on_action = nmod_on_action_misc_packup_effects
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
     }
-    log = "Step 3: Fired on_action for misc packup effects"
     nmod_save_population = yes
-    log = "Step 4: Saved population"
     nmod_save_modifiers = yes
-    log = "Step 5: Saved modifiers"
     nmod_save_colony_designation = yes
-    log = "Step 6: Saved colony designation"
     nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
-    log = "Step 7: Saved constructions"
     nmod_resolve_starbase_ownership = yes
-    log = "Step 8: Resolved starbase ownership"
     nmod_save_governor = yes
-    log = "Step 9: Saved governor"
     if = {
         limit = {
             owner = { is_ai = yes }
         }
         event_target:nmod_arkship_target = { nmod_arkship_ai = yes }
     }
-    log = "Step 10: Checked and set AI-specific arkship settings"
     destroy_colony = yes
-    log = "Step 11: Destroyed colony"
     remove_planet = yes
-    log = "Step 12: Removed planet"
 }
 
 # Planet Scope

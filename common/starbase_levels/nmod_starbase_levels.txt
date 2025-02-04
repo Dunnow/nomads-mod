@@ -16,6 +16,12 @@ starbase_level_nmod_arkship_ship_1 = {
 	downgrade_potential = {
 		always = no
 	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
+	}
 }
 
 starbase_level_nmod_arkship_ship_2 = {
@@ -28,6 +34,12 @@ starbase_level_nmod_arkship_ship_2 = {
 	ai_weight = { weight = 2 }
 	downgrade_potential = {
 		always = no
+	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
 	}
 }
 
@@ -42,6 +54,12 @@ starbase_level_nmod_arkship_ship_3 = {
 	downgrade_potential = {
 		always = no
 	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
+	}
 }
 
 starbase_level_nmod_arkship_ship_4 = {
@@ -53,6 +71,16 @@ starbase_level_nmod_arkship_ship_4 = {
 	ai_weight = { weight = 4 }
 	downgrade_potential = {
 		always = no
+	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_ascension_perk_fail
+			always = no
+		}
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
 	}
 }
 
@@ -71,6 +99,12 @@ starbase_level_nmod_arkship_starbase_1 = {
 	downgrade_potential = {
 		always = no
 	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
+	}
 }
 starbase_level_nmod_arkship_starbase_2 = {
 	ship_size = nmod_arkship_starbase_2
@@ -83,6 +117,12 @@ starbase_level_nmod_arkship_starbase_2 = {
 	ai_weight = { weight = 2 }
 	downgrade_potential = {
 		always = no
+	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
 	}
 }
 starbase_level_nmod_arkship_starbase_3 = {
@@ -97,6 +137,12 @@ starbase_level_nmod_arkship_starbase_3 = {
 	downgrade_potential = {
 		always = no
 	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
+	}
 }
 starbase_level_nmod_arkship_starbase_4 = {
 	ship_size = nmod_arkship_starbase_4
@@ -108,5 +154,15 @@ starbase_level_nmod_arkship_starbase_4 = {
 	ai_weight = { weight = 4 }
 	downgrade_potential = {
 		always = no
+	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_ascension_perk_fail
+			always = no
+		}
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
 	}
 } 
