@@ -1,19 +1,43 @@
 # These are pretty todo
 ship_section_template = {
-	key = "nmod_arkship_mid_section"
-	ship_size = nmod_arkship
+	key = "nmod_arkship_ship_mid_section"
 	fits_on_slot = mid
+	
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+
+
 	entity = "ark_ship_section_entity"
 	icon = "GFX_ship_part_core_mid"
 
 	large_utility_slots = 5
 }
+
 ship_section_template = {
-	key = "nmod_mobile_shipyard_mid_section"
-	ship_size = nmod_mobile_shipyard
+	key = "nmod_arkship_starbase_mid_section"
 	fits_on_slot = mid
+	
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+
 	entity = "ark_ship_section_entity"
 	icon = "GFX_ship_part_core_mid"
 
 	small_utility_slots = 3
 }
+
+# ship_section_template = {
+# 	key = "nmod_mobile_shipyard_mid_section"
+# 	ship_size = nmod_mobile_shipyard
+# 	fits_on_slot = mid
+# 	entity = "ark_ship_section_entity"
+# 	icon = "GFX_ship_part_core_mid"
+
+# 	small_utility_slots = 3
+# }
+
+

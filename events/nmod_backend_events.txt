@@ -256,6 +256,8 @@ planet_event = {
 		remove_all_buildings = yes
 		add_building = building_nmod_arkship_capital
 		set_planet_flag = colony_event # This is to prevent colony events appearing
+
+		# nmod_create_arkship_planet_station = yes
     }
 }
 
@@ -526,7 +528,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		fromfrom = { nmod_is_arkship = yes }
+		fromfrom = { nmod_is_arkship_ship = yes }
 	}
 
 	immediate = {
@@ -560,7 +562,7 @@ country_event = {
 
 	immediate = {
 		every_owned_fleet = {
-			limit = { nmod_is_arkship = yes }
+			limit = { nmod_is_arkship_ship = yes }
 			change_variable = {
 				which = nmod_arkship_pop_growth_tracker
 				value = nmod_pop_growth_per_month
@@ -597,7 +599,7 @@ fleet_event = {
     is_triggered_only = yes
 
 	trigger = {
-		nmod_is_arkship = yes
+		nmod_is_arkship_ship = yes
 	}
 
 	immediate = {
@@ -623,7 +625,7 @@ fleet_event = {
     is_triggered_only = yes
 
 	trigger = {
-		nmod_is_arkship = yes
+		nmod_is_arkship_ship = yes
 	}
 
 	immediate = {
@@ -910,7 +912,7 @@ country_event = {
 		every_owned_fleet = {
 			limit = {
 				is_fleet_idle = yes
-				nmod_is_arkship = yes
+				nmod_is_arkship_ship = yes
 			}
 			nmod_arkship_ai = yes
 		}
@@ -935,7 +937,7 @@ country_event = {
 		every_owned_fleet = {
 			limit = {
 				is_fleet_idle = yes
-				nmod_is_arkship = yes
+				nmod_is_arkship_ship = yes
 			}
 			nmod_arkship_ai_orbit_system_planet = yes
 		}

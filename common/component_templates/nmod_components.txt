@@ -4,12 +4,20 @@
 @power_4 = -25
 @power_5 = -30
 
-@corvette_power_1 = 75
-@corvette_power_2 = 100
-@corvette_power_3 = 130
-@corvette_power_4 = 170
-@corvette_power_5 = 220
-@corvette_power_6 = 285
+# @corvette_power_1 = 75
+# @corvette_power_2 = 100
+# @corvette_power_3 = 130
+# @corvette_power_4 = 170
+# @corvette_power_5 = 220
+# @corvette_power_6 = 285
+
+
+@starbase_power_1 = 1875
+@starbase_power_2 = 2500
+@starbase_power_3 = 3250
+@starbase_power_4 = 4250
+@starbase_power_5 = 5500
+@starbase_power_6 = 7125
 
 @cost1 = 3
 @cost2 = 6
@@ -23,7 +31,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_1"
 	icon_frame = 1
-	power = @corvette_power_1
+	power = @starbase_power_1
 	resources = {
 		category = ship_components
 		cost = {
@@ -59,7 +67,7 @@ utility_component_template = {
 
 	prerequisites = {  }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 	upgrades_to = "nmod_arkship_fusion_reactor"
 
 	ai_weight = {
@@ -72,7 +80,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_2"
 	icon_frame = 1
-	power = @corvette_power_2
+	power = @starbase_power_2
 	resources = {
 		category = ship_components
 		cost = {
@@ -108,7 +116,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_fusion_power" }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 	upgrades_to = "nmod_arkship_cold_fusion_reactor"
 
 	ai_weight = {
@@ -121,7 +129,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_3"
 	icon_frame = 1
-	power = @corvette_power_3
+	power = @starbase_power_3
 	resources = {
 		category = ship_components
 		cost = {
@@ -157,7 +165,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_cold_fusion_power" }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 	upgrades_to = "nmod_arkship_antimatter_reactor"
 
 	ai_weight = {
@@ -170,7 +178,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_4"
 	icon_frame = 1
-	power = @corvette_power_4
+	power = @starbase_power_4
 	resources = {
 		category = ship_components
 		cost = {
@@ -206,7 +214,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_antimatter_power" }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 	upgrades_to = "nmod_arkship_zero_point_reactor"
 
 	ai_weight = {
@@ -219,7 +227,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_5"
 	icon_frame = 1
-	power = @corvette_power_5
+	power = @starbase_power_5
 	resources = {
 		category = ship_components
 		cost = {
@@ -255,7 +263,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_zero_point_power" }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 	upgrades_to = "nmod_arkship_dark_matter_reactor"
 
 	ai_weight = {
@@ -268,7 +276,7 @@ utility_component_template = {
 	size = small
 	icon = "GFX_ship_part_reactor_5"
 	icon_frame = 1
-	power = @corvette_power_5
+	power = @starbase_power_5
 	resources = {
 		category = ship_components
 		cost = {
@@ -305,7 +313,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_dark_matter_power_core" }
 	component_set = "power_core"
-	size_restriction = {  nmod_arkship }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 }
 
 	ai_weight = {
 		weight = 6
@@ -338,7 +346,11 @@ utility_component_template = {
 
 	prerequisites = {  }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship nmod_mobile_shipyard }
+	size_restriction = { 
+		nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 
+		nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 
+		nmod_arkship_defense_platform 
+	}
 	upgrades_to = "nmod_arkship_thruster_2"
 
 	ai_weight = {
@@ -365,7 +377,11 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_2" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship nmod_mobile_shipyard }
+	size_restriction = { 
+		nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 
+		nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 
+		nmod_arkship_defense_platform 
+	}
 	upgrades_to = "nmod_arkship_thruster_3"
 
 	ai_weight = {
@@ -392,7 +408,11 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_3" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship nmod_mobile_shipyard }
+	size_restriction = { 
+		nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 
+		nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 
+		nmod_arkship_defense_platform  
+	}
 	upgrades_to = "nmod_arkship_thruster_4"
 
 	ai_weight = {
@@ -419,7 +439,11 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_4" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship nmod_mobile_shipyard }
+	size_restriction = { 
+		nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 
+		nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 
+		nmod_arkship_defense_platform 
+	}
 	upgrades_to = "nmod_arkship_thruster_5"
 
 	ai_weight = {
@@ -445,9 +469,13 @@ utility_component_template = {
 	}
 
 	prerequisites = { "tech_dark_matter_propulsion" }
+	size_restriction = { 
+		nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 
+		nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4 
+		nmod_arkship_defense_platform 
+	}
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship nmod_mobile_shipyard }
-
+	
 	ai_weight = {
 		weight = 5
 		modifier = {

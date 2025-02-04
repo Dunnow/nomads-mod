@@ -1,6 +1,112 @@
-starbase_level_nmod_mobile_shipyard = {
-	ship_size = nmod_mobile_shipyard
+# starbase_level_nmod_mobile_shipyard = {
+# 	ship_size = nmod_mobile_shipyard
+# 	potential_home_base = yes
+# 	show_in_outliner = no
+# 	collects_trade = no
+# }
+
+starbase_level_nmod_arkship_ship_1 = {
+	ship_size = nmod_arkship_ship_1
+	next_level = starbase_level_nmod_arkship_ship_2
 	potential_home_base = yes
-	show_in_outliner = no
-	collects_trade = no
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 1
+	ai_weight = { weight = 1 }
+	downgrade_potential = {
+		always = no
+	}
 }
+
+starbase_level_nmod_arkship_ship_2 = {
+	ship_size = nmod_arkship_ship_2
+	next_level = starbase_level_nmod_arkship_ship_3
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 2
+	ai_weight = { weight = 2 }
+	downgrade_potential = {
+		always = no
+	}
+}
+
+starbase_level_nmod_arkship_ship_3 = {
+	ship_size = nmod_arkship_ship_3
+	next_level = starbase_level_nmod_arkship_ship_4
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 3
+	ai_weight = { weight = 3 }
+	downgrade_potential = {
+		always = no
+	}
+}
+
+starbase_level_nmod_arkship_ship_4 = {
+	ship_size = nmod_arkship_ship_4
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 4
+	ai_weight = { weight = 4 }
+	downgrade_potential = {
+		always = no
+	}
+}
+
+
+
+
+starbase_level_nmod_arkship_starbase_1 = {
+	ship_size = nmod_arkship_starbase_1
+	next_level = starbase_level_nmod_arkship_starbase_2
+	portrait = "GFX_orbital_ring_background"
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 1
+	ai_weight = { weight = 1 }
+	downgrade_potential = {
+		always = no
+	}
+}
+starbase_level_nmod_arkship_starbase_2 = {
+	ship_size = nmod_arkship_starbase_2
+	next_level = starbase_level_nmod_arkship_starbase_3
+	portrait = "GFX_orbital_ring_background"
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 2
+	ai_weight = { weight = 2 }
+	downgrade_potential = {
+		always = no
+	}
+}
+starbase_level_nmod_arkship_starbase_3 = {
+	ship_size = nmod_arkship_starbase_3
+	next_level = starbase_level_nmod_arkship_starbase_4
+	portrait = "GFX_orbital_ring_background"
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 3
+	ai_weight = { weight = 3 }
+	downgrade_potential = {
+		always = no
+	}
+}
+starbase_level_nmod_arkship_starbase_4 = {
+	ship_size = nmod_arkship_starbase_4
+	portrait = "GFX_orbital_ring_background"
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 4
+	ai_weight = { weight = 4 }
+	downgrade_potential = {
+		always = no
+	}
+} 

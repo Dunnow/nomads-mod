@@ -1,0 +1,179 @@
+
+################# Planet #################
+entity = {
+	name = "avian_01_nmod_arkship_planet_01_entity"
+
+
+	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
+	attach = { root = "avian_01_colony_ship_entity" }
+
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = 2.0
+	}
+
+	meshsettings = {
+		shader = "PdxMeshTerra"
+	}
+	
+	scale = 1
+}
+
+################# STATIONARY #################
+entity = {
+	name = "avian_01_nmod_arkship_stationary_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	# attach = { part1 = avian_01_nmod_arkship_1_core_entity } #were leaving it blank
+	locator = { name = "part2"  position = { 17.5 5 17.5 }}
+	locator = { name = "part3"  position = { -17.5 5 -17.5 }}
+	locator = { name = "part4"  position = { -17.5 5 17.5 }}
+	locator = { name = "part5"  position = { 17.5 5 -17.5 }}
+	locator = { name = "part6"  position = { 25 5 0 }}
+	locator = { name = "part7"  position = { -25 5 0 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+
+################# Mobile Starport #################
+entity = {
+	name = "avian_01_nmod_arkship_1_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+
+   locator = { name = "part2" position = { 20 0 0 }}
+   locator = { name = "part3" position = { -20 0 0 }}
+   locator = { name = "part4" position = { 20 0 15 }}
+   locator = { name = "part5" position = { -20 0 15 }}
+   locator = { name = "part6" position = { 15 0 -15 }}
+   locator = { name = "part7" position = { -15 0 -15 }}
+
+
+	game_data = {
+		size = 20
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "avian_01_nmod_arkship_1_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "avian_01_colony_ship_entity" }
+	scale = 1.5
+}
+
+################# Mobile Starhold #################
+entity = {
+	name = "avian_01_nmod_arkship_2_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = avian_01_nmod_arkship_2_core_entity }
+
+   locator = { name = "part2" position = { 25 0 0 }}
+   locator = { name = "part3" position = { -25 0 0 }}
+   locator = { name = "part4" position = { 25 0 20 }}
+   locator = { name = "part5" position = { -25 0 20 }}
+   locator = { name = "part6" position = { 20 0 -20 }}
+   locator = { name = "part7" position = { -20 0 -20 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "avian_01_nmod_arkship_2_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "avian_01_colony_ship_entity" }
+	scale = 2
+}
+
+################# Mobile Starfortress #################
+entity = {
+	name = "avian_01_nmod_arkship_3_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = avian_01_nmod_arkship_3_core_entity }
+
+   locator = { name = "part2" position = { 30 0 0 }}
+   locator = { name = "part3" position = { -30 0 0 }}
+   locator = { name = "part4" position = { 30 0 25 }}
+   locator = { name = "part5" position = { -30 0 25 }}
+   locator = { name = "part6" position = { 25 0 -25 }}
+   locator = { name = "part7" position = { -25 0 -25 }}
+
+
+	game_data = {
+		size = 30
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "avian_01_nmod_arkship_3_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "avian_01_colony_ship_entity" }
+	scale = 2.5
+}
+
+################# Mobile Citadel #################
+entity = {
+	name = "avian_01_nmod_arkship_4_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = avian_01_nmod_arkship_4_core_entity }
+
+   locator = { name = "part2" position = { 35 0 0 }}
+   locator = { name = "part3" position = { -35 0 0 }}
+   locator = { name = "part4" position = { 35 0 30 }}
+   locator = { name = "part5" position = { -35 0 30 }}
+   locator = { name = "part6" position = { 30 0 -30 }}
+   locator = { name = "part7" position = { -30 0 -30 }}
+
+
+	game_data = {
+		size = 35
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "avian_01_nmod_arkship_4_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "avian_01_colony_ship_entity" }
+	scale = 3
+}
+
+##############################
+##############################
+###				           ###
+###        MODULES         ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "avian_01_nmod_arkship_shipyard_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "avian_01_construction_ship_entity" }
+
+	scale = 0.5
+}
+
+
+
+##############################
+##############################
+###				           ###
+###   DEFENSE PLATFORMS    ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "avian_01_nmod_arkship_defense_platform_entity"
+	clone = "avian_01_corvette_entity" 
+	scale = 1
+}
+

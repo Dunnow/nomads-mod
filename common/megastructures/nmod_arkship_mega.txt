@@ -5,8 +5,8 @@
 @arkship_influence_cost = 150
 
 nmod_arkship_construction_site = {
-	entity = "nmod_arkship_ship_entity"
-	construction_entity = "nmod_arkship_ship_entity"
+	entity = "nmod_arkship_1_entity"
+	construction_entity = "nmod_arkship_1_entity"
 	portrait = "GFX_megastructure_habitat_background"
 	place_entity_on_planet_plane = no
 	show_galactic_map_icon = no
@@ -44,6 +44,13 @@ nmod_arkship_construction_site = {
 					has_planet_flag = has_orbital_debris
 				}
 			}
+		}
+	}
+
+
+	on_build_start = {
+		fromfrom = {
+			set_graphical_culture = root.from
 		}
 	}
 
@@ -161,7 +168,7 @@ nmod_arkship_construction_site = {
 		fromfrom.planet = {
 			save_event_target_as = nmod_static_arkship_root_planet
 		}
-		nmod_create_arkship_planet = yes
+		nmod_create_arkship_planet = { GRAPHICAL_CULTURE = from }
 		event_target:nmod_static_arkship_target = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes
@@ -180,6 +187,9 @@ nmod_arkship_construction_site = {
 					ethos = random
 				}
 			}
+		}
+		event_target:nmod_arkship_target = {
+			nmod_create_arkship_planet_station = yes
 		}
 
 		remove_megastructure = fromfrom

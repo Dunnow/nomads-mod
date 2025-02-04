@@ -1,12 +1,9 @@
 guiTypes = {
 
-
-
 	positionType = {
 		name = "fleet_view_max_height_subtraction"
-		position = { x = 0 y = 115 }
+		position = { x = 0 y = 290 } #increased to make sure arkship resource ui is always present
 	}
-
 
 	# Controlls the entire window
 

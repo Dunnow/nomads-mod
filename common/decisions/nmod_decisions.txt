@@ -85,3 +85,137 @@ decision_nmod_specialise_arkship = {
 		}
 	}
 }
+decision_nmod_upgrade_arkship_1 = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 360
+
+	potential = {
+		has_planet_flag = nomad_mod_arkship
+
+		solar_system = {
+			any_fleet_in_system = {
+				has_fleet_flag = nmod_arkship_of_@root 
+				check_variable_arithmetic = {
+					which = nmod_arkship_tier
+					value = 1
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 500
+		}
+	}
+
+	effect = {
+		set_planet_size = 12
+		solar_system = {
+			random_fleet_in_system = {
+				limit = {
+					has_fleet_flag = nmod_arkship_of_@root 
+				}
+				change_arkship_type_tier = { TYPE = starbase TIER = 2 }
+				hidden_effect = {
+					set_variable = {
+						which = nmod_arkship_tier
+						value = 2
+					}
+				}
+			}
+		}
+	}
+}
+
+decision_nmod_upgrade_arkship_2 = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 540
+
+	potential = {
+		has_planet_flag = nomad_mod_arkship
+
+		solar_system = {
+			any_fleet_in_system = {
+				has_fleet_flag = nmod_arkship_of_@root 
+				check_variable_arithmetic = {
+					which = nmod_arkship_tier
+					value = 2
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 1250
+		}
+	}
+
+	effect = {
+		set_planet_size = 16
+		solar_system = {
+			random_fleet_in_system = {
+				limit = {
+					has_fleet_flag = nmod_arkship_of_@root 
+				}
+				change_arkship_type_tier = { TYPE = starbase TIER = 3 }
+				hidden_effect = {
+					set_variable = {
+						which = nmod_arkship_tier
+						value = 3
+					}
+				}
+			}
+		}
+	}
+} 
+
+decision_nmod_upgrade_arkship_3 = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 720
+
+	potential = {
+		has_planet_flag = nomad_mod_arkship
+
+		solar_system = {
+			any_fleet_in_system = {
+				has_fleet_flag = nmod_arkship_of_@root 
+				check_variable_arithmetic = {
+					which = nmod_arkship_tier
+					value = 3
+				}
+			}
+		}
+	}
+
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 2500
+		}
+	}
+
+	effect = {
+		set_planet_size = 20
+		solar_system = {
+			random_fleet_in_system = {
+				limit = {
+					has_fleet_flag = nmod_arkship_of_@root 
+				}
+				change_arkship_type_tier = { TYPE = starbase TIER = 4 }
+				hidden_effect = {
+					set_variable = {
+						which = nmod_arkship_tier
+						value = 4
+					}
+				}
+			}
+		}
+	}
+}

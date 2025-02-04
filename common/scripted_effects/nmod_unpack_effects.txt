@@ -1,8 +1,9 @@
+
 # Planet scope. First Step
 nmod_park_planet = {
     solar_system = {
         root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
-        nmod_create_arkship_planet = yes
+        nmod_create_arkship_planet = { GRAPHICAL_CULTURE = prev.owner }
         event_target:nmod_static_arkship_target = {
             # we have to approximate to find the correct ark ship
             nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
@@ -24,16 +25,63 @@ nmod_create_arkship_planet = {
 
         orbit_location = yes
         orbit_angle_offset = 225
-        orbit_distance_offset = 9.899
-
-        size = 12
+        orbit_distance_offset = event_target:nmod_static_arkship_root_planet.value:nmod_arkship_distance|MIN|10|SCALE|0.467|BASE|10|
+        
         init_effect = {
             set_planet_flag = nomad_mod_arkship
 		    set_planet_flag = colony_event # This is to prevent colony events appearing
             prevent_anomaly = yes
             save_event_target_as = nmod_static_arkship_target
+
+			set_planet_entity = {
+				entity = "nmod_arkship_planet_01_entity"
+				graphical_culture = $GRAPHICAL_CULTURE$
+			}
         }
     }
+}
+
+# Creates a starbase in orbit of an owned arkship planet
+# Planet Scope
+nmod_create_arkship_planet_station = {
+    owner = {
+        create_fleet = {
+            name = prev
+            settings = {
+                can_upgrade = no
+                can_change_composition = no
+                can_change_leader = yes
+                uses_naval_capacity = no
+                spawn_debris = no
+            }
+            effect = {
+                set_name = prevprev
+                set_owner = prev
+                set_location = {
+                    target = prevprev
+                    distance = 0
+                    angle = 0
+                    direction = in_system
+                }
+
+                create_ship = {
+                    random_existing_design = nmod_arkship_ship_1
+                    prefix = no
+                }
+                change_arkship_type = { TYPE = starbase }
+                
+                set_fleet_flag = nmod_arkship
+                set_fleet_flag = nmod_arkship_of_@prevprev
+                save_event_target_as = nmod_static_arkship_target_starbase
+                save_global_event_target_as = nmod_arkship_target_of_@prevprev
+                set_variable = {
+                    which = nmod_arkship_tier
+                    value = 1
+                }
+            }
+        }
+    }
+    
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
@@ -105,6 +153,7 @@ nmod_unpack_planet = {
 
     event_target:nmod_static_arkship_target = {
         set_name = event_target:nmod_static_arkship_source
+        set_planet_size = event_target:nmod_static_arkship_source.value:nmod_arkship_size
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_colony_designation = yes
@@ -121,10 +170,26 @@ nmod_unpack_planet = {
         }
     }
 
-    delete_fleet  = {
-        target = event_target:nmod_static_arkship_source
-        kill_leader = no
+
+    # convert to a starbase
+    event_target:nmod_static_arkship_source = {
+        set_location = {
+            target = event_target:nmod_static_arkship_target
+            distance = 0
+            angle = 0
+            direction = out_system
+        }                
+
+        change_arkship_type = { TYPE = starbase }
+
+        set_fleet_flag = nmod_arkship_of_@event_target:nmod_static_arkship_target
     }
+
+    
+    # delete_fleet  = {
+    #     target = event_target:nmod_static_arkship_source
+    #     kill_leader = no
+    # }
 }
 
 nmod_decode_species_variables = {

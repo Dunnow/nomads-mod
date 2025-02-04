@@ -13,9 +13,9 @@ civic_nmod_adept_engineers = {
 			}
 		}
 		civics = {
-			NOT = {
-				#value = civic_free_haven
-			}
+			# NOT = {
+			# 	value = civic_free_haven
+			# }
 		}
 	}
 	random_weight = { base = @civic_default_random_weight }

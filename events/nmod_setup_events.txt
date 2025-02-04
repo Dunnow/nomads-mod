@@ -34,9 +34,19 @@ country_event = {
 
             add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
+
         }
         # Clear Stations
         nmod_clear_starting_stations = yes
+
+        #Ryn - Add starting arkship starbase and change planet entity to correct culture
+        every_owned_planet = { 
+            nmod_create_arkship_planet_station = yes
+			set_planet_entity = {
+				entity = "nmod_arkship_planet_01_entity"
+				graphical_culture = owner
+			}
+        }
 
         # Create Empty
         nmod_create_blank_starting_arkship = yes

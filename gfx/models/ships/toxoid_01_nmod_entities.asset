@@ -1,0 +1,179 @@
+
+################# Planet #################
+entity = {
+	name = "toxoid_01_nmod_arkship_planet_01_entity"
+
+
+	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
+	attach = { root = "toxoid_01_colony_ship_entity" }
+
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = 2.0
+	}
+
+	meshsettings = {
+		shader = "PdxMeshTerra"
+	}
+	
+	scale = 1
+}
+
+################# STATIONARY #################
+entity = {
+	name = "toxoid_01_nmod_arkship_stationary_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	# attach = { part1 = toxoid_01_nmod_arkship_1_core_entity } #were leaving it blank
+	locator = { name = "part2"  position = { 17.5 5 17.5 }}
+	locator = { name = "part3"  position = { -17.5 5 -17.5 }}
+	locator = { name = "part4"  position = { -17.5 5 17.5 }}
+	locator = { name = "part5"  position = { 17.5 5 -17.5 }}
+	locator = { name = "part6"  position = { 25 5 0 }}
+	locator = { name = "part7"  position = { -25 5 0 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+
+################# Mobile Starport #################
+entity = {
+	name = "toxoid_01_nmod_arkship_1_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+
+   locator = { name = "part2" position = { 24.5 0 3 }}
+   locator = { name = "part3" position = { -24.5 0 3 }}
+   locator = { name = "part4" position = { 14.5 0 18 }}
+   locator = { name = "part5" position = { -14.5 0 18 }}
+   locator = { name = "part6" position = { 22.5 0 -12 }}
+   locator = { name = "part7" position = { -22.5 0 -12 }}
+
+
+	game_data = {
+		size = 20
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "toxoid_01_nmod_arkship_1_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "toxoid_01_colony_ship_entity" }
+	scale = 1.65
+}
+
+################# Mobile Starhold #################
+entity = {
+	name = "toxoid_01_nmod_arkship_2_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = toxoid_01_nmod_arkship_2_core_entity }
+
+   locator = { name = "part2" position = { 31 0 4 }}
+   locator = { name = "part3" position = { -31 0 4 }}
+   locator = { name = "part4" position = { 21 0 24 }}
+   locator = { name = "part5" position = { -21 0 24 }}
+   locator = { name = "part6" position = { 29 0 -16 }}
+   locator = { name = "part7" position = { -29 0 -16 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "toxoid_01_nmod_arkship_2_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "toxoid_01_colony_ship_entity" }
+	scale = 2.2
+}
+
+################# Mobile Starfortress #################
+entity = {
+	name = "toxoid_01_nmod_arkship_3_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = toxoid_01_nmod_arkship_3_core_entity }
+
+   locator = { name = "part2" position = { 37.5 0 5 }}
+   locator = { name = "part3" position = { -37.5 0 5 }}
+   locator = { name = "part4" position = { 27.5 0 30 }}
+   locator = { name = "part5" position = { -27.5 0 30 }}
+   locator = { name = "part6" position = { 35.5 0 -20 }}
+   locator = { name = "part7" position = { -35.5 0 -20 }}
+
+
+	game_data = {
+		size = 30
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "toxoid_01_nmod_arkship_3_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "toxoid_01_colony_ship_entity" }
+	scale = 2.75
+}
+
+################# Mobile Citadel #################
+entity = {
+	name = "toxoid_01_nmod_arkship_4_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = toxoid_01_nmod_arkship_4_core_entity }
+
+   locator = { name = "part2" position = { 44 0 6 }}
+   locator = { name = "part3" position = { -44 0 6 }}
+   locator = { name = "part4" position = { 34 0 36 }}
+   locator = { name = "part5" position = { -34 0 36 }}
+   locator = { name = "part6" position = { 42 0 -24 }}
+   locator = { name = "part7" position = { -42 0 -24 }}
+
+
+	game_data = {
+		size = 35
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "toxoid_01_nmod_arkship_4_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "toxoid_01_colony_ship_entity" }
+	scale = 3.3
+}
+
+##############################
+##############################
+###				           ###
+###        MODULES         ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "toxoid_01_nmod_arkship_shipyard_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "toxoid_01_construction_ship_entity" }
+
+	scale = 0.5
+}
+
+
+
+##############################
+##############################
+###				           ###
+###   DEFENSE PLATFORMS    ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "toxoid_01_nmod_arkship_defense_platform_entity"
+	clone = "toxoid_01_corvette_entity" 
+	scale = 1
+}
+

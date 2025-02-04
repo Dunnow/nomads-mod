@@ -1,23 +1,122 @@
 # Planet scope, spawns a mobile shipyard in orbit
-nmod_spawn_mobile_shipyard = {
-    save_event_target_as = nmod_mobile_shipyard_spawn_point
-    create_fleet = {
-        name = nmod_mobile_shipyard_fleet_name
-		settings = {
-			can_upgrade = no
-			can_change_composition = no
-			can_change_leader = no
-			uses_naval_capacity = no
-			spawn_debris = no
-		}
-        effect = {
-            set_owner = prevprev.solar_system.owner
-            create_ship = {
-                name = nmod_mobile_shipyard_ship_name
-                random_existing_design = nmod_mobile_shipyard
-                prefix = no
+# nmod_spawn_mobile_shipyard = {
+#     save_event_target_as = nmod_mobile_shipyard_spawn_point
+#     create_fleet = {
+#         name = nmod_mobile_shipyard_fleet_name
+# 		settings = {
+# 			can_upgrade = no
+# 			can_change_composition = no
+# 			can_change_leader = no
+# 			uses_naval_capacity = no
+# 			spawn_debris = no
+# 		}
+#         effect = {
+#             set_owner = prevprev.solar_system.owner
+#             create_ship = {
+#                 name = nmod_mobile_shipyard_ship_name
+#                 random_existing_design = nmod_mobile_shipyard
+#                 prefix = no
+#             }
+#             set_location = event_target:nmod_mobile_shipyard_spawn_point
+#         }
+#     }
+# }
+
+# Fleet scope
+change_arkship_tier = {
+    if = {
+        limit = {
+            any_owner_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_ship_1
+                    is_ship_size = nmod_arkship_ship_2
+                    is_ship_size = nmod_arkship_ship_3
+                    is_ship_size = nmod_arkship_ship_4
+                }
             }
-            set_location = event_target:nmod_mobile_shipyard_spawn_point
+        }
+        change_arkship_type_tier = { TYPE = starbase TIER = $TIER$ }
+    }
+    else_if = {
+        limit = {
+            any_owned_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_starbase_1
+                    is_ship_size = nmod_arkship_starbase_2
+                    is_ship_size = nmod_arkship_starbase_3
+                    is_ship_size = nmod_arkship_starbase_4
+                }
+            }
+        }
+        change_arkship_type_tier = { TYPE = ship TIER = $TIER$ }
+    }
+    else = {
+        log_error = "Tried to change tier of a non-arkship"
+    }
+}
+
+change_arkship_type = {
+    if = {
+        limit = {
+            any_owned_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_ship_1
+                    is_ship_size = nmod_arkship_starbase_1
+                }
+            }
+        }
+        change_arkship_type_tier = { TYPE = $TYPE$ TIER = 1 }
+    }
+    else_if = {
+        limit = {
+            any_owned_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_ship_2
+                    is_ship_size = nmod_arkship_starbase_2
+                }
+            }
+        }
+        change_arkship_type_tier = { TYPE = $TYPE$ TIER = 2 }
+    }
+    else_if = {
+        limit = {
+            any_owned_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_ship_3
+                    is_ship_size = nmod_arkship_starbase_3
+                }
+            }
+        }
+        change_arkship_type_tier = { TYPE = $TYPE$ TIER = 3 }
+    }
+    else_if = {
+        limit = {
+            any_owned_ship = {
+                OR = {
+                    is_ship_size = nmod_arkship_ship_4
+                    is_ship_size = nmod_arkship_starbase_4
+                }
+            }
+        }
+        change_arkship_type_tier = { TYPE = $TYPE$ TIER = 4 }
+    }
+    else = {
+        log_error = "Tried to change type of a non-arkship"
+    }
+}
+
+# fleet scope or else you'll convert every empire arkship
+change_arkship_type_tier = {
+    every_owned_ship = {
+        if = { 
+            limit = { 
+                OR = {
+                    nmod_is_arkship_ship = yes
+                    nmod_is_arkship_starbase = yes
+                }
+            }
+            set_ship_design = { random_existing_design = nmod_arkship_$TYPE$_$TIER$ }
+            starbase = { set_starbase_size = nmod_arkship_$TYPE$_$TIER$ }
         }
     }
 }
