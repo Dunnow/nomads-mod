@@ -162,6 +162,50 @@ entity = {
 	scale = 0.5
 }
 
+entity = {
+	name = "plantoid_01_nmod_arkship_anchorage_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "plantoid_01_corvette_S3_entity" }
+
+	scale = 1
+}
+
+entity = {
+	name = "plantoid_01_nmod_arkship_habitation_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "plantoid_01_transport_ship_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "plantoid_01_nmod_arkship_vivarium_tank_module_entity"
+
+	locator = { name = "part1" position = { 0 0 -5 } scale = 0.6 }
+	attach = { part1 = "space_whale_section_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "plantoid_01_nmod_arkship_hatchery_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } scale = 0.6 }
+	attach = { part1 = "space_whale_red_section_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "plantoid_01_nmod_arkship_beastport_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } scale = 0.6 }
+	attach = { part1 = "space_amoeba_large_section_bright_entity" }
+
+	scale = 0.5
+}
 
 
 ##############################

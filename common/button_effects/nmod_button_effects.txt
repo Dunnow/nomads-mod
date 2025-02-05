@@ -1,10 +1,11 @@
 # Generic, no effect button. This is for controlling display of ui elements with the potential block
 nmod_arkship_generic_button = {
+    allow = { always = yes }
     potential = {
         is_scope_type = fleet
         fleet = {
             if = { limit = { is_scope_valid = yes }
-                nmod_is_arkship_ship = yes
+                nmod_ship_is_arkship_ship = yes
             }
         }
     }
@@ -12,10 +13,11 @@ nmod_arkship_generic_button = {
 
 # Growth bar buttons
 nmod_pop_growth_generic = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
         }
     }
     effect = {
@@ -24,10 +26,11 @@ nmod_pop_growth_generic = {
 }
 
 nmod_pop_growth_bar_10_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 10 }
         }
@@ -37,10 +40,11 @@ nmod_pop_growth_bar_10_button = {
     }
 }
 nmod_pop_growth_bar_20_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 20 }
         }
@@ -50,10 +54,11 @@ nmod_pop_growth_bar_20_button = {
     }
 }
 nmod_pop_growth_bar_30_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 30 }
         }
@@ -63,10 +68,11 @@ nmod_pop_growth_bar_30_button = {
     }
 }
 nmod_pop_growth_bar_40_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 40 }
         }
@@ -76,10 +82,11 @@ nmod_pop_growth_bar_40_button = {
     }
 }
 nmod_pop_growth_bar_50_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 50 }
         }
@@ -89,10 +96,11 @@ nmod_pop_growth_bar_50_button = {
     }
 }
 nmod_pop_growth_bar_60_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 60 }
         }
@@ -102,10 +110,11 @@ nmod_pop_growth_bar_60_button = {
     }
 }
 nmod_pop_growth_bar_70_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 70 }
         }
@@ -115,10 +124,11 @@ nmod_pop_growth_bar_70_button = {
     }
 }
 nmod_pop_growth_bar_80_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 80 }
         }
@@ -128,10 +138,11 @@ nmod_pop_growth_bar_80_button = {
     }
 }
 nmod_pop_growth_bar_90_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 90 }
         }
@@ -141,10 +152,11 @@ nmod_pop_growth_bar_90_button = {
     }
 }
 nmod_pop_growth_bar_100_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
             is_variable_set = nmod_arkship_pop_growth_tracker
             check_variable = {  which = nmod_arkship_pop_growth_tracker value >= 100 } # This may be redundant lol
         }
@@ -156,10 +168,11 @@ nmod_pop_growth_bar_100_button = {
 
 # Building count button
 nmod_building_count_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
         }
     }
     effect = {
@@ -168,10 +181,11 @@ nmod_building_count_button = {
 }
 # Building count button
 nmod_district_count_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
         }
     }
     effect = {
@@ -180,10 +194,11 @@ nmod_district_count_button = {
 }
 # Voyage length button
 nmod_voyage_length_button = {
-   potential = {
+    allow = { always = yes }
+    potential = {
         is_scope_type = fleet
         fleet = {
-            if = { limit = { is_scope_valid = yes } nmod_is_arkship_ship = yes }
+            if = { limit = { is_scope_valid = yes } nmod_ship_is_arkship_ship = yes }
         }
     }
     effect = {

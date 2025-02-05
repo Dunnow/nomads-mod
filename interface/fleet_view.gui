@@ -1961,7 +1961,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "build_queue_info"
 			position = { x = 240 y = 155 }
-			size = { width = 259 height = -95 }
+			size = { width = 259 height = 245 }
 
 			background = {
 				name = "build_queue_background"

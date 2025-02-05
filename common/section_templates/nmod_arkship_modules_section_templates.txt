@@ -1,40 +1,7 @@
-# ship_section_template = {
-# 	key = "ARTILLERY_ARKSHIP_SECTION"
-	
-# 	entity = "nmod_arkship_artillery_module_entity"
-# 	icon = "GFX_ship_part_core_mid"
-
-# 	ship_size = nmod_arkship_ship_1
-# 	ship_size = nmod_arkship_ship_2
-# 	ship_size = nmod_arkship_ship_3
-# 	ship_size = nmod_arkship_ship_4
-# 	ship_size = nmod_arkship_starbase_1
-# 	ship_size = nmod_arkship_starbase_2
-# 	ship_size = nmod_arkship_starbase_3
-# 	ship_size = nmod_arkship_starbase_4
-
-# 	fits_on_slot = "1"
-# 	fits_on_slot = "2"
-# 	fits_on_slot = "3"
-# 	fits_on_slot = "4"
-# 	fits_on_slot = "5"
-# 	fits_on_slot = "6"
-
-# 	should_draw_components = yes
-
-# 	component_slot = {
-# 		name = "LARGE_GUN_01"
-# 		template = "large_turret"
-# 		locatorname = "medium_gun_01"
-# 	}
-# }
-
 ship_section_template = {
-	key = "SHIPYARD_ARKSHIP_SECTION"
-
+	key = "NMOD_ARKSHIP_SHIPYARD_SECTION"
 	entity = "nmod_arkship_shipyard_module_entity"
 	icon = "GFX_ship_part_core_mid"
-
 	ship_size = nmod_arkship_ship_1
 	ship_size = nmod_arkship_ship_2
 	ship_size = nmod_arkship_ship_3
@@ -43,13 +10,116 @@ ship_section_template = {
 	ship_size = nmod_arkship_starbase_2
 	ship_size = nmod_arkship_starbase_3
 	ship_size = nmod_arkship_starbase_4
-
 	fits_on_slot = "1"
 	fits_on_slot = "2"
 	fits_on_slot = "3"
 	fits_on_slot = "4"
 	fits_on_slot = "5"
 	fits_on_slot = "6"
+	should_draw_components = yes
+}
 
+ship_section_template = {
+	key = "NMOD_ARKSHIP_ANCHORAGE_SECTION"
+	entity = "nmod_arkship_anchorage_module_entity"
+	icon = "GFX_ship_part_core_mid"
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+	fits_on_slot = "1"
+	fits_on_slot = "2"
+	fits_on_slot = "3"
+	fits_on_slot = "4"
+	fits_on_slot = "5"
+	fits_on_slot = "6"
+	should_draw_components = yes
+}
+
+ship_section_template = {
+	key = "NMOD_ARKSHIP_HABITATION_SECTION"
+	entity = "nmod_arkship_habitation_module_entity"
+	icon = "GFX_ship_part_core_mid"
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+	fits_on_slot = "1"
+	fits_on_slot = "2"
+	fits_on_slot = "3"
+	fits_on_slot = "4"
+	fits_on_slot = "5"
+	fits_on_slot = "6"
+	should_draw_components = yes
+}
+
+ship_section_template = {
+	key = "NMOD_ARKSHIP_VIVARIUM_TANK_SECTION"
+	entity = "nmod_arkship_vivarium_tank_module_entity"
+	icon = "GFX_ship_part_core_mid"
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+	fits_on_slot = "1"
+	fits_on_slot = "2"
+	fits_on_slot = "3"
+	fits_on_slot = "4"
+	fits_on_slot = "5"
+	fits_on_slot = "6"
+	should_draw_components = yes
+}
+
+ship_section_template = {
+	key = "NMOD_ARKSHIP_HATCHERY_SECTION"
+	entity = "nmod_arkship_hatchery_module_entity"
+	icon = "GFX_ship_part_core_mid"
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+	fits_on_slot = "1"
+	fits_on_slot = "2"
+	fits_on_slot = "3"
+	fits_on_slot = "4"
+	fits_on_slot = "5"
+	fits_on_slot = "6"
+	should_draw_components = yes
+}
+
+ship_section_template = {
+	key = "NMOD_ARKSHIP_BEASTPORT_SECTION"
+	entity = "nmod_arkship_beastport_module_entity"
+	icon = "GFX_ship_part_core_mid"
+	ship_size = nmod_arkship_ship_1
+	ship_size = nmod_arkship_ship_2
+	ship_size = nmod_arkship_ship_3
+	ship_size = nmod_arkship_ship_4
+	ship_size = nmod_arkship_starbase_1
+	ship_size = nmod_arkship_starbase_2
+	ship_size = nmod_arkship_starbase_3
+	ship_size = nmod_arkship_starbase_4
+	fits_on_slot = "1"
+	fits_on_slot = "2"
+	fits_on_slot = "3"
+	fits_on_slot = "4"
+	fits_on_slot = "5"
+	fits_on_slot = "6"
 	should_draw_components = yes
 }

@@ -43,43 +43,83 @@ nmod_create_arkship_planet = {
 # Creates a starbase in orbit of an owned arkship planet
 # Planet Scope
 nmod_create_arkship_planet_station = {
-    owner = {
-        create_fleet = {
-            name = prev
-            settings = {
-                can_upgrade = no
-                can_change_composition = no
-                can_change_leader = yes
-                uses_naval_capacity = no
-                spawn_debris = no
-            }
-            effect = {
-                set_name = prevprev
-                set_owner = prev
-                set_location = {
-                    target = prevprev
-                    distance = 0
-                    angle = 0
-                    direction = in_system
-                }
+    save_event_target_as = arkship_station_intended_planet
 
-                create_ship = {
-                    random_existing_design = nmod_arkship_ship_1
-                    prefix = no
-                }
-                change_arkship_type = { TYPE = starbase }
-                
-                set_fleet_flag = nmod_arkship
-                set_fleet_flag = nmod_arkship_of_@prevprev
-                save_event_target_as = nmod_static_arkship_target_starbase
-                save_global_event_target_as = nmod_arkship_target_of_@prevprev
-                set_variable = {
-                    which = nmod_arkship_tier
-                    value = 1
+    # a starbase NEEDS something to anchor itself around.
+    # We could anchor it around something else and move it maybye?
+    solar_system = { #temp, tie the starbase to the star instead?
+        random_system_planet = {
+            limit = { 
+                NOT = { exists = orbital_defence }
+            }
+            create_starbase = {
+                owner = event_target:arkship_station_intended_planet.owner
+                size = nmod_arkship_ship_1
+    
+                effect = {
+                    fleet = {
+                        set_name = event_target:arkship_station_intended_planet
+                        every_owned_ship = {
+                            set_name = event_target:arkship_station_intended_planet
+                        }
+    
+                        set_location = {
+                            target = event_target:arkship_station_intended_planet
+                            distance = 0
+                            angle = 0
+                            direction = in_system
+                        }
+                        set_fleet_flag = nmod_arkship
+                        set_fleet_flag = nmod_arkship_of_@event_target:arkship_station_intended_planet
+                        save_event_target_as = nmod_static_arkship_target_starbase
+                        save_global_event_target_as = nmod_arkship_target_of_@event_target:arkship_station_intended_planet
+                        set_variable = {
+                            which = nmod_arkship_tier
+                            value = 1
+                        }
+                    }
                 }
             }
         }
     }
+
+    # owner = {
+    #     create_fleet = {
+    #         name = prev
+    #         settings = {
+    #             can_upgrade = no
+    #             can_change_composition = no
+    #             can_change_leader = yes
+    #             uses_naval_capacity = no
+    #             spawn_debris = no
+    #         }
+    #         effect = {
+    #             set_name = prevprev
+    #             set_owner = prev
+    #             set_location = {
+    #                 target = prevprev
+    #                 distance = 0
+    #                 angle = 0
+    #                 direction = in_system
+    #             }
+
+    #             create_ship = {
+    #                 random_existing_design = nmod_arkship_starbase_1
+    #                 prefix = no
+    #             }
+    #             # change_arkship_type = { TYPE = starbase }
+                
+    #             set_fleet_flag = nmod_arkship
+    #             set_fleet_flag = nmod_arkship_of_@prevprev
+    #             save_event_target_as = nmod_static_arkship_target_starbase
+    #             save_global_event_target_as = nmod_arkship_target_of_@prevprev
+    #             set_variable = {
+    #                 which = nmod_arkship_tier
+    #                 value = 1
+    #             }
+    #         }
+    #     }
+    # }
     
 }
 

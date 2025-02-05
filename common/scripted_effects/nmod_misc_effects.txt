@@ -111,8 +111,8 @@ change_arkship_type_tier = {
         if = { 
             limit = { 
                 OR = {
-                    nmod_is_arkship_ship = yes
-                    nmod_is_arkship_starbase = yes
+                    nmod_ship_is_arkship_ship = yes
+                    nmod_ship_is_arkship_starbase = yes
                 }
             }
             log = "converting arkship ship design"

@@ -122,8 +122,15 @@ can_specialise_arkship_further = {
     }
 }
 
+nmod_ship_is_arkship = {
+    OR = {
+        nmod_ship_is_arkship_ship = yes
+        nmod_ship_is_arkship_starbase = yes
+    }
+}
+
 # Allows future compatibility
-nmod_is_arkship_ship = {
+nmod_ship_is_arkship_ship = {
     OR = {
         is_ship_size = nmod_arkship_ship_1
         is_ship_size = nmod_arkship_ship_2
@@ -132,7 +139,7 @@ nmod_is_arkship_ship = {
     }
 }
 
-nmod_is_arkship_starbase = {
+nmod_ship_is_arkship_starbase = {
     OR = {
         is_ship_size = nmod_arkship_starbase_1
         is_ship_size = nmod_arkship_starbase_2
@@ -140,6 +147,31 @@ nmod_is_arkship_starbase = {
         is_ship_size = nmod_arkship_starbase_4
     }
 } 
+
+nmod_starbase_is_arkship = {
+    OR = {
+        nmod_starbase_is_arkship_starbase = yes
+        nmod_starbase_is_arkship_ship = yes
+    }
+}
+
+nmod_starbase_is_arkship_starbase = {
+    OR = {
+        has_starbase_size = nmod_arkship_starbase_1
+        has_starbase_size = nmod_arkship_starbase_2
+        has_starbase_size = nmod_arkship_starbase_3
+        has_starbase_size = nmod_arkship_starbase_4
+    }
+}
+
+nmod_starbase_is_arkship_ship = {
+    OR = {
+        has_starbase_size = nmod_arkship_ship_1
+        has_starbase_size = nmod_arkship_ship_1
+        has_starbase_size = nmod_arkship_ship_1
+        has_starbase_size = nmod_arkship_ship_1
+    }
+}
 
 nmod_is_arkship_planet = {
     is_planet_class = pc_nmod_arkship

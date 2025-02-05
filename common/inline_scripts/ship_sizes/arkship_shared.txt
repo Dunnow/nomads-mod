@@ -6,11 +6,8 @@ modifier = {
 	starbase_module_capacity_add = $MODULES$
 	starbase_building_capacity_add = $BUILDINGS$
 	starbase_defense_platform_capacity_add = $DEFENSE_PLATFORMS$
-	starbase_shipyard_capacity_add = 1
-
-	starbase_trade_collection_range_add = 1
-	starbase_trade_protection_range_add = 1
-	starbase_trade_protection_add = 8
+	# starbase_shipyard_capacity_add = 1
+	
 	ship_sensor_range_add = 1
 }
 
@@ -27,21 +24,21 @@ potential_country = {
 	# TODO: Needs to be restricted to nomads.
 }
 
-icon = ship_size_colonizer
-icon_frame = 7
+icon = ship_size_nmod_arkship
+icon_frame = 1
 enable_default_design = yes
 class = shipclass_starbase
-construction_type = starbase_shipyard
+# construction_type = starbase_shipyard
 
 valid_target_aggressive_stance = yes
 auto_upgrade = yes
+can_have_federation_design = no
 
 is_civilian = no
 is_designable = no
 components_add_to_cost = no
 
 formation_priority = 100
-graphical_culture = yes
 
 section_slots = { 
 	"mid" = { locator = "part1" } 

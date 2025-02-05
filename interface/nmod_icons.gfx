@@ -1,0 +1,36 @@
+spriteTypes = {
+
+	spriteType = {
+		name = "GFX_nmod_ship_sizes"
+		textureFile = "gfx/interface/icons/ship_parts/nmod_ship_sizes.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_nmod_ship_sizes_top"
+		textureFile = "gfx/interface/icons/ship_parts/nmod_ship_sizes_top.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_nmod_ship_sizes_top_damaged"
+		textureFile = "gfx/interface/icons/ship_parts/nmod_ship_sizes_top_damaged.dds"
+		noOfFrames = 1
+	}
+
+	spriteType = {
+		name = "GFX_ship_size_nmod_arkship"
+		sprite_sheet_sprite_type = "GFX_nmod_ship_sizes"
+		default_frame = 1
+	}
+	spriteType = {
+		name = "GFX_ship_size_nmod_arkship_top"
+		sprite_sheet_sprite_type = "GFX_nmod_ship_sizes_top"
+		default_frame = 1
+	}
+	spriteType = {
+		name = "GFX_ship_size_nmod_arkship_top_damaged"
+		sprite_sheet_sprite_type = "GFX_nmod_ship_sizes_top_damaged"
+		default_frame = 1
+	}
+}

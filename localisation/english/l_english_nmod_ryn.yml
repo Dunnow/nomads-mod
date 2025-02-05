@@ -57,11 +57,24 @@
   decision_nmod_upgrade_arkship_3: "Upgrade Arkship 3"
   decision_nmod_upgrade_arkship_3_desc: "Upgrade Arkship 3 to the next level."
 
-  # Arkship Shipyard and Artillery
-  sm_arkship_shipyard: "Arkship Shipyard"
-  sm_arkship_shipyard_desc: "A shipyard specifically designed for Arkships."
-  sm_arkship_artillery: "Arkship Artillery"
-  sm_arkship_artillery_desc: "Artillery designed for use on Arkships."
+  # Arkship Modules
+  sm_nmod_arkship_shipyard: "Arkship Shipyard"
+  sm_nmod_arkship_shipyard_desc: "A shipyard specifically designed for Arkships."
+  sm_nmod_arkship_anchorage: "Arkship Anchorage"
+  sm_nmod_arkship_anchorage_desc: "An anchorage designed for Arkships."
+  sm_nmod_arkship_habitation: "Arkship Habitation"
+  sm_nmod_arkship_habitation_desc: "Living quarters for Arkship inhabitants."
+  sm_nmod_arkship_vivarium_tank: "Arkship Vivarium Tank"
+  sm_nmod_arkship_vivarium_tank_desc: "$sm_vivarium_tank_desc$"
+  sm_nmod_arkship_hatchery: "Arkship Hatchery"
+  sm_nmod_arkship_hatchery_desc: "$sm_hatchery_desc$"
+  sm_nmod_arkship_beastport: "Arkship Beastport"
+  sm_nmod_arkship_beastport_desc: "$sm_beastport_desc$"
+
+  sm_nmod_arkship_hatchery_capacity_add_tt: "$sm_hatchery$ Cloning Capacity: §G+2§!"
+  sm_nmod_arkship_beastport_capacity_add_tt: "$sm_beastport$ Build and Cloning Capacity: §G+2§!"
+  sm_nmod_arkship_craftworld_hatchery_capacity_add_tt: "$sm_hatchery$ Cloning Capacity: §G+4§!"
+  sm_nmod_arkship_craftworld_beastport_capacity_add_tt: "$sm_beastport$ Build and Cloning Capacity: §G+4§!"
 
 
   # Arkship Military
