@@ -1,0 +1,13 @@
+ship_section_template = {
+	key = "OUTPOST_NMOD_SECRET_STARBASE_SECTION"
+	ship_size = nmod_starbase_secret_system_outpost
+
+	fits_on_slot = "core"
+	entity = "starbase_outpost_section_entity"
+	icon = "GFX_ship_part_core_mid"
+
+	small_utility_slots = 0
+	medium_utility_slots = 0
+	large_utility_slots = 0
+	aux_utility_slots = 0
+}

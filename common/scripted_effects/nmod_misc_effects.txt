@@ -528,3 +528,26 @@ nmod_set_neighbouring_trade_collection_mult = {
         value = 100
     }
 }
+
+#country_scope
+nmod_create_secret_storage_system = {
+    no_scope = {
+        spawn_system = {
+            min_distance >= 580
+            max_distance <= 590
+            min_orientation_angle = 0
+            max_orientation_angle = 350
+            initializer = nmod_secret_storage_system
+            hyperlane = no
+            effect = {
+                save_global_event_target_as = nmod_secret_storage_system_of_@prevprev
+
+                create_starbase = {
+                    owner = prevprev
+                    size = nmod_starbase_secret_system_outpost
+                    effect = { set_starbase_flag = nmod_secret_storage_system_starbase }
+                }
+            }
+        }
+    }
+}

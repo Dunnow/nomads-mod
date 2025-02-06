@@ -466,3 +466,27 @@ nmod_nomad_default_start = {
 		initializer = "neighbor_t1_first_colony"
 	}
 }
+
+nmod_secret_storage_system = {
+	name = ""
+	class = "sc_black_hole"
+	prevent_anomalies = yes
+
+	usage = misc_system_init
+	usage_odds = 0
+
+	flags = { nmod_secret_system sealed_system suppress_archaeological_sites crisis_spawn_exclude hostile_system }
+
+	planet = {
+		name = "YOU SHOULD NOT SEE THIS"
+		class = "pc_black_hole"
+		orbit_distance = 0
+		orbit_angle = 1
+		size = 10
+		has_ring = no
+
+		init_effect = {
+			clear_deposits = yes
+		}
+	}
+}
