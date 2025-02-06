@@ -14,7 +14,7 @@ nmod_arkship = {
 	section_slots = { "mid" = { locator = "part1" } }
 	num_target_locators = 0
 	is_space_station = no
-	icon = ship_size_colonizer
+	icon = ship_size_nmod_arkship
 	base_buildtime = 100#@colony_build_time # Not buildable
 
 	combat_disengage_chance = 0.5
