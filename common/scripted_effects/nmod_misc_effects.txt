@@ -3,13 +3,13 @@ nmod_spawn_mobile_shipyard = {
     save_event_target_as = nmod_mobile_shipyard_spawn_point
     create_fleet = {
         name = nmod_mobile_shipyard_fleet_name
-		settings = {
-			can_upgrade = no
-			can_change_composition = no
-			can_change_leader = no
-			uses_naval_capacity = no
-			spawn_debris = no
-		}
+        settings = {
+            can_upgrade = no
+            can_change_composition = no
+            can_change_leader = no
+            uses_naval_capacity = no
+            spawn_debris = no
+        }
         effect = {
             set_owner = prevprev.solar_system.owner
             create_ship = {
@@ -32,27 +32,27 @@ nmod_set_country_type = {
 
 nmod_encode_all_resources = {
     # All vanilla resources as of 3.13.0
-	nmod_encode_resource = { RESOURCE = advanced_logic }
-	nmod_encode_resource = { RESOURCE = alloys }
-	nmod_encode_resource = { RESOURCE = astral_threads }
-	nmod_encode_resource = { RESOURCE = consumer_goods }
-	nmod_encode_resource = { RESOURCE = energy }
-	nmod_encode_resource = { RESOURCE = engineering_research }
-	nmod_encode_resource = { RESOURCE = exotic_gases }
-	nmod_encode_resource = { RESOURCE = food }
-	nmod_encode_resource = { RESOURCE = influence }
-	nmod_encode_resource = { RESOURCE = menace }
-	nmod_encode_resource = { RESOURCE = minerals }
-	nmod_encode_resource = { RESOURCE = minor_artifacts }
-	nmod_encode_resource = { RESOURCE = nanites }
-	nmod_encode_resource = { RESOURCE = physics_research }
-	nmod_encode_resource = { RESOURCE = rare_crystals }
-	nmod_encode_resource = { RESOURCE = society_research }
-	nmod_encode_resource = { RESOURCE = sr_dark_matter }
-	nmod_encode_resource = { RESOURCE = sr_living_metal }
-	nmod_encode_resource = { RESOURCE = sr_zro }
-	nmod_encode_resource = { RESOURCE = unity }
-	nmod_encode_resource = { RESOURCE = volatile_motes }
+    nmod_encode_resource = { RESOURCE = advanced_logic }
+    nmod_encode_resource = { RESOURCE = alloys }
+    nmod_encode_resource = { RESOURCE = astral_threads }
+    nmod_encode_resource = { RESOURCE = consumer_goods }
+    nmod_encode_resource = { RESOURCE = energy }
+    nmod_encode_resource = { RESOURCE = engineering_research }
+    nmod_encode_resource = { RESOURCE = exotic_gases }
+    nmod_encode_resource = { RESOURCE = food }
+    nmod_encode_resource = { RESOURCE = influence }
+    nmod_encode_resource = { RESOURCE = menace }
+    nmod_encode_resource = { RESOURCE = minerals }
+    nmod_encode_resource = { RESOURCE = minor_artifacts }
+    nmod_encode_resource = { RESOURCE = nanites }
+    nmod_encode_resource = { RESOURCE = physics_research }
+    nmod_encode_resource = { RESOURCE = rare_crystals }
+    nmod_encode_resource = { RESOURCE = society_research }
+    nmod_encode_resource = { RESOURCE = sr_dark_matter }
+    nmod_encode_resource = { RESOURCE = sr_living_metal }
+    nmod_encode_resource = { RESOURCE = sr_zro }
+    nmod_encode_resource = { RESOURCE = unity }
+    nmod_encode_resource = { RESOURCE = volatile_motes }
 }
 
 # Encode an individual amount of resources
@@ -64,27 +64,27 @@ nmod_encode_resource = {
 
 nmod_decode_all_resources = {
     # All vanilla resources as of 3.13.0
-	nmod_decode_resource = { RESOURCE = advanced_logic }
-	nmod_decode_resource = { RESOURCE = alloys }
-	nmod_decode_resource = { RESOURCE = astral_threads }
-	nmod_decode_resource = { RESOURCE = consumer_goods }
-	nmod_decode_resource = { RESOURCE = energy }
-	nmod_decode_resource = { RESOURCE = engineering_research }
-	nmod_decode_resource = { RESOURCE = exotic_gases }
-	nmod_decode_resource = { RESOURCE = food }
-	nmod_decode_resource = { RESOURCE = influence }
-	nmod_decode_resource = { RESOURCE = menace }
-	nmod_decode_resource = { RESOURCE = minerals }
-	nmod_decode_resource = { RESOURCE = minor_artifacts }
-	nmod_decode_resource = { RESOURCE = nanites }
-	nmod_decode_resource = { RESOURCE = physics_research }
-	nmod_decode_resource = { RESOURCE = rare_crystals }
-	nmod_decode_resource = { RESOURCE = society_research }
-	nmod_decode_resource = { RESOURCE = sr_dark_matter }
-	nmod_decode_resource = { RESOURCE = sr_living_metal }
-	nmod_decode_resource = { RESOURCE = sr_zro }
-	nmod_decode_resource = { RESOURCE = unity }
-	nmod_decode_resource = { RESOURCE = volatile_motes }
+    nmod_decode_resource = { RESOURCE = advanced_logic }
+    nmod_decode_resource = { RESOURCE = alloys }
+    nmod_decode_resource = { RESOURCE = astral_threads }
+    nmod_decode_resource = { RESOURCE = consumer_goods }
+    nmod_decode_resource = { RESOURCE = energy }
+    nmod_decode_resource = { RESOURCE = engineering_research }
+    nmod_decode_resource = { RESOURCE = exotic_gases }
+    nmod_decode_resource = { RESOURCE = food }
+    nmod_decode_resource = { RESOURCE = influence }
+    nmod_decode_resource = { RESOURCE = menace }
+    nmod_decode_resource = { RESOURCE = minerals }
+    nmod_decode_resource = { RESOURCE = minor_artifacts }
+    nmod_decode_resource = { RESOURCE = nanites }
+    nmod_decode_resource = { RESOURCE = physics_research }
+    nmod_decode_resource = { RESOURCE = rare_crystals }
+    nmod_decode_resource = { RESOURCE = society_research }
+    nmod_decode_resource = { RESOURCE = sr_dark_matter }
+    nmod_decode_resource = { RESOURCE = sr_living_metal }
+    nmod_decode_resource = { RESOURCE = sr_zro }
+    nmod_decode_resource = { RESOURCE = unity }
+    nmod_decode_resource = { RESOURCE = volatile_motes }
 }
 
 # Decode an individual amount of resources
@@ -106,27 +106,27 @@ nmod_encode_all_resource_incomes = {
     $TARGET$ = {
         save_event_target_as = nmod_arkship_target_to_save_resource_income_to
     }
-	nmod_encode_resource_income = { RESOURCE = advanced_logic }
-	nmod_encode_resource_income = { RESOURCE = alloys }
-	nmod_encode_resource_income = { RESOURCE = astral_threads }
-	nmod_encode_resource_income = { RESOURCE = consumer_goods }
-	nmod_encode_resource_income = { RESOURCE = energy }
-	nmod_encode_resource_income = { RESOURCE = engineering_research }
-	nmod_encode_resource_income = { RESOURCE = exotic_gases }
-	nmod_encode_resource_income = { RESOURCE = food }
-	nmod_encode_resource_income = { RESOURCE = influence }
-	nmod_encode_resource_income = { RESOURCE = menace }
-	nmod_encode_resource_income = { RESOURCE = minerals }
-	nmod_encode_resource_income = { RESOURCE = minor_artifacts }
-	nmod_encode_resource_income = { RESOURCE = nanites }
-	nmod_encode_resource_income = { RESOURCE = physics_research }
-	nmod_encode_resource_income = { RESOURCE = rare_crystals }
-	nmod_encode_resource_income = { RESOURCE = society_research }
-	nmod_encode_resource_income = { RESOURCE = sr_dark_matter }
-	nmod_encode_resource_income = { RESOURCE = sr_living_metal }
-	nmod_encode_resource_income = { RESOURCE = sr_zro }
-	nmod_encode_resource_income = { RESOURCE = unity }
-	nmod_encode_resource_income = { RESOURCE = volatile_motes }
+    nmod_encode_resource_income = { RESOURCE = advanced_logic }
+    nmod_encode_resource_income = { RESOURCE = alloys }
+    nmod_encode_resource_income = { RESOURCE = astral_threads }
+    nmod_encode_resource_income = { RESOURCE = consumer_goods }
+    nmod_encode_resource_income = { RESOURCE = energy }
+    nmod_encode_resource_income = { RESOURCE = engineering_research }
+    nmod_encode_resource_income = { RESOURCE = exotic_gases }
+    nmod_encode_resource_income = { RESOURCE = food }
+    nmod_encode_resource_income = { RESOURCE = influence }
+    nmod_encode_resource_income = { RESOURCE = menace }
+    nmod_encode_resource_income = { RESOURCE = minerals }
+    nmod_encode_resource_income = { RESOURCE = minor_artifacts }
+    nmod_encode_resource_income = { RESOURCE = nanites }
+    nmod_encode_resource_income = { RESOURCE = physics_research }
+    nmod_encode_resource_income = { RESOURCE = rare_crystals }
+    nmod_encode_resource_income = { RESOURCE = society_research }
+    nmod_encode_resource_income = { RESOURCE = sr_dark_matter }
+    nmod_encode_resource_income = { RESOURCE = sr_living_metal }
+    nmod_encode_resource_income = { RESOURCE = sr_zro }
+    nmod_encode_resource_income = { RESOURCE = unity }
+    nmod_encode_resource_income = { RESOURCE = volatile_motes }
     # Set display values for resources that will be shown collectively
     $TARGET$ = {  nmod_set_display_values = yes }
 }
@@ -293,28 +293,62 @@ nmod_set_display_values = {
     }
 }
 
+nmod_clear_display_values = {
+    #resource incomes
+    clear_variable = nmod_arkship_research_display_income
+    clear_variable = nmod_arkship_strat_resources_display_income
+    clear_variable = nmod_arkship_other_resources_display_income
+
+    clear_variable = nmod_resource_balance_advanced_logic
+    clear_variable = nmod_resource_balance_alloys
+    clear_variable = nmod_resource_balance_astral_threads
+    clear_variable = nmod_resource_balance_consumer_goods
+    clear_variable = nmod_resource_balance_energy
+    clear_variable = nmod_resource_balance_engineering_research
+    clear_variable = nmod_resource_balance_exotic_gases
+    clear_variable = nmod_resource_balance_food
+    clear_variable = nmod_resource_balance_influence
+    clear_variable = nmod_resource_balance_menace
+    clear_variable = nmod_resource_balance_minerals
+    clear_variable = nmod_resource_balance_minor_artifacts
+    clear_variable = nmod_resource_balance_nanites
+    clear_variable = nmod_resource_balance_physics_research
+    clear_variable = nmod_resource_balance_rare_crystals
+    clear_variable = nmod_resource_balance_society_research
+    clear_variable = nmod_resource_balance_sr_dark_matter
+    clear_variable = nmod_resource_balance_sr_living_metal
+    clear_variable = nmod_resource_balance_sr_zro
+    clear_variable = nmod_resource_balance_unity
+    clear_variable = nmod_resource_balance_volatile_motes
+
+    #counts
+	clear_variable = nmod_building_count_display_value
+	clear_variable = nmod_district_count_display_value
+}
+
 # Country scope. Wrapper. Recalculates the modifiers for every resource.
 nmod_refresh_all_resource_income_modifiers = {
-    nmod_refresh_resource_income = { RESOURCE = energy }
-    nmod_refresh_resource_income = { RESOURCE = minerals }
-    nmod_refresh_resource_income = { RESOURCE = food }
-    nmod_refresh_resource_income = { RESOURCE = physics_research }
-    nmod_refresh_resource_income = { RESOURCE = society_research }
-    nmod_refresh_resource_income = { RESOURCE = engineering_research }
-    nmod_refresh_resource_income = { RESOURCE = influence }
-    nmod_refresh_resource_income = { RESOURCE = unity }
-    nmod_refresh_resource_income = { RESOURCE = consumer_goods }
+    nmod_refresh_resource_income = { RESOURCE = advanced_logic }
     nmod_refresh_resource_income = { RESOURCE = alloys }
-    nmod_refresh_resource_income = { RESOURCE = volatile_motes }
+    nmod_refresh_resource_income = { RESOURCE = astral_threads }
+    nmod_refresh_resource_income = { RESOURCE = consumer_goods }
+    nmod_refresh_resource_income = { RESOURCE = energy }
+    nmod_refresh_resource_income = { RESOURCE = engineering_research }
     nmod_refresh_resource_income = { RESOURCE = exotic_gases }
+    nmod_refresh_resource_income = { RESOURCE = food }
+    nmod_refresh_resource_income = { RESOURCE = influence }
+    nmod_refresh_resource_income = { RESOURCE = menace }
+    nmod_refresh_resource_income = { RESOURCE = minerals }
+    nmod_refresh_resource_income = { RESOURCE = minor_artifacts }
+    nmod_refresh_resource_income = { RESOURCE = nanites }
+    nmod_refresh_resource_income = { RESOURCE = physics_research }
     nmod_refresh_resource_income = { RESOURCE = rare_crystals }
+    nmod_refresh_resource_income = { RESOURCE = society_research }
+    nmod_refresh_resource_income = { RESOURCE = sr_dark_matter }
     nmod_refresh_resource_income = { RESOURCE = sr_living_metal }
     nmod_refresh_resource_income = { RESOURCE = sr_zro }
-    nmod_refresh_resource_income = { RESOURCE = sr_dark_matter }
-    nmod_refresh_resource_income = { RESOURCE = nanites }
-    nmod_refresh_resource_income = { RESOURCE = minor_artifacts }
-    nmod_refresh_resource_income = { RESOURCE = astral_threads }
-    nmod_refresh_resource_income = { RESOURCE = menace }
+    nmod_refresh_resource_income = { RESOURCE = unity }
+    nmod_refresh_resource_income = { RESOURCE = volatile_motes }
 }
 
 # Country scope.

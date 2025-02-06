@@ -541,7 +541,8 @@ fleet_event = {
 	is_triggered_only = yes
 
 	immediate = {
-		set_fleet_flag = "nmod_ignore_resource_incomes"
+		# set_fleet_flag = "nmod_ignore_resource_incomes"
+		nmod_clear_all_resource_income_variables = yes
 		owner = {
 			nmod_refresh_all_resource_income_modifiers = yes
 		}
@@ -560,7 +561,10 @@ country_event = {
 
 	immediate = {
 		every_owned_fleet = {
-			limit = { nmod_is_arkship = yes }
+			limit = {
+				nmod_is_arkship = yes 
+				is_variable_set = nmod_pop_growth_per_month
+			}
 			change_variable = {
 				which = nmod_arkship_pop_growth_tracker
 				value = nmod_pop_growth_per_month
@@ -634,7 +638,7 @@ fleet_event = {
 	}
 }
 
-# Arkship has been parked. Add extra pops grown
+# Arkship has been parked. Add extra pops grown and clear tracking variables
 # fromfrom = target planet
 fleet_event = {
 	id = nmod_backend.66
@@ -651,6 +655,21 @@ fleet_event = {
 				}
 			}
 		}
+		clear_variable = nmod_total_pop_count
+		clear_variable = nmod_pop_growth_per_month
+		clear_variable = nmod_arkship_pops_grown_in_voyage
+		clear_variable = nmod_arkship_pop_growth_tracker
+	}
+}
+# Arkship has been parked. Clear remaining tracking values
+# fromfrom = target planet
+fleet_event = {
+	id = nmod_backend.67
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_clear_display_values = yes
 	}
 }
 

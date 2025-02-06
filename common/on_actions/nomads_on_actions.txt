@@ -102,7 +102,8 @@ nmod_on_action_misc_unpack_effects = {
 		nmod_backend.62 # Recalculate income modifiers after arkship is parked.
 		nmod_backend.65 # Clear all visited flags for the fleet
 		nmod_backend.66 # Add pop grown during voyage
+		nmod_backend.67 # Clear display values
 		nmod_country.20 # Stellar migrants reward event
-		nmod_backend.70# Celestial Caravans trade calculation
+		nmod_backend.70 # Celestial Caravans trade calculation
 	}
 }

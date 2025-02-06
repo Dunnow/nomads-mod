@@ -771,6 +771,7 @@ nmod_load_building_count = {
                 add_building = $BUILDING$
             }
         }
+		clear_variable = nmod_building_count_$BUILDING$
     }
 }
 
@@ -815,6 +816,7 @@ nmod_load_district_count = {
                 add_district = $DISTRICT$
             }
         }
+		clear_variable = nmod_district_count_$DISTRICT$
     }
 }
 
@@ -859,5 +861,6 @@ nmod_load_deposit_count = {
                 add_deposit = $DEPOSIT$
             }
         }
+		clear_variable = nmod_deposit_count_$DEPOSIT$
     }
 }
