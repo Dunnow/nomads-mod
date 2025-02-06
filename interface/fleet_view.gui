@@ -1,12 +1,14 @@
 guiTypes = {
 
-
-
 	positionType = {
 		name = "fleet_view_max_height_subtraction"
-		position = { x = 0 y = 115 }
+		position = { x = 0 y = 290 } #increased to make sure arkship resource ui is always present
 	}
 
+	positionType = {
+		name = "automation_settings_element_offset"
+		position = { x = 0 y = 30 }
+	}
 
 	# Controlls the entire window
 
@@ -662,6 +664,7 @@ guiTypes = {
 		}
 	}
 
+	
 	# New Fleet View Summary Entry
 
 	containerWindowType = {
@@ -1145,8 +1148,8 @@ guiTypes = {
 				pdx_tooltip = "FOCUS_ON_FLEET"
 				#frame = 1
 				shortCut = "q"
-			}			
-			
+			}
+
 			buttonType = {
 				name = "go_to_planet_view"
 				orientation = LOWER_LEFT
@@ -1306,7 +1309,7 @@ guiTypes = {
 
 		containerWindowType = {
 			name = "science_ship_automation_settings_container"
-			size = { width = 270 height = 290 }
+			size = { width = 270 height = 110 }
 			position = { x = 516 y = 8 }
 			moveable = yes
 
@@ -1328,8 +1331,11 @@ guiTypes = {
 				format = CENTER
 			}
 
+			# Offset by element (both checkbox and title) is controlled by automation_settings_element_offset
 			@checkbox_pos_x = 10
+			@checkbox_pos_y = 0
 			@checkbox_title_pos_x = 50
+			@checkbox_title_pos_y = 5
 			@checkbox_title_width = 200
 
 			containerWindowType = {
@@ -1338,7 +1344,7 @@ guiTypes = {
 
 				checkboxType = {
 					name = "automate_explore"
-					position = { x = @checkbox_pos_x y = 0 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1346,7 +1352,7 @@ guiTypes = {
 					name = "automate_explore_title"
 					font = "cg_16b"
 					text = "AUTOMATION_EXPLORE"
-					position = { x = @checkbox_title_pos_x y = 5 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1354,7 +1360,7 @@ guiTypes = {
 
 		 		checkboxType = {
 					name = "automate_survey"
-					position = { x = @checkbox_pos_x y = 30 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1362,7 +1368,7 @@ guiTypes = {
 					name = "automate_survey_title"
 					font = "cg_16b"
 					text = "AUTOMATION_SURVEY"
-					position = { x = @checkbox_title_pos_x y = 35 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1370,7 +1376,7 @@ guiTypes = {
 
 		 		checkboxType = {
 					name = "automate_anomaly"
-					position = { x = @checkbox_pos_x y = 60 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1378,7 +1384,7 @@ guiTypes = {
 					name = "automate_anomaly_title"
 					font = "cg_16b"
 					text = "AUTOMATION_ANOMALIES"
-					position = { x = @checkbox_title_pos_x y = 65 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1386,7 +1392,7 @@ guiTypes = {
 
 				checkboxType = {
 					name = "automate_digsite"
-					position = { x = @checkbox_pos_x y = 90 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1394,7 +1400,7 @@ guiTypes = {
 					name = "automate_digsite_title"
 					font = "cg_16b"
 					text = "AUTOMATION_DIGSITES"
-					position = { x = @checkbox_title_pos_x y = 95 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1402,7 +1408,7 @@ guiTypes = {
 
 		 		checkboxType = {
 					name = "automate_special_project"
-					position = { x = @checkbox_pos_x y = 120 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1410,7 +1416,7 @@ guiTypes = {
 					name = "automate_special_project_title"
 					font = "cg_16b"
 					text = "AUTOMATION_SPECIAL_PROJECTS"
-					position = { x = @checkbox_title_pos_x y = 125 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1418,7 +1424,7 @@ guiTypes = {
 
 				checkboxType = {
 					name = "automate_astral_rift"
-					position = { x = @checkbox_pos_x y = 150 }
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
 		 			quadTextureSprite = "GFX_checkbox_20_20_01"
 		 		}
 
@@ -1426,7 +1432,23 @@ guiTypes = {
 					name = "automate_astral_rift_title"
 					font = "cg_16b"
 					text = "AUTOMATION_ASTRAL_RIFTS"
-					position = { x = @checkbox_title_pos_x y = 155 }
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
+					maxWidth = @checkbox_title_width
+					maxHeight = 40
+					format = left
+				}
+
+				checkboxType = {
+					name = "automate_send_gravity_snare"
+					position = { x = @checkbox_pos_x y = @checkbox_pos_y }
+		 			quadTextureSprite = "GFX_checkbox_20_20_01"
+		 		}
+
+		 		instantTextBoxType = {
+					name = "automate_send_gravity_snare_title"
+					font = "cg_16b"
+					text = "AUTOMATION_SEND_GRAVITY_SNARES"
+					position = { x = @checkbox_title_pos_x y = @checkbox_title_pos_y }
 					maxWidth = @checkbox_title_width
 					maxHeight = 40
 					format = left
@@ -1434,7 +1456,7 @@ guiTypes = {
 			}
 
 			buttonType = {
-				position = { x = 0 y = 230 }
+				position = { x = 0 y = 50 }
 				name = "cancel_automation"
 				spriteType = "GFX_standard_button_116_34"
 				buttonFont = "cg_16b"
@@ -1446,7 +1468,7 @@ guiTypes = {
 			}
 
 			buttonType = {
-				position = { x = 130 y = 230 }
+				position = { x = 130 y = 50 }
 				name = "start_automation"
 				spriteType = "GFX_standard_button_116_34"
 				buttonFont = "cg_16b"
@@ -1939,7 +1961,7 @@ guiTypes = {
 		containerWindowType = {
 			name = "build_queue_info"
 			position = { x = 240 y = 155 }
-			size = { width = 259 height = -95 }
+			size = { width = 259 height = 245 }
 
 			background = {
 				name = "build_queue_background"
@@ -2296,6 +2318,4 @@ guiTypes = {
 			spacing = 3
 		}
 	}
-
-
 }
