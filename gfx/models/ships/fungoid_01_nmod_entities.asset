@@ -1,0 +1,223 @@
+
+################# Planet #################
+entity = {
+	name = "fungoid_01_nmod_arkship_planet_01_entity"
+
+
+	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
+	attach = { root = "fungoid_01_colony_ship_entity" }
+
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = 2.0
+	}
+
+	meshsettings = {
+		shader = "PdxMeshTerra"
+	}
+	
+	scale = 1
+}
+
+################# STATIONARY #################
+entity = {
+	name = "fungoid_01_nmod_arkship_stationary_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	# attach = { part1 = fungoid_01_nmod_arkship_1_core_entity } #were leaving it blank
+	locator = { name = "part2"  position = { 17.5 5 17.5 }}
+	locator = { name = "part3"  position = { -17.5 5 -17.5 }}
+	locator = { name = "part4"  position = { -17.5 5 17.5 }}
+	locator = { name = "part5"  position = { 17.5 5 -17.5 }}
+	locator = { name = "part6"  position = { 25 5 0 }}
+	locator = { name = "part7"  position = { -25 5 0 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+
+################# Mobile Starport #################
+entity = {
+	name = "fungoid_01_nmod_arkship_1_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+
+   locator = { name = "part2" position = { 13.5 0 1.5 }}
+   locator = { name = "part3" position = { -13.5 0 1.5 }}
+   locator = { name = "part4" position = { 18.5 0 16.5 }}
+   locator = { name = "part5" position = { -18.5 0 16.5 }}
+   locator = { name = "part6" position = { 13.5 0 -13.5 }}
+   locator = { name = "part7" position = { -13.5 0 -13.5 }}
+
+
+	game_data = {
+		size = 20
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "fungoid_01_nmod_arkship_1_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_colony_ship_entity" }
+	scale = 1.5
+}
+
+################# Mobile Starhold #################
+entity = {
+	name = "fungoid_01_nmod_arkship_2_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = fungoid_01_nmod_arkship_2_core_entity }
+
+   locator = { name = "part2" position = { 18 0 2 }}
+   locator = { name = "part3" position = { -18 0 2 }}
+   locator = { name = "part4" position = { 23 0 22 }}
+   locator = { name = "part5" position = { -23 0 22 }}
+   locator = { name = "part6" position = { 18 0 -18 }}
+   locator = { name = "part7" position = { -18 0 -18 }}
+
+
+	game_data = {
+		size = 25
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "fungoid_01_nmod_arkship_2_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_colony_ship_entity" }
+	scale = 2
+}
+
+################# Mobile Starfortress #################
+entity = {
+	name = "fungoid_01_nmod_arkship_3_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = fungoid_01_nmod_arkship_3_core_entity }
+
+   locator = { name = "part2" position = { 22.5 0 2.5 }}
+   locator = { name = "part3" position = { -22.5 0 2.5 }}
+   locator = { name = "part4" position = { 27.5 0 27.5 }}
+   locator = { name = "part5" position = { -27.5 0 27.5 }}
+   locator = { name = "part6" position = { 22.5 0 -22.5 }}
+   locator = { name = "part7" position = { -22.5 0 -22.5 }}
+
+
+	game_data = {
+		size = 30
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "fungoid_01_nmod_arkship_3_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_colony_ship_entity" }
+	scale = 2.5
+}
+
+################# Mobile Citadel #################
+entity = {
+	name = "fungoid_01_nmod_arkship_4_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = fungoid_01_nmod_arkship_4_core_entity }
+
+   locator = { name = "part2" position = { 27 0 3 }}
+   locator = { name = "part3" position = { -27 0 3 }}
+   locator = { name = "part4" position = { 32 0 33 }}
+   locator = { name = "part5" position = { -32 0 33 }}
+   locator = { name = "part6" position = { 27 0 -27 }}
+   locator = { name = "part7" position = { -27 0 -27 }}
+
+
+	game_data = {
+		size = 35
+		emissive_recolor_crunch = 5.0
+	}
+}
+entity = {
+	name = "fungoid_01_nmod_arkship_4_core_entity"
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_colony_ship_entity" }
+	scale = 3
+}
+
+##############################
+##############################
+###				           ###
+###        MODULES         ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "fungoid_01_nmod_arkship_shipyard_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_construction_ship_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "fungoid_01_nmod_arkship_anchorage_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_corvette_S3_entity" }
+
+	scale = 1
+}
+
+entity = {
+	name = "fungoid_01_nmod_arkship_habitation_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } }
+	attach = { part1 = "fungoid_01_transport_ship_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "fungoid_01_nmod_arkship_vivarium_tank_module_entity"
+
+	locator = { name = "part1" position = { 0 0 -5 } scale = 0.6 }
+	attach = { part1 = "space_whale_section_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "fungoid_01_nmod_arkship_hatchery_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } scale = 0.6 }
+	attach = { part1 = "space_whale_red_section_entity" }
+
+	scale = 0.5
+}
+
+entity = {
+	name = "fungoid_01_nmod_arkship_beastport_module_entity"
+
+	locator = { name = "part1" position = { 0 0 0 } scale = 0.6 }
+	attach = { part1 = "space_amoeba_large_section_bright_entity" }
+
+	scale = 0.5
+}
+
+
+##############################
+##############################
+###				           ###
+###   DEFENSE PLATFORMS    ###
+###				           ###
+##############################
+##############################
+entity = {
+	name = "fungoid_01_nmod_arkship_defense_platform_entity"
+	clone = "fungoid_01_corvette_entity" 
+	scale = 1
+}
+

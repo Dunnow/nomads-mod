@@ -59,7 +59,7 @@ nmod_create_blank_starting_arkship = {
             set_planet_flag = nmod_arkship_starting_planet
             save_event_target_as = nmod_static_arkship_root_planet
         }
-        nmod_create_arkship_planet = yes
+        nmod_create_arkship_planet = { GRAPHICAL_CULTURE = root }
     }
     # Scope to the newly created arkship planet
     event_target:nmod_static_arkship_target = {

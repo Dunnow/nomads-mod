@@ -161,7 +161,7 @@ nmod_arkship_construction_site = {
 		fromfrom.planet = {
 			save_event_target_as = nmod_static_arkship_root_planet
 		}
-		nmod_create_arkship_planet = yes
+		nmod_create_arkship_planet = { GRAPHICAL_CULTURE = from }
 		event_target:nmod_static_arkship_target = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes

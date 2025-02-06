@@ -2,7 +2,7 @@
 nmod_park_planet = {
     solar_system = {
         root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
-        nmod_create_arkship_planet = yes
+        nmod_create_arkship_planet = { GRAPHICAL_CULTURE = prev.owner }
         event_target:nmod_static_arkship_target = {
             # we have to approximate to find the correct ark ship
             nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
@@ -32,6 +32,13 @@ nmod_create_arkship_planet = {
 		    set_planet_flag = colony_event # This is to prevent colony events appearing
             prevent_anomaly = yes
             save_event_target_as = nmod_static_arkship_target
+
+            set_planet_entity = {
+                entity = "nmod_arkship_planet_01_entity"
+                [[GRAPHICAL_CULTURE] 
+                    graphical_culture = $GRAPHICAL_CULTURE$
+                ]
+            }
         }
     }
 }
