@@ -7,7 +7,7 @@ planet_event = {
     is_triggered_only = yes
 
     immediate = {
-        nmod_park_planet = yes
+        nmod_park_arkship_around_planet = { PLANET = this ARKSHIP_FLEET = from}
     }
 }
 
@@ -257,6 +257,21 @@ planet_event = {
 		add_building = building_nmod_arkship_capital
 		set_planet_flag = colony_event # This is to prevent colony events appearing
     }
+}
+
+# Check if event_target:nmod_arkship_fleet_of_@this is set, if not call nmod_create_arkship_starbase on this
+planet_event = {
+	id = nmod_backend.21
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
+	}
+
+	immediate = {
+		nmod_create_arkship_starbase = yes
+	}
 }
 
 # Save buildings on planet when packup happens.

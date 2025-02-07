@@ -28,6 +28,7 @@ on_game_start = {
 on_colonized = {
 	events = {
 		nmod_backend.20 # Misc planet cleanup for parked arkships. Could be refactored?
+		nmod_backend.21 # Add arkship starbase to NEW colonies
 	}
 }
 

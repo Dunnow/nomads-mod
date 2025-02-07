@@ -35,9 +35,9 @@ country_event = {
             add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
 
-            # change planet entities
+            # change planet entity and spawn arkship starbase
             set_planet_entity = {
-                entity = "nmod_arkship_planet_01_entity"
+                entity = "nmod_arkship_1_core_entity"
                 graphical_culture = root
             }
         }
@@ -68,6 +68,10 @@ country_event = {
 
             add_deposit = nmod_spacefarers_workshops
             nmod_init_ship_districts = yes
+        }
+
+        capital_scope = {
+            nmod_create_arkship_starbase = yes
         }
     }
 }

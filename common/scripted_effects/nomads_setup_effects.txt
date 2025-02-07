@@ -49,6 +49,7 @@ nmod_set_pops_to_10 = {
 # Creates and colonises an unspecialised arkship in the country's capital system.]
 # Country scope
 nmod_create_blank_starting_arkship = {
+    save_event_target_as = nmod_blank_arkship_owner
     capital_star.solar_system = {
         random_system_planet = {
             limit = {
@@ -58,11 +59,11 @@ nmod_create_blank_starting_arkship = {
             }
             set_planet_flag = nmod_arkship_starting_planet
             save_event_target_as = nmod_static_arkship_root_planet
+            nmod_create_arkship_planet = { LOCATION = this GRAPHICAL_CULTURE = root }
         }
-        nmod_create_arkship_planet = { GRAPHICAL_CULTURE = root }
     }
     # Scope to the newly created arkship planet
-    event_target:nmod_static_arkship_target = {
+    event_target:nmod_last_created_arkship = {
         create_colony = {
             owner = root # Country scope
             species = root.owner_main_species
@@ -74,6 +75,7 @@ nmod_create_blank_starting_arkship = {
     event_target:nmod_static_arkship_target = {
         set_name = random
         nmod_arkship_constructs_init = yes
+        
     }
 }
 

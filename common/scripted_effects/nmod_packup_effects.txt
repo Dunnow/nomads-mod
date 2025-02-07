@@ -1,7 +1,31 @@
 # Planet scope
 nmod_packup_planet = {
     save_event_target_as = nmod_arkship_source
-    nmod_create_arkship = yes
+
+    # todo: check if arkship ship entity exists, if not fail.
+    # custom trigger on decision, and checked again here.
+    if = { limit = { NOT = { exists = event_target:nmod_arkship_fleet_of_@this } }
+        log_error = "Trying to pack up arkship planet with no matching fleet"
+        break = yes
+    }
+
+    # set of on_actions:
+    # - on_pre_packup, used for non-destructive packup process
+    # - on_packup, used for removing 
+
+    # on_pre_packup_planet  - for saving data to ship
+    # on_packup_planet - destructive processes applied while packing up ship
+    
+    # on_post_packup_planet - for resolving anything after packup
+
+    event_target:nmod_arkship_fleet_of_@this = {
+        nmod_temp_change_arkship_starbase_to_ship = yes
+        save_event_target_as = nmod_arkship_target
+    }
+    clear_global_event_target = nmod_arkship_fleet_of_@this
+    
+
+
     fire_on_action = {
         on_action = nmod_on_action_misc_packup_effects
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
@@ -22,32 +46,33 @@ nmod_packup_planet = {
     remove_planet = yes
 }
 
-nmod_create_arkship = {
-    owner = {
-        save_event_target_as = nmod_arkship_owner
-        create_fleet = {
-            name = event_target:nmod_arkship_source
-			settings = {
-				can_upgrade = no
-				can_change_composition = no
-				can_change_leader = yes
-				uses_naval_capacity = no
-				spawn_debris = no
-			}
-            effect = {
-                set_owner = prev
-                set_location = event_target:nmod_arkship_source
-                create_ship = {
-                    name = event_target:nmod_arkship_source
-                    random_existing_design = nmod_arkship
-                    prefix = no
-                }
-                set_fleet_flag = nmod_arkship
-                save_event_target_as = nmod_arkship_target
-            }
-        }
-    }
-}
+# no longer creating arkship on embark, it should always be present.
+# nmod_create_arkship = {
+#     owner = {
+#         save_event_target_as = nmod_arkship_owner
+#         create_fleet = {
+#             name = event_target:nmod_arkship_source
+#         	settings = {
+#         		can_upgrade = no
+#         		can_change_composition = no
+#         		can_change_leader = yes
+#         		uses_naval_capacity = no
+#         		spawn_debris = no
+#         	}
+#             effect = {
+#                 set_owner = prev
+#                 set_location = event_target:nmod_arkship_source
+#                 create_ship = {
+#                     name = event_target:nmod_arkship_source
+#                     random_existing_design = nmod_arkship
+#                     prefix = no
+#                 }
+#                 set_fleet_flag = nmod_arkship
+#                 save_event_target_as = nmod_arkship_target
+#             }
+#         }
+#     }
+# }
 
 nmod_save_population = {
     # This does have a potential race condition if two planets are being saved at the same time, but that's really only

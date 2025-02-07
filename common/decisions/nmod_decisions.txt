@@ -29,6 +29,13 @@ decision_nmod_embark_ship = {
 		has_planet_flag = nomad_mod_arkship
 	}
 
+	allow = {
+		custom_tooltip = {
+			fail_text = "requires_interstellar_infrastructure"
+			exists = event_target:nmod_arkship_fleet_of_@this
+		}
+	}
+
 	effect = {
 		hidden_effect = {
 			nmod_packup_planet = yes
@@ -61,6 +68,37 @@ decision_nmod_embark_ship = {
 	#		}
 	#	}
 	#}
+}
+
+decision_nmod_rebuild_starbase = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 0
+
+	resources = {
+		category = decisions
+		cost = {
+			trigger = {
+				exists = owner
+				owner = {
+					has_ascension_perk = ap_nmod_voidfarers
+				}
+			}
+			alloys = 500
+		}
+	}
+
+	potential = {
+		custom_tooltip = {
+			fail_text = "requires_interstellar_infrastructure"
+			NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
+		}
+	}
+
+	effect = {
+		nmod_create_arkship_starbase = yes
+	}
+
 }
 
 decision_nmod_specialise_arkship = {

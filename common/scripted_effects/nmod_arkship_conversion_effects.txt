@@ -1,14 +1,51 @@
 # scripted effects dedicated to switching arkships to and from starbase and ship variants
 
+#fleet scope
 nmod_temp_change_arkship_ship_to_starbase = {
-	set_location = {
-		target = event_target:nmod_static_arkship_target
-		distance = 0
-		angle = 0
-		direction = in_system
-	}
 	every_owned_ship = {
 		set_ship_design = { random_existing_design = nmod_arkship_starbase_1 }
-		starbase = { set_starbase_size = nmod_arkship_starbase_1 }
+	}
+	starbase = { set_starbase_size = nmod_arkship_starbase_1 }
+}
+
+#fleet scope
+nmod_temp_change_arkship_starbase_to_ship = {
+	every_owned_ship = {
+		set_ship_design = { random_existing_design = nmod_arkship }
+	}
+	starbase = { set_starbase_size = nmod_arkship }
+}
+
+#planet scope
+nmod_create_arkship_starbase = {
+	save_event_target_as = nmod_arkship_planet
+    owner = { save_event_target_as = nmod_arkship_owner }
+	create_fleet = {
+		name = event_target:nmod_arkship_planet
+		settings = {
+			can_change_composition = no
+			can_change_leader = yes #no way to assign leader to arkship starbase fleet
+			uses_naval_capacity = no
+			spawn_debris = no
+			can_disband = yes
+			can_upgrade = yes
+		}
+		effect = {
+			set_owner = event_target:nmod_arkship_owner
+			set_location = {
+				target = event_target:nmod_arkship_planet
+				distance = 0
+				angle = 0
+				direction = in_system
+			}
+			create_ship = {
+				random_existing_design = nmod_arkship_starbase_1
+				prefix = no
+				effect = {
+					set_name = event_target:nmod_arkship_planet
+				}
+			}
+			save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_arkship_planet
+		}
 	}
 }

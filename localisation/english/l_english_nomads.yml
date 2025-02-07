@@ -104,6 +104,7 @@
  # Planet loc
  pc_nmod_arkship: "Arkship"
  pc_nmod_arkship_desc: "An enormous starship capable of hosting vast numbers of people in adequate - albeit cramped - conditions. Sophisticated life support systems and recycling technologies allow the ship's population to go long periods without resupply."
+ pc_nmod_arkship_adj: "Arkship"
 
  # Megastructures
  nmod_arkship_construction_site: "$pc_nmod_arkship$"
@@ -127,9 +128,9 @@
  nmod_mobile_shipyard_fleet_name: "$nmod_mobile_shipyard$"
  nmod_mobile_shipyard_ship_name: "$nmod_mobile_shipyard$"
 
- mod_shipsize_nmod_mobile_shipyard_build_speed_mult: "$nmod_mobile_shipyard$ Build Speed"
- mod_shipsize_nmod_mobile_shipyard_hull_mult: "$nmonmod_mobile_shipyard$ Hull Points"
- mod_shipsize_nmod_mobile_shipyard_hull_add: "$mod_shipsize_nmod_mobile_shipyard_hull_mult$"
+ mod_shipsize_nmod_mobile_shipyard_build_speed_mult: "$mod_shipsize_nmod_mobile_shipyard$ Build Speed"
+ mod_shipsize_nmod_mobile_shipyard_hull_mult: "$nmod_shipsize_nmod_mobile_shipyard$ Hull Points"
+ mod_shipsize_nmod_mobile_shipyard_hull_add: "$nmod_shipsize_nmod_mobile_shipyard_hull_mult$"
  mod_shipsize_nmod_mobile_shipyard_disengage_chance_mult: "$nmod_mobile_shipyard$ Disengage Chance"
 
  nmod_arkship_mid_section: "Liveship"
@@ -302,3 +303,47 @@
  job_nmod_recycler_desc: "In the confined spaces of an interstellar vessel, waste management is an essential part of daily life."
  mod_job_nmod_recycler_add: "$job_nmod_recycler$ Jobs"
  job_nmod_recycler_effect_desc: "£job_nmod_recycler£$job_nmod_recycler_plural$ turn §Y£consumer_goods£$consumer_goods$§! into $r_amenities$ and reduce §YPop Upkeep§!"
+
+
+
+ # Traits
+ trait_pc_nmod_arkship_preference: "Arkship Preference"
+ trait_pc_nmod_arkship_preference_desc: "This species has adapted to life aboard arkships."
+
+ # Components
+ arkship_component: "Arkship Component"
+ nmod_arkship_component: "Arkship Component"
+
+ # Starbases
+ nmod_arkship_starbase_1: "Arkship Interstellar Infrastructure"
+ nmod_arkship_starbase_1_plural: "Arkship Interstellar Infrastructure"
+
+ # Descriptions
+ nmod_upgrade_ark_via_planet_fail: "Failed to upgrade arkship via planet."
+
+ # Incomes
+ nmod_arkship_advanced_logic_income: "Arkship Advanced Logic Income"
+ nmod_arkship_alloys_income: "Arkship Alloys Income"
+ nmod_arkship_astral_threads_income: "Arkship Astral Threads Income"
+ nmod_arkship_consumer_goods_income: "Arkship Consumer Goods Income"
+ nmod_arkship_energy_income: "Arkship Energy Income"
+ nmod_arkship_engineering_research_income: "Arkship Engineering Research Income"
+ nmod_arkship_exotic_gases_income: "Arkship Exotic Gases Income"
+ nmod_arkship_food_income: "Arkship Food Income"
+ nmod_arkship_influence_income: "Arkship Influence Income"
+ nmod_arkship_menace_income: "Arkship Menace Income"
+ nmod_arkship_minerals_income: "Arkship Minerals Income"
+ nmod_arkship_minor_artifacts_income: "Arkship Minor Artifacts Income"
+ nmod_arkship_nanites_income: "Arkship Nanites Income"
+ nmod_arkship_physics_research_income: "Arkship Physics Research Income"
+ nmod_arkship_rare_crystals_income: "Arkship Rare Crystals Income"
+ nmod_arkship_society_research_income: "Arkship Society Research Income"
+ nmod_arkship_sr_dark_matter_income: "Arkship Dark Matter Income"
+ nmod_arkship_sr_living_metal_income: "Arkship Living Metal Income"
+ nmod_arkship_sr_zro_income: "Arkship Zro Income"
+ nmod_arkship_unity_income: "Arkship Unity Income"
+ nmod_arkship_volatile_motes_income: "Arkship Volatile Motes Income"
+
+
+
+

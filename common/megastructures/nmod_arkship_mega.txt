@@ -158,11 +158,8 @@ nmod_arkship_construction_site = {
 	}
 
 	on_build_complete = {
-		fromfrom.planet = {
-			save_event_target_as = nmod_static_arkship_root_planet
-		}
-		nmod_create_arkship_planet = { GRAPHICAL_CULTURE = from }
-		event_target:nmod_static_arkship_target = {
+		nmod_create_arkship_planet = { LOCATION = fromfrom.planet GRAPHICAL_CULTURE = from }
+		event_target:nmod_last_created_arkship = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes
 			# This is to cope with the fact the ai barely colonises these properly
@@ -181,7 +178,6 @@ nmod_arkship_construction_site = {
 				}
 			}
 		}
-
 		remove_megastructure = fromfrom
         #TODO: Have a proper notification here too
 		#from = { country_event = { id = megastructures.10 } }

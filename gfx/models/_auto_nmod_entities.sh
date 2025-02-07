@@ -28,6 +28,25 @@ declare -A CULTURE_WIDTHS=(
     ["toxoid_01"]=13
 )
 
+# Define specific EMISSIVE values for certain cultures
+declare -A EMISSIVE_VALUES=(
+    ["mammalian_01"]=""
+    ["humanoid_01"]=""
+    ["aquatic_01"]="5.0"
+    ["arthropoid_01"]="4.5"
+    ["avian_01"]="4.0"
+    ["cybernetics_01"]="0.0"
+    ["fungoid_01"]="5.0"
+    ["lithoid_01"]="2.0"
+    ["molluscoid_01"]="5.0"
+    ["necroid_01"]="2.0"
+    ["nemesis_01"]="5.0"
+    ["plantoid_01"]="10.0"
+    ["reptilian_01"]="2.0"
+    ["synthetics_01"]="3.0"
+    ["toxoid_01"]="5.0"
+)
+
 # Define specific WIDTH_OFFSETS values for certain cultures
 declare -A WIDTH_OFFSETS=(
     ["mammalian_01"]="5,5,5"
@@ -137,13 +156,21 @@ for culture in "${!CULTURE_WIDTHS[@]}"; do
     else
         widthoffset="0,0,0"
     fi
+
+    # Determine the EMISSIVE value
+    if [[ -n "${EMISSIVE_VALUES[$culture]}" ]]; then
+        emissive="emissive_recolor_crunch = \"${EMISSIVE_VALUES[$culture]}\""
+    else
+        emissive=""
+    fi
     
     # Create a new file replacing CULTURE and ARKENTITY
     new_ship_file="$ship_output_dir/${culture}_nmod_entities.asset"
-    awk -v culture="$culture" -v width="$width" -v ark_entity="$ark_entity" -v scale="$scale" -v widthoffset="$widthoffset" -v ZOFFSET="$ZOFFSET" -v YOFFSET="$YOFFSET" \
+    awk -v culture="$culture" -v width="$width" -v ark_entity="$ark_entity" -v scale="$scale" -v widthoffset="$widthoffset" -v ZOFFSET="$ZOFFSET" -v YOFFSET="$YOFFSET" -v emissive="$emissive" \
     '{ 
         gsub(/CULTURE/, culture); 
         gsub(/ARKENTITY/, ark_entity); 
+        gsub(/EMISSIVE/, emissive);
         # gsub(/ZOFFSET/, ZOFFSET);
         # gsub(/YOFFSET/, YOFFSET);
 

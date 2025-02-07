@@ -1,46 +1,55 @@
-# Planet scope. First Step
-nmod_park_planet = {
-    solar_system = {
-        root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
-        nmod_create_arkship_planet = { GRAPHICAL_CULTURE = prev.owner }
-        event_target:nmod_static_arkship_target = {
-            # we have to approximate to find the correct ark ship
-            nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
-            event_target:nmod_static_arkship_source  = {
-                nmod_unpack_planet = yes
-            }
+#any scope, must supply PLANET and ARKSHIP scopes however
+nmod_park_arkship_around_planet = {
+    #TODO make and call custom parking on_actions
+
+
+    # Order? On_moor -> already calls this
+    # On_create arkship planet?
+    # On_create_arkship_colony?
+    nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner }
+    $ARKSHIP_FLEET$ = { 
+        save_event_target_as = nmod_static_arkship_source #TODO, get rid of all uses, pass via on_actions and last_created
+        save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_last_created_arkship
+        nmod_temp_change_arkship_ship_to_starbase = yes
+        nmod_unpack_planet = yes
+        set_location = {
+            target = $PLANET$
+            distance = 0
+            angle = 0
+            direction = in_system
         }
-        # Seize control of an outpost if it was inhabited, otherwise make one.
+    }
+    $PLANET$.solar_system = {
         nmod_take_control_of_system = yes
     }
 }
 
-# Needs to have the root planet saved as nmod_static_arkship_root_planet.
-# Solar System Scope
+#any scope, must supply TARGET planetscope
 nmod_create_arkship_planet = {
-    spawn_planet = {
-        class = pc_nmod_arkship # pc_habitat
-        location = event_target:nmod_static_arkship_root_planet
-
-        orbit_location = yes
-        orbit_angle_offset = 225
-        orbit_distance_offset = 9.899
-
-        size = 12
-        init_effect = {
-            set_planet_flag = nomad_mod_arkship
-		    set_planet_flag = colony_event # This is to prevent colony events appearing
-            prevent_anomaly = yes
-            save_event_target_as = nmod_static_arkship_target
-
-            set_planet_entity = {
-                entity = "nmod_arkship_planet_01_entity"
-                [[GRAPHICAL_CULTURE] 
-                    graphical_culture = $GRAPHICAL_CULTURE$
-                ]
+    $LOCATION$ = { solar_system = {
+        spawn_planet = {
+            class = pc_nmod_arkship # pc_habitat
+            location = prev
+    
+            orbit_location = yes
+            orbit_angle_offset = 225
+            orbit_distance_offset = 9.899
+    
+            size = 12
+            init_effect = {
+                set_planet_flag = nomad_mod_arkship
+                set_planet_flag = colony_event # This is to prevent colony events appearing
+                prevent_anomaly = yes
+                save_event_target_as = nmod_static_arkship_target
+                save_global_event_target_as = nmod_last_created_arkship
+    
+                set_planet_entity = {
+                    entity = "nmod_arkship_1_core_entity" #todo, scale on tier
+                    graphical_culture = $GRAPHICAL_CULTURE|mammalian_01$
+                }
             }
         }
-    }
+    }}
 }
 
 # Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
@@ -135,14 +144,6 @@ nmod_unpack_planet = {
     #     target = event_target:nmod_static_arkship_source
     #     kill_leader = no
     # }
-
-
-    # RYN MOVE THIS TO A DEDICATED STARSHIP INTERACTIONS SCRIPTED EFFECT FILE 
-    # OR SO HELP ME GOD, I ERADICATE YOUR 
-
-    event_target:nmod_static_arkship_source = {
-        nmod_temp_change_arkship_ship_to_starbase = yes
-    }
 }
 
 nmod_decode_species_variables = {

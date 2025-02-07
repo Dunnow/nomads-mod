@@ -1,23 +1,23 @@
 
 ################# Planet #################
-entity = {
-	name = "arthropoid_01_nmod_arkship_planet_01_entity"
+# entity = {
+# 	name = "arthropoid_01_nmod_arkship_planet_01_entity"
 
 
-	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
-	attach = { root = "arthropoid_01_colony_ship_entity" }
+# 	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
+# 	attach = { root = "arthropoid_01_colony_ship_entity" }
 
-	game_data = {
-		shader_type = ship
-		emissive_recolor_crunch = 2.0
-	}
+# 	game_data = {
+# 		shader_type = ship
+# 		emissive_recolor_crunch = 2.0
+# 	}
 
-	meshsettings = {
-		shader = "PdxMeshTerra"
-	}
+# 	meshsettings = {
+# 		shader = "PdxMeshTerra"
+# 	}
 	
-	scale = 1
-}
+# 	scale = 1
+# }
 
 ################# STATIONARY #################
 entity = {
@@ -35,7 +35,7 @@ entity = {
 
 	game_data = {
 		size = 25
-		emissive_recolor_crunch = 5.0
+		emissive_recolor_crunch = "4.5"
 	}
 }
 
@@ -55,7 +55,7 @@ entity = {
 
 	game_data = {
 		size = 20
-		emissive_recolor_crunch = 5.0
+		emissive_recolor_crunch = "4.5"
 	}
 }
 entity = {
@@ -63,6 +63,10 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = "arthropoid_01_colony_ship_entity" }
 	scale = 1.5
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = "4.5"
+	}
 }
 
 ################# Mobile Starhold #################
@@ -82,7 +86,7 @@ entity = {
 
 	game_data = {
 		size = 25
-		emissive_recolor_crunch = 5.0
+		emissive_recolor_crunch = "4.5"
 	}
 }
 entity = {
@@ -90,6 +94,10 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = "arthropoid_01_colony_ship_entity" }
 	scale = 2
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = "4.5"
+	}
 }
 
 ################# Mobile Starfortress #################
@@ -109,7 +117,7 @@ entity = {
 
 	game_data = {
 		size = 30
-		emissive_recolor_crunch = 5.0
+		emissive_recolor_crunch = "4.5"
 	}
 }
 entity = {
@@ -117,6 +125,10 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = "arthropoid_01_colony_ship_entity" }
 	scale = 2.5
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = "4.5"
+	}
 }
 
 ################# Mobile Citadel #################
@@ -136,7 +148,7 @@ entity = {
 
 	game_data = {
 		size = 35
-		emissive_recolor_crunch = 5.0
+		emissive_recolor_crunch = "4.5"
 	}
 }
 entity = {
@@ -144,6 +156,10 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = "arthropoid_01_colony_ship_entity" }
 	scale = 3
+	game_data = {
+		shader_type = ship
+		emissive_recolor_crunch = "4.5"
+	}
 }
 
 ##############################
