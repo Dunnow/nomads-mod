@@ -542,7 +542,7 @@ fleet_event = {
 
 	immediate = {
 		# set_fleet_flag = "nmod_ignore_resource_incomes"
-		nmod_clear_all_resource_income_variables = yes
+		nmod_clear_display_values = yes
 		owner = {
 			nmod_refresh_all_resource_income_modifiers = yes
 		}

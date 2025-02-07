@@ -4,3 +4,39 @@ starbase_level_nmod_mobile_shipyard = {
 	show_in_outliner = no
 	collects_trade = no
 }
+
+starbase_level_nmod_arkship_ship_1 = {
+	ship_size = nmod_arkship
+	# next_level = starbase_level_nmod_arkship_ship_2
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 1
+	ai_weight = { weight = 1 }
+	downgrade_potential = {
+		always = no
+	}
+	upgrade_possible = {
+		always = no
+	}
+}
+
+starbase_level_nmod_arkship_starbase_1 = {
+	ship_size = nmod_arkship_starbase_1
+	# next_level = starbase_level_nmod_arkship_starbase_2
+	portrait = "GFX_megastructure_habitat_background"
+	potential_home_base = yes
+	show_in_outliner = yes
+	collects_trade = yes
+	level_weight = 1
+	ai_weight = { weight = 1 }
+	downgrade_potential = {
+		always = no
+	}
+	upgrade_possible = {
+		custom_tooltip = {
+			text = nmod_upgrade_ark_via_planet_fail
+			always = no
+		}
+	}
+}

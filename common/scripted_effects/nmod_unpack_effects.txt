@@ -128,13 +128,21 @@ nmod_unpack_planet = {
         }
     }
 
-    # TEMPT - not deleting fleet,
+    # TEMP - not deleting fleet,
     # TODO: STARBASE CONVERSION
 
     # delete_fleet  = {
     #     target = event_target:nmod_static_arkship_source
     #     kill_leader = no
     # }
+
+
+    # RYN MOVE THIS TO A DEDICATED STARSHIP INTERACTIONS SCRIPTED EFFECT FILE 
+    # OR SO HELP ME GOD, I ERADICATE YOUR 
+
+    event_target:nmod_static_arkship_source = {
+        nmod_temp_change_arkship_ship_to_starbase = yes
+    }
 }
 
 nmod_decode_species_variables = {

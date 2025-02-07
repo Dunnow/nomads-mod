@@ -1,0 +1,14 @@
+# scripted effects dedicated to switching arkships to and from starbase and ship variants
+
+nmod_temp_change_arkship_ship_to_starbase = {
+	set_location = {
+		target = event_target:nmod_static_arkship_target
+		distance = 0
+		angle = 0
+		direction = in_system
+	}
+	every_owned_ship = {
+		set_ship_design = { random_existing_design = nmod_arkship_starbase_1 }
+		starbase = { set_starbase_size = nmod_arkship_starbase_1 }
+	}
+}

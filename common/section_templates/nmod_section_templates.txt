@@ -9,6 +9,16 @@ ship_section_template = {
 	large_utility_slots = 5
 }
 ship_section_template = {
+	key = "nmod_arkship_station_1_mid_section"
+	ship_size = nmod_arkship_starbase_1
+	fits_on_slot = mid
+	entity = "empty_section_entity"
+	icon = "GFX_ship_part_core_mid"
+	
+	large_utility_slots = 5
+}
+
+ship_section_template = {
 	key = "nmod_mobile_shipyard_mid_section"
 	ship_size = nmod_mobile_shipyard
 	fits_on_slot = mid

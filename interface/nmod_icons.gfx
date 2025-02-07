@@ -19,6 +19,13 @@ spriteTypes = {
 	}
 
 	spriteType = {
+		name = "GFX_text_ship_size_nmod_arkship"
+		#texturefile = "gfx/interface/icons/text_icons/icon_text_nmod_arkship.dds" #TODO - check if custom text icon needed
+		sprite_sheet_sprite_type = "GFX_nmod_ship_sizes"
+		default_frame = 1
+	}
+
+	spriteType = {
 		name = "GFX_ship_size_nmod_arkship"
 		sprite_sheet_sprite_type = "GFX_nmod_ship_sizes"
 		default_frame = 1
