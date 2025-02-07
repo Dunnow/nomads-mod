@@ -78,6 +78,7 @@ nmod_arkship = {
 	required_component_set = "sensor_components"
 	required_component_set = "ftl_components"
 	required_component_set = "thruster_components"
+	required_component_set = "arkship_component"
 	# required_component_set = "combat_computers" #TODO
 	# required_component_set = "ship_aura_components" #TODO
 

@@ -1,0 +1,9 @@
+
+component_set = {
+	key = "arkship_component"
+
+	required_component_set = yes
+	is_core_component_set = yes
+	icon = "GFX_orbitalring_module_habitation"
+	icon_frame = 1
+}
