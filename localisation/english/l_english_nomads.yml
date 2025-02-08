@@ -116,12 +116,29 @@
  nmod_mobile_shipyard_construction_site_MEGASTRUCTURE_DETAILS: "A §Y$nmod_mobile_shipyard$§! is a mobile construction platform capable of producing a single vessel at a time."
 
  # Ship loc
- nmod_arkship: "$pc_nmod_arkship$"
- nmod_arkship_plural: "$pc_nmod_arkship$s"
- mod_shipsize_nmod_arkship_build_speed_mult: "$nmod_arkship$ Build Speed"
- mod_shipsize_nmod_arkship_hull_mult: "$nmod_arkship$ Hull Points"
- mod_shipsize_nmod_arkship_hull_add: "$mod_shipsize_nmod_arkship_hull_mult$"
- mod_shipsize_nmod_arkship_disengage_chance_mult: "$nmod_arkship$ Disengage Chance"
+ nmod_arkship_starbase_1: "Minor Arkship Interstellar Infrastructure"
+ nmod_arkship_starbase_1_plural: "Minor Arkship Interstellar Infrastructures"
+ nmod_arkship_starbase_2: "Arkship Interstellar Infrastructure"
+ nmod_arkship_starbase_2_plural: "Arkship Interstellar Infrastructures"
+ nmod_arkship_starbase_3: "Major Arkship Interstellar Infrastructure"
+ nmod_arkship_starbase_3_plural: "Major Arkship Interstellar Infrastructures"
+ nmod_arkship_starbase_4: "Craftworld Interstellar Infrastructure"
+ nmod_arkship_starbase_4_plural: "Craftworld Interstellar Infrastructures"
+ nmod_arkship_ship_1: "Arkship 1"
+ nmod_arkship_ship_1_plural: "Arkship 1s"
+ nmod_arkship_ship_2: "Arkship 2"
+ nmod_arkship_ship_2_plural: "Arkship 2s"
+ nmod_arkship_ship_3: "Arkship 3"
+ nmod_arkship_ship_3_plural: "Arkship 3s"
+ nmod_arkship_ship_4: "Craftworld"
+ nmod_arkship_ship_4_plural: "Craftworlds"
+
+#  nmod_arkship: "$pc_nmod_arkship$"
+#  nmod_arkship_plural: "$pc_nmod_arkship$s"
+#  mod_shipsize_nmod_arkship_build_speed_mult: "$nmod_arkship$ Build Speed"
+#  mod_shipsize_nmod_arkship_hull_mult: "$nmod_arkship$ Hull Points"
+#  mod_shipsize_nmod_arkship_hull_add: "$mod_shipsize_nmod_arkship_hull_mult$"
+#  mod_shipsize_nmod_arkship_disengage_chance_mult: "$nmod_arkship$ Disengage Chance"
 
  nmod_mobile_shipyard: "Mobile Shipyard"
  nmod_mobile_shipyard_plural: "$nmod_mobile_shipyard$s"
@@ -133,8 +150,6 @@
  mod_shipsize_nmod_mobile_shipyard_hull_add: "$nmod_shipsize_nmod_mobile_shipyard_hull_mult$"
  mod_shipsize_nmod_mobile_shipyard_disengage_chance_mult: "$nmod_mobile_shipyard$ Disengage Chance"
 
- nmod_arkship_mid_section: "Liveship"
- nmod_mobile_shipyard_mid_section: "Fabricator"
 
  # Trait Loc
  trait_nmod_nomad_living: "Nomadic Origins"
@@ -216,18 +231,45 @@
  nmod_mobile_shipyard_dark_matter_reactor: "$DARK_MATTER_REACTOR$"
  nmod_mobile_shipyard_dark_matter_reactor_DESC: "$DARK_MATTER_REACTOR_DESC$"
 
- nmod_arkship_fission_reactor: "$FISSION_REACTOR$"
- nmod_arkship_fission_reactor_DESC: "$FISSION_REACTOR_DESC$"
- nmod_arkship_fusion_reactor: "$FUSION_REACTOR$"
- nmod_arkship_fusion_reactor_DESC: "$FUSION_REACTOR_DESC$"
- nmod_arkship_cold_fusion_reactor: "$COLD_FUSION_REACTOR$"
- nmod_arkship_cold_fusion_reactor_DESC: "$COLD_FUSION_REACTOR_DESC$"
- nmod_arkship_antimatter_reactor: "$ANTIMATTER_REACTOR$"
- nmod_arkship_antimatter_reactor_DESC: "$ANTIMATTER_REACTOR_DESC$"
- nmod_arkship_zero_point_reactor: "$ZERO_POINT_REACTOR$ "
- nmod_arkship_zero_point_reactor_DESC: "$ZERO_POINT_REACTOR_DESC$"
- nmod_arkship_dark_matter_reactor: "$DARK_MATTER_REACTOR$"
- nmod_arkship_dark_matter_reactor_DESC: "$DARK_MATTER_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_FISSION_REACTOR: "$FISSION_REACTOR$"
+ NMOD_ARKSHIP_2_FISSION_REACTOR_DESC: "$FISSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_FUSION_REACTOR: "$FUSION_REACTOR$"
+ NMOD_ARKSHIP_2_FUSION_REACTOR_DESC: "$FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_COLD_FUSION_REACTOR: "$COLD_FUSION_REACTOR$"
+ NMOD_ARKSHIP_2_COLD_FUSION_REACTOR_DESC: "$COLD_FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_ANTIMATTER_REACTOR: "$ANTIMATTER_REACTOR$"
+ NMOD_ARKSHIP_2_ANTIMATTER_REACTOR_DESC: "$ANTIMATTER_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_ZERO_POINT_REACTOR: "$ZERO_POINT_REACTOR$ "
+ NMOD_ARKSHIP_2_ZERO_POINT_REACTOR_DESC: "$ZERO_POINT_REACTOR_DESC$"
+ NMOD_ARKSHIP_2_DARK_MATTER_REACTOR: "$DARK_MATTER_REACTOR$"
+ NMOD_ARKSHIP_2_DARK_MATTER_REACTOR_DESC: "$DARK_MATTER_REACTOR_DESC$"
+
+ NMOD_ARKSHIP_3_FISSION_REACTOR: "$FISSION_REACTOR$"
+ NMOD_ARKSHIP_3_FISSION_REACTOR_DESC: "$FISSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_3_FUSION_REACTOR: "$FUSION_REACTOR$"
+ NMOD_ARKSHIP_3_FUSION_REACTOR_DESC: "$FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_3_COLD_FUSION_REACTOR: "$COLD_FUSION_REACTOR$"
+ NMOD_ARKSHIP_3_COLD_FUSION_REACTOR_DESC: "$COLD_FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_3_ANTIMATTER_REACTOR: "$ANTIMATTER_REACTOR$"
+ NMOD_ARKSHIP_3_ANTIMATTER_REACTOR_DESC: "$ANTIMATTER_REACTOR_DESC$"
+ NMOD_ARKSHIP_3_ZERO_POINT_REACTOR: "$ZERO_POINT_REACTOR$ "
+ NMOD_ARKSHIP_3_ZERO_POINT_REACTOR_DESC: "$ZERO_POINT_REACTOR_DESC$"
+ NMOD_ARKSHIP_3_DARK_MATTER_REACTOR: "$DARK_MATTER_REACTOR$"
+ NMOD_ARKSHIP_3_DARK_MATTER_REACTOR_DESC: "$DARK_MATTER_REACTOR_DESC$"
+
+ NMOD_ARKSHIP_4_FISSION_REACTOR: "$FISSION_REACTOR$"
+ NMOD_ARKSHIP_4_FISSION_REACTOR_DESC: "$FISSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_4_FUSION_REACTOR: "$FUSION_REACTOR$"
+ NMOD_ARKSHIP_4_FUSION_REACTOR_DESC: "$FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_4_COLD_FUSION_REACTOR: "$COLD_FUSION_REACTOR$"
+ NMOD_ARKSHIP_4_COLD_FUSION_REACTOR_DESC: "$COLD_FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_4_ANTIMATTER_REACTOR: "$ANTIMATTER_REACTOR$"
+ NMOD_ARKSHIP_4_ANTIMATTER_REACTOR_DESC: "$ANTIMATTER_REACTOR_DESC$"
+ NMOD_ARKSHIP_4_ZERO_POINT_REACTOR: "$ZERO_POINT_REACTOR$ "
+ NMOD_ARKSHIP_4_ZERO_POINT_REACTOR_DESC: "$ZERO_POINT_REACTOR_DESC$"
+ NMOD_ARKSHIP_4_DARK_MATTER_REACTOR: "$DARK_MATTER_REACTOR$"
+ NMOD_ARKSHIP_4_DARK_MATTER_REACTOR_DESC: "$DARK_MATTER_REACTOR_DESC$"
+
 
  nmod_arkship_thruster_1: "$SHIP_THRUSTER_1$"
  nmod_arkship_thruster_1_DESC: "$SHIP_THRUSTER_1_DESC$"
@@ -239,6 +281,11 @@
  nmod_arkship_thruster_4_DESC: "$SHIP_THRUSTER_4_DESC$"
  nmod_arkship_thruster_5: "$SHIP_THRUSTER_5$"
  nmod_arkship_thruster_5_DESC: "$SHIP_THRUSTER_5_DESC$"
+
+ nmod_arkship_mid_section: "Liveship"
+ nmod_mobile_shipyard_mid_section: "Fabricator"
+
+
 
  # Civics Loc
  civic_nmod_adept_engineers: "Adept Engineers"
@@ -310,13 +357,10 @@
  trait_pc_nmod_arkship_preference: "Arkship Preference"
  trait_pc_nmod_arkship_preference_desc: "This species has adapted to life aboard arkships."
 
- # Components
+ # Special Components
  arkship_component: "Arkship Component"
  nmod_arkship_component: "Arkship Component"
 
- # Starbases
- nmod_arkship_starbase_1: "Arkship Interstellar Infrastructure"
- nmod_arkship_starbase_1_plural: "Arkship Interstellar Infrastructure"
 
  # Descriptions
  nmod_upgrade_ark_via_planet_fail: "Failed to upgrade arkship via planet."
@@ -345,5 +389,6 @@
  nmod_arkship_volatile_motes_income: "Arkship Volatile Motes Income"
 
 
+ # Custom triggers
 
-
+ requires_interstellar_infrastructure: "Requires assembled and operational Interstellar Infrastructure"

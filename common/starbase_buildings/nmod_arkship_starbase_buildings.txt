@@ -1,0 +1,29 @@
+arkship_docks = {
+	icon = "GFX_orbitalring_maintenance_hub"
+	construction_days = 0
+
+	replaceable = {
+		always = no
+	}
+
+	potential = {
+		nmod_starbase_is_arkship = yes
+	}
+
+	station_modifier = {
+		# starbase_module_capacity_add = -1
+		# starbase_building_capacity_add = -1
+	}
+
+	possible = {
+		exists = owner
+	}
+
+	resources = {
+		category = starbase_buildings
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}

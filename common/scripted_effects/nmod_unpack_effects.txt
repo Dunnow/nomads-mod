@@ -6,11 +6,48 @@ nmod_park_arkship_around_planet = {
     # Order? On_moor -> already calls this
     # On_create arkship planet?
     # On_create_arkship_colony?
-    nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner }
+    
+    if = {
+        limit = {
+            check_variable = {
+                which = $ARKSHIP_FLEET$.nmod_arkship_tier
+                value = 1
+            }
+        }
+        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 1 SIZE = 8 }
+    }
+    else_if = {
+        limit = {
+            check_variable = {
+                which = $ARKSHIP_FLEET$.nmod_arkship_tier
+                value = 2
+            }
+        }
+        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 2 SIZE = 12 }
+    }
+    else_if = {
+        limit = {
+            check_variable = {
+                which = $ARKSHIP_FLEET$.nmod_arkship_tier
+                value = 3
+            }
+        }
+        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 3 SIZE = 16 }
+    }
+    else_if = {
+        limit = {
+            check_variable = {
+                which = $ARKSHIP_FLEET$.nmod_arkship_tier
+                value = 4
+            }
+        }
+        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 3 SIZE = 20 }
+    }
+
     $ARKSHIP_FLEET$ = { 
         save_event_target_as = nmod_static_arkship_source #TODO, get rid of all uses, pass via on_actions and last_created
-        save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_last_created_arkship
-        nmod_temp_change_arkship_ship_to_starbase = yes
+        save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_last_created_arkship_planet
+        nmod_change_arkship_state = { STATE = starbase }
         nmod_unpack_planet = yes
         set_location = {
             target = $PLANET$
@@ -35,13 +72,16 @@ nmod_create_arkship_planet = {
             orbit_angle_offset = 225
             orbit_distance_offset = 9.899
     
-            size = 12
+            size = $SIZE|8$
             init_effect = {
                 set_planet_flag = nomad_mod_arkship
                 set_planet_flag = colony_event # This is to prevent colony events appearing
                 prevent_anomaly = yes
-                save_event_target_as = nmod_static_arkship_target
-                save_global_event_target_as = nmod_last_created_arkship
+                save_global_event_target_as = nmod_last_created_arkship_planet
+                set_variable = {
+                    which = arkship_planet_tier
+                    value = $TIER|1$
+                }
     
                 set_planet_entity = {
                     entity = "nmod_arkship_1_core_entity" #todo, scale on tier
@@ -82,6 +122,7 @@ nmod_choose_static_arkship_source = {
 # Fleet scope. Second Step
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
+    owner = { save_event_target_as = nmod_arkship_fleet_owner }
     every_galaxy_species  = {
         limit = { has_species_flag = nmod_pops_aboard_@prev }
         nmod_decode_species_variables = yes
@@ -92,7 +133,7 @@ nmod_unpack_planet = {
             }
 
             # Populate station
-            event_target:nmod_static_arkship_target = {
+            event_target:nmod_last_created_arkship_planet = {
                 while = {
                     count = event_target:nmod_species_to_spawn.nmod_species_pop_count
 
@@ -107,9 +148,9 @@ nmod_unpack_planet = {
     }
 
     # Create the colony after we've spawned the pops (for some reason it has to be after)
-    event_target:nmod_static_arkship_target = {
+    event_target:nmod_last_created_arkship_planet= {
         create_colony = {
-            owner = event_target:nmod_static_arkship_source.owner
+            owner = event_target:nmod_arkship_fleet_owner
             species = event_target:nmod_species_to_spawn
             ethos = random
         }
@@ -119,21 +160,19 @@ nmod_unpack_planet = {
         kill_pop = yes
     }
 
-    event_target:nmod_static_arkship_target = {
-        set_name = event_target:nmod_static_arkship_source
+    event_target:nmod_last_created_arkship_planet = {
+        set_name = prev
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_colony_designation = yes
     nmod_load_constructions = yes
     nmod_load_governor = yes
 
-    event_target:nmod_static_arkship_source = {
-        fire_on_action = {
-            on_action = nmod_on_action_misc_unpack_effects
-            scopes = {
-                from = event_target:nmod_static_arkship_source
-                fromfrom = event_target:nmod_static_arkship_target
-            }
+    fire_on_action = {
+        on_action = nmod_on_action_misc_unpack_effects
+        scopes = {
+            from = this
+            fromfrom = event_target:nmod_last_created_arkship_planet
         }
     }
 
@@ -224,31 +263,31 @@ nmod_load_modifiers = {
     event_target:nmod_static_arkship_source = {
         if = { limit = { has_fleet_flag = "nmod_capital_ark"}
             remove_fleet_flag = nmod_capital_ark
-            event_target:nmod_static_arkship_target = { set_capital = yes }
+            event_target:nmod_last_created_arkship_planet = { set_capital = yes }
         }
         if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
             remove_fleet_flag = nmod_research_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_research_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_research_specialty } }
         }
         if = { limit = { has_fleet_flag = "nmod_industry_specialty_flag" }
             remove_fleet_flag = nmod_industry_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_industry_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_industry_specialty } }
         }
         if = { limit = { has_fleet_flag = "nmod_energy_specialty_flag" }
             remove_fleet_flag = nmod_energy_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_energy_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_energy_specialty } }
         }
         if = { limit = { has_fleet_flag = "nmod_mining_specialty_flag" }
             remove_fleet_flag = nmod_mining_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_mining_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_mining_specialty } }
         }
         if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
             remove_fleet_flag = nmod_agriculture_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_agriculture_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_agriculture_specialty } }
         }
         if = { limit = { has_fleet_flag = "nmod_culture_specialty_flag" }
             remove_fleet_flag = nmod_culture_specialty_flag
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_culture_specialty } }
+            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_culture_specialty } }
         }
     }
 }
@@ -261,7 +300,7 @@ nmod_load_constructions = {
     event_target:nmod_static_arkship_source = {
         fire_on_action = {
             on_action = nmod_on_action_load_constructions
-            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_static_arkship_target }
+            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_last_created_arkship_planet }
         }
     }
 }
@@ -311,64 +350,64 @@ nmod_load_colony_designation = {
             trigger = has_fleet_flag
             nmod_ark_default= {
                 remove_fleet_flag = nmod_ark_default
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_default }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_default }
             }
             nmod_ark_trade= {
                 remove_fleet_flag = nmod_ark_trade
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_trade }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_trade }
             }
             nmod_ark_mining= {
                 remove_fleet_flag = nmod_ark_mining
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_mining }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_mining }
             }
             nmod_ark_farming= {
                 remove_fleet_flag = nmod_ark_farming
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_farming }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_farming }
             }
             nmod_ark_energy= {
                 remove_fleet_flag = nmod_ark_energy
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_energy }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_energy }
             }
             nmod_ark_industrial= {
                 remove_fleet_flag = nmod_ark_industrial
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_industrial }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_industrial }
             }
             nmod_ark_foundry= {
                 remove_fleet_flag = nmod_ark_foundry
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_foundry }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_foundry }
             }
             nmod_ark_factory= {
                 remove_fleet_flag = nmod_ark_factory
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_factory }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_factory }
             }
             nmod_ark_bureau= {
                 remove_fleet_flag = nmod_ark_bureau
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_bureau }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_bureau }
             }
             nmod_ark_research= {
                 remove_fleet_flag = nmod_ark_research
-                event_target:nmod_static_arkship_target = { set_colony_type = nmod_ark_research }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_research }
             }
             # Capital Classes
             col_capital = {
                 remove_fleet_flag = col_capital
-                event_target:nmod_static_arkship_target = { set_colony_type = col_capital }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital }
             }
             col_capital_foundry = {
                 remove_fleet_flag = col_capital_foundry
-                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_foundry }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_foundry }
             }
             col_capital_factory = {
                 remove_fleet_flag = col_capital_factory
-                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_factory }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_factory }
             }
             col_capital_trade = {
                 remove_fleet_flag = col_capital_trade
-                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_trade }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_trade }
             }
             col_capital_extraction = {
                 remove_fleet_flag = col_capital_extraction
-                event_target:nmod_static_arkship_target = { set_colony_type = col_capital_extraction }
+                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_extraction }
             }
         }
     }
@@ -382,7 +421,7 @@ nmod_load_governor = {
                 has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
                 is_idle = yes
             }
-            event_target:nmod_static_arkship_target = {
+            event_target:nmod_last_created_arkship_planet = {
                 assign_leader = prev
             }
             remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source

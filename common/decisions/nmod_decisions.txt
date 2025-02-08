@@ -89,13 +89,12 @@ decision_nmod_rebuild_starbase = {
 	}
 
 	potential = {
-		custom_tooltip = {
-			fail_text = "requires_interstellar_infrastructure"
-			NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
-		}
+		# if its got no arkship fleet, it needs a new one
+		NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
 	}
 
 	effect = {
+		#TODO, increase cost reconstruction cost and tier according to arkship tier
 		nmod_create_arkship_starbase = yes
 	}
 
@@ -123,3 +122,135 @@ decision_nmod_specialise_arkship = {
 		}
 	}
 }
+
+
+decision_nmod_upgrade_arkship_1 = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 360
+
+	potential = {
+		has_planet_flag = nomad_mod_arkship
+		exists = event_target:nmod_arkship_fleet_of_@this
+		check_variable = {
+			which = arkship_planet_tier
+			value = 1
+		}
+	}
+
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 500
+		}
+	}
+
+	effect = {
+		set_planet_size = 12
+		set_variable = {
+			which = arkship_planet_tier
+			value = 2
+		}
+		event_target:nmod_arkship_fleet_of_@this = {
+			nmod_change_arkship_tier = { TIER = 2 }
+			hidden_effect = {
+				set_variable = {
+					which = nmod_arkship_tier
+					value = 2
+				}
+			}
+		}
+		set_planet_entity = {
+			entity = "nmod_arkship_2_core_entity"
+			graphical_culture = this.owner
+		}
+	}
+}
+
+decision_nmod_upgrade_arkship_2 = {
+	owned_planets_only = yes
+	icon = "decision_federation_fleet"
+	enactment_time = 540
+
+	potential = {
+		has_planet_flag = nomad_mod_arkship
+		exists = event_target:nmod_arkship_fleet_of_@this
+		check_variable = {
+			which = arkship_planet_tier
+			value = 2
+		}
+	}
+
+	resources = {
+		category = decisions
+		cost = {
+			alloys = 1250
+		}
+	}
+
+	effect = {
+		set_planet_size = 16
+		set_variable = {
+			which = arkship_planet_tier
+			value = 3
+		}
+		event_target:nmod_arkship_fleet_of_@this = {
+			nmod_change_arkship_tier = { TIER = 3 }
+			hidden_effect = {
+				set_variable = {
+					which = nmod_arkship_tier
+					value = 3
+				}
+			}
+		}
+		set_planet_entity = {
+			entity = "nmod_arkship_3_core_entity"
+			graphical_culture = this.owner
+		}
+	}
+} 
+
+# decision_nmod_upgrade_arkship_3 = {
+# 	owned_planets_only = yes
+# 	icon = "decision_federation_fleet"
+# 	enactment_time = 720
+
+# 	potential = {
+# 		has_planet_flag = nomad_mod_arkship
+
+# 		solar_system = {
+# 			any_fleet_in_system = {
+# 				has_fleet_flag = nmod_arkship_of_@root 
+# 				check_variable_arithmetic = {
+# 					which = nmod_arkship_tier
+# 					value = 3
+# 				}
+# 			}
+# 		}
+# 	}
+
+# 	resources = {
+# 		category = decisions
+# 		cost = {
+# 			alloys = 2500
+# 		}
+# 	}
+
+# 	effect = {
+# 		set_planet_size = 20
+# 		solar_system = {
+# 			random_fleet_in_system = {
+# 				limit = {
+# 					has_fleet_flag = nmod_arkship_of_@root 
+# 				}
+# 				change_arkship_type_tier = { TYPE = starbase TIER = 4 }
+# 				hidden_effect = {
+# 					set_variable = {
+# 						which = nmod_arkship_tier
+# 						value = 4
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}
+# }

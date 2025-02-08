@@ -1,0 +1,760 @@
+#############
+#	POWER	#
+#############
+
+@arkship_1_power_1 = 280
+@arkship_1_power_2 = 360
+@arkship_1_power_3 = 480
+@arkship_1_power_4 = 620
+@arkship_1_power_5 = 800
+@arkship_1_power_6 = 1030
+
+@arkship_2_power_1 = 550
+@arkship_2_power_2 = 720
+@arkship_2_power_3 = 950
+@arkship_2_power_4 = 1250
+@arkship_2_power_5 = 1550
+@arkship_2_power_6 = 2000
+
+@arkship_3_power_1 = 1100
+@arkship_3_power_2 = 1450
+@arkship_3_power_3 = 1900
+@arkship_3_power_4 = 2500
+@arkship_3_power_5 = 3200
+@arkship_3_power_6 = 4200
+
+@arkship_4_power_1 = 3850
+@arkship_4_power_2 = 5000
+@arkship_4_power_3 = 6500
+@arkship_4_power_4 = 8460
+@arkship_4_power_5 = 11000
+@arkship_4_power_6 = 14300
+
+#############
+#	COST	#
+#############
+
+@arkship_1_cost_1 = 40
+@arkship_1_cost_2 = 52
+@arkship_1_cost_3 = 68
+@arkship_1_cost_4 = 88
+@arkship_1_cost_5 = 112
+@arkship_1_cost_6 = 148
+
+@arkship_2_cost_1 = 80
+@arkship_2_cost_2 = 104
+@arkship_2_cost_3 = 136
+@arkship_2_cost_4 = 176
+@arkship_2_cost_5 = 224
+@arkship_2_cost_6 = 296
+
+@arkship_3_cost_1 = 160
+@arkship_3_cost_2 = 208
+@arkship_3_cost_3 = 272
+@arkship_3_cost_4 = 352
+@arkship_3_cost_5 = 448
+@arkship_3_cost_6 = 592
+
+@arkship_4_cost_1 = 560
+@arkship_4_cost_2 = 730
+@arkship_4_cost_3 = 950
+@arkship_4_cost_4 = 1230
+@arkship_4_cost_5 = 1600
+@arkship_4_cost_6 = 2080
+
+########################
+# Fission Reactors
+########################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_FISSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_1"
+	icon_frame = 1
+	power = @arkship_1_power_1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_1
+		}
+		upkeep = {
+			energy = 0.40
+			alloys = 0.04
+		}
+	}
+
+	prerequisites = { "tech_fission_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+	upgrades_to = "NMOD_ARKSHIP_1_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_FISSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_1"
+	icon_frame = 1
+	power = @arkship_2_power_1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_1
+		}
+		upkeep = {
+			energy = 0.80
+			alloys = 0.08
+		}
+	}
+
+	prerequisites = { "tech_fission_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+	upgrades_to = "NMOD_ARKSHIP_2_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_FISSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_1"
+	icon_frame = 1
+	power = @arkship_3_power_1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_1
+		}
+		upkeep = {
+			energy = 1.60
+			alloys = 0.16
+		}
+	}
+
+	prerequisites = { "tech_fission_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+	upgrades_to = "NMOD_ARKSHIP_3_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_FISSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_1"
+	icon_frame = 1
+	power = @arkship_4_power_1
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_1
+		}
+		upkeep = {
+			energy = 5.6
+			alloys = 0.56
+		}
+	}
+
+	prerequisites = { "tech_fission_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+	upgrades_to = "NMOD_ARKSHIP_4_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 1
+	}
+}
+
+########################
+# Fusion Reactors
+########################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_2"
+	icon_frame = 1
+	power = @arkship_1_power_2
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_2
+		}
+		upkeep = {
+			energy = 0.52
+			alloys = 0.052
+		}
+	}
+
+	prerequisites = { "tech_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+	upgrades_to = "NMOD_ARKSHIP_1_COLD_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_2"
+	icon_frame = 1
+	power = @arkship_2_power_2
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_2
+		}
+		upkeep = {
+			energy = 1.04
+			alloys = 0.104
+		}
+	}
+
+	prerequisites = { "tech_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+	upgrades_to = "NMOD_ARKSHIP_2_COLD_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_2"
+	icon_frame = 1
+	power = @arkship_3_power_2
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_2
+		}
+		upkeep = {
+			energy = 2.08
+			alloys = 0.208
+		}
+	}
+
+	prerequisites = { "tech_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+	upgrades_to = "NMOD_ARKSHIP_3_COLD_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_2"
+	icon_frame = 1
+	power = @arkship_4_power_2
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_2
+		}
+		upkeep = {
+			energy = 7.28
+			alloys = 0.728
+		}
+	}
+
+	prerequisites = { "tech_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+	upgrades_to = "NMOD_ARKSHIP_4_COLD_FUSION_REACTOR"
+
+	ai_weight = {
+		weight = 2
+	}
+}
+
+########################
+# Cold Fusion Reactors
+########################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_COLD_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_3"
+	icon_frame = 1
+	power = @arkship_1_power_3
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_3
+		}
+		upkeep = {
+			energy = 0.68
+			alloys = 0.068
+		}
+	}
+
+	prerequisites = { "tech_cold_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+	upgrades_to = "NMOD_ARKSHIP_1_ANTIMATTER_REACTOR"
+
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_COLD_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_3"
+	icon_frame = 1
+	power = @arkship_2_power_3
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_3
+		}
+		upkeep = {
+			energy = 1.35
+			alloys = 0.135
+		}
+	}
+
+	prerequisites = { "tech_cold_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+	upgrades_to = "NMOD_ARKSHIP_2_ANTIMATTER_REACTOR"
+
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_COLD_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_3"
+	icon_frame = 1
+	power = @arkship_3_power_3
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_3
+		}
+		upkeep = {
+			energy = 2.70
+			alloys = 0.270
+		}
+	}
+
+	prerequisites = { "tech_cold_fusion_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+	upgrades_to = "NMOD_ARKSHIP_3_ANTIMATTER_REACTOR"
+
+	ai_weight = {
+		weight = 3
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_COLD_FUSION_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_3"
+	icon_frame = 1
+	power = @arkship_4_power_3
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_3
+		}
+		upkeep = {
+			energy = 9.46
+			alloys = 0.946
+		}
+	}
+
+	prerequisites = { "tech_antimatter_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+	upgrades_to = "NMOD_ARKSHIP_4_ANTIMATTER_REACTOR"
+
+	ai_weight = {
+		weight = 3
+	}
+}
+########################
+# Antimatter Reactors
+########################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_ANTIMATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_4"
+	icon_frame = 1
+	power = @arkship_1_power_4
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_4
+		}
+		upkeep = {
+			energy = 0.88
+			alloys = 0.088
+		}
+	}
+
+	prerequisites = { "tech_antimatter_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+	upgrades_to = "NMOD_ARKSHIP_1_ZERO_POINT_REACTOR"
+
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_ANTIMATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_4"
+	icon_frame = 1
+	power = @arkship_2_power_4
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_4
+		}
+		upkeep = {
+			energy = 1.76
+			alloys = 0.176
+		}
+	}
+
+	prerequisites = { "tech_antimatter_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+	upgrades_to = "NMOD_ARKSHIP_2_ZERO_POINT_REACTOR"
+
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_ANTIMATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_4"
+	icon_frame = 1
+	power = @arkship_3_power_4
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_4
+		}
+		upkeep = {
+			energy = 3.51
+			alloys = 0.351
+		}
+	}
+
+	prerequisites = { "tech_antimatter_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+	upgrades_to = "NMOD_ARKSHIP_3_ZERO_POINT_REACTOR"
+
+	ai_weight = {
+		weight = 4
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_ANTIMATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_4"
+	icon_frame = 1
+	power = @arkship_4_power_4
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_4
+		}
+		upkeep = {
+			energy = 12.30
+			alloys = 1.230
+		}
+	}
+
+	prerequisites = { "tech_antimatter_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+	upgrades_to = "NMOD_ARKSHIP_4_ZERO_POINT_REACTOR"
+
+	ai_weight = {
+		weight = 4
+	}
+}
+
+########################
+# Zero-Point Reactors
+########################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_ZERO_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_5"
+	icon_frame = 1
+	power = @arkship_1_power_5
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_5
+		}
+		upkeep = {
+			energy = 1.14
+			alloys = 0.114
+		}
+	}
+
+	prerequisites = { "tech_zero_point_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+	upgrades_to = "NMOD_ARKSHIP_1_DARK_MATTER_REACTOR"
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_ZERO_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_5"
+	icon_frame = 1
+	power = @arkship_2_power_5
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_5
+		}
+		upkeep = {
+			energy = 2.29
+			alloys = 0.229
+		}
+	}
+
+	prerequisites = { "tech_zero_point_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+	upgrades_to = "NMOD_ARKSHIP_2_DARK_MATTER_REACTOR"
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_ZERO_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_5"
+	icon_frame = 1
+	power = @arkship_3_power_5
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_5
+		}
+		upkeep = {
+			energy = 4.56
+			alloys = 0.456
+		}
+	}
+
+	prerequisites = { "tech_zero_point_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+	upgrades_to = "NMOD_ARKSHIP_3_DARK_MATTER_REACTOR"
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_ZERO_POINT_REACTOR"
+	size = small
+	icon = "GFX_ship_part_reactor_5"
+	icon_frame = 1
+	power = @arkship_4_power_5
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_5
+		}
+		upkeep = {
+			energy = 15.99
+			alloys = 1.599
+		}
+	}
+
+	prerequisites = { "tech_zero_point_power" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+	upgrades_to = "NMOD_ARKSHIP_4_DARK_MATTER_REACTOR"
+
+	ai_weight = {
+		weight = 5
+	}
+}
+
+####################
+# Engimatic Reactors
+####################
+utility_component_template = {
+	key = "NMOD_ARKSHIP_1_DARK_MATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_dark_matter_power_core"
+	icon_frame = 1
+	power = @arkship_1_power_6
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_1_cost_6
+			sr_dark_matter = 4
+		}
+		upkeep = {
+			energy = 1.48
+			alloys = 0.148
+		}
+	}
+
+	prerequisites = { "tech_dark_matter_power_core" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_starbase_1 }
+
+	ai_weight = {
+		weight = 6
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_dark_matter }
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_2_DARK_MATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_dark_matter_power_core"
+	icon_frame = 1
+	power = @arkship_2_power_6
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_2_cost_6
+			sr_dark_matter = 8
+		}
+		upkeep = {
+			energy = 2.98
+			alloys = 0.298
+		}
+	}
+
+	prerequisites = { "tech_dark_matter_power_core" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_2 nmod_arkship_starbase_2 }
+
+	ai_weight = {
+		weight = 6
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_dark_matter }
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_3_DARK_MATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_dark_matter_power_core"
+	icon_frame = 1
+	power = @arkship_3_power_6
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_3_cost_6
+			sr_dark_matter = 16
+		}
+		upkeep = {
+			energy = 5.93
+			alloys = 0.593
+		}
+	}
+
+	prerequisites = { "tech_dark_matter_power_core" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_3 nmod_arkship_starbase_3 }
+
+	ai_weight = {
+		weight = 6
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_dark_matter }
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}
+
+utility_component_template = {
+	key = "NMOD_ARKSHIP_4_DARK_MATTER_REACTOR"
+	size = small
+	icon = "GFX_ship_part_dark_matter_power_core"
+	icon_frame = 1
+	power = @arkship_4_power_6
+	resources = {
+		category = ship_components
+		cost = {
+			alloys = @arkship_4_cost_6
+			sr_dark_matter = 32
+		}
+		upkeep = {
+			energy = 20.79
+			alloys = 2.079
+		}
+	}
+
+	prerequisites = { "tech_dark_matter_power_core" }
+	component_set = "power_core"
+	size_restriction = { nmod_arkship_ship_4 nmod_arkship_starbase_4 }
+
+	ai_weight = {
+		weight = 6
+		modifier = {
+			factor = 0.0
+			no_resource_for_component = { RESOURCE = sr_dark_matter }
+		}
+		modifier = {
+			factor = 0.0
+			is_ai = yes
+		}
+	}
+}

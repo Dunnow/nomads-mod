@@ -19,7 +19,8 @@ nmod_packup_planet = {
     # on_post_packup_planet - for resolving anything after packup
 
     event_target:nmod_arkship_fleet_of_@this = {
-        nmod_temp_change_arkship_starbase_to_ship = yes
+        nmod_update_arkship_fleet_names = { NAME = prev }
+        nmod_change_arkship_state = { STATE = ship }
         save_event_target_as = nmod_arkship_target
     }
     clear_global_event_target = nmod_arkship_fleet_of_@this

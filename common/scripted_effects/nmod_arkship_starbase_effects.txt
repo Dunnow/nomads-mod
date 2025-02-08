@@ -1,0 +1,133 @@
+# scripted effects dedicated to switching arkships to and from starbase and ship variants and dealing with any ballache that results
+
+nmod_update_arkship_fleet_names = {
+	$NAME$ = { save_event_target_as = nmod_name_origin }
+	set_name = event_target:nmod_name_origin
+	every_owned_ship = {
+		limit = { nmod_ship_is_arkship = yes }
+		set_name = event_target:nmod_name_origin
+	}
+}
+
+#takes state "ship"/"starbase"
+nmod_change_arkship_state = {
+	#need to get current tier so changes to STATE of same tier
+	if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_tier = { TIER = 1 } } }
+		nmod_set_arkship_state_tier = {
+			STATE = $STATE$
+			TIER = 1
+		}
+	}
+	else_if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_tier = { TIER = 2 } } }
+		nmod_set_arkship_state_tier = {
+			STATE = $STATE$
+			TIER = 2
+		}
+	}
+	else_if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_tier = { TIER = 3 } } }
+		nmod_set_arkship_state_tier = {
+			STATE = $STATE$
+			TIER = 3
+		}
+	}
+	else_if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_tier = { TIER = 4 } } }
+		nmod_set_arkship_state_tier = {
+			STATE = $STATE$
+			TIER = 4
+		}
+	}
+	else = {
+		log_error = "Called nmod_change_arkship_state on a fleet not containing an arkship"
+	}
+}
+
+#takes tier: 1-4
+nmod_change_arkship_tier = {
+	#need to get current state so changes to TIER of same state
+	if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_ship = yes } }
+		nmod_set_arkship_state_tier = {
+			STATE = ship
+			TIER = $TIER$
+		}
+	}
+	else_if = {
+		limit = { any_owned_ship = { nmod_ship_is_arkship_starbase = yes } }
+		nmod_set_arkship_state_tier = {
+			STATE = starbase
+			TIER = $TIER$
+		}
+	}
+	else = {
+		log_error = "Called nmod_change_arkship_tier on a fleet not containing an arkship"
+	}
+
+}
+
+#takes state "ship"/"starbase" and tier: 1-4
+nmod_set_arkship_state_tier = {
+	every_owned_ship = {
+		limit = {
+			nmod_ship_is_arkship = yes
+		}
+		set_ship_design = { random_existing_design = nmod_arkship_$STATE$_$TIER$ }
+	}
+	starbase = { set_starbase_size = nmod_arkship_$STATE$_$TIER$ }
+}
+
+
+
+#planet scope
+nmod_create_arkship_starbase = {
+	save_event_target_as = nmod_arkship_planet
+    owner = { save_event_target_as = nmod_arkship_owner }
+	create_fleet = {
+		name = event_target:nmod_arkship_planet
+		settings = {
+			can_change_composition = no
+			can_change_leader = yes #no way to assign leader to arkship starbase fleet
+			uses_naval_capacity = no
+			spawn_debris = no
+			can_disband = no
+			can_upgrade = yes
+		}
+		effect = {
+			set_owner = event_target:nmod_arkship_owner
+			set_location = {
+				target = event_target:nmod_arkship_planet
+				distance = 0
+				angle = 0
+				direction = in_system
+			}
+			
+			create_ship = {
+				random_existing_design = nmod_arkship_starbase_$TIER|1$
+				prefix = no
+				effect = {
+					set_name = event_target:nmod_arkship_planet
+				}
+			}
+
+			set_fleet_flag = nmod_arkship_fleet
+			set_fleet_flag = nmod_arkship_fleet_of_@prevprev
+			save_global_event_target_as = nmod_last_created_arkship_fleet
+			save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_arkship_planet
+			set_variable = {
+				which = nmod_arkship_tier
+				value = 1
+			}
+		}
+	}
+	event_target:nmod_last_created_arkship_fleet = {
+		starbase = {
+			set_starbase_building = {
+				slot = 1
+				building = arkship_docks
+			}
+		}
+	}
+}

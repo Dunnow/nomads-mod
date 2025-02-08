@@ -63,7 +63,7 @@ nmod_create_blank_starting_arkship = {
         }
     }
     # Scope to the newly created arkship planet
-    event_target:nmod_last_created_arkship = {
+    event_target:nmod_last_created_arkship_planet = {
         create_colony = {
             owner = root # Country scope
             species = root.owner_main_species
@@ -72,7 +72,7 @@ nmod_create_blank_starting_arkship = {
     }
     # For whatever reason the game doesn't play nice when you try do things immediately after creating the colony.
     # So we make this a new scope block to do further stuff.
-    event_target:nmod_static_arkship_target = {
+    event_target:nmod_last_created_arkship_planet = {
         set_name = random
         nmod_arkship_constructs_init = yes
         

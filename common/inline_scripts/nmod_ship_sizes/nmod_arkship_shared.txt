@@ -1,0 +1,50 @@
+section_slots = { 
+	"mid" = { locator = "part1" } 
+	"1" = { locator = "part2" }
+	"2" = { locator = "part3" }
+	"3" = { locator = "part4" }
+	"4" = { locator = "part5" }
+	"5" = { locator = "part6" }
+	"6" = { locator = "part7" }
+}
+
+
+base_buildtime = 100 #@colony_build_time # Not buildable
+resources = {
+	# These aren't manually buildable, so no build cost.
+	# Arkship maintenance comes from the planet end, so the ship has no cost.
+	category = ships
+}
+
+potential_construction = {
+	always = no
+}
+
+possible_construction = {
+	always = no
+}
+
+potential_country = {
+	always = yes
+	# TODO: Needs to be restricted to nomads.
+}
+
+formation_priority = 100
+num_target_locators = 0
+can_have_federation_design = no
+is_space_station = no
+is_civilian = no
+is_designable = no
+components_add_to_cost = no
+enable_default_design = yes	#if yes, countries will have an auto-generated design at start
+enable_3dview_in_ship_browser = yes #if yes, ship design will have a 3d view in the ship browser
+can_disable = yes
+flip_control_on_disable = no
+icon_frame = 1
+icon = ship_size_nmod_arkship
+
+class = shipclass_starbase
+construction_type = starbase_shipyard
+
+valid_target_aggressive_stance = no
+auto_upgrade = yes

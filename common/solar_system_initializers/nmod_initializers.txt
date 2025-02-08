@@ -435,7 +435,6 @@ nmod_nomad_default_start = {
 				#set_planet_flag = colony_event # This is to prevent colony events appearing
 				nmod_set_default_arkship_deposits = yes # Always present so no need to save/load
 				prevent_anomaly = yes
-				save_event_target_as = nmod_static_arkship_target
 			}
 		}
 	}

@@ -541,7 +541,7 @@ country_event = {
 	is_triggered_only = yes
 
 	trigger = {
-		fromfrom = { nmod_is_arkship = yes }
+		fromfrom = { nmod_ship_is_arkship = yes }
 	}
 
 	immediate = {
@@ -577,7 +577,7 @@ country_event = {
 	immediate = {
 		every_owned_fleet = {
 			limit = {
-				nmod_is_arkship = yes 
+				nmod_ship_is_arkship = yes 
 				is_variable_set = nmod_pop_growth_per_month
 			}
 			change_variable = {
@@ -616,7 +616,7 @@ fleet_event = {
     is_triggered_only = yes
 
 	trigger = {
-		nmod_is_arkship = yes
+		nmod_ship_is_arkship = yes
 	}
 
 	immediate = {
@@ -642,7 +642,7 @@ fleet_event = {
     is_triggered_only = yes
 
 	trigger = {
-		nmod_is_arkship = yes
+		nmod_ship_is_arkship = yes
 	}
 
 	immediate = {
@@ -944,7 +944,7 @@ country_event = {
 		every_owned_fleet = {
 			limit = {
 				is_fleet_idle = yes
-				nmod_is_arkship = yes
+				nmod_ship_is_arkship = yes
 			}
 			nmod_arkship_ai = yes
 		}
@@ -969,7 +969,7 @@ country_event = {
 		every_owned_fleet = {
 			limit = {
 				is_fleet_idle = yes
-				nmod_is_arkship = yes
+				nmod_ship_is_arkship = yes
 			}
 			nmod_arkship_ai_orbit_system_planet = yes
 		}

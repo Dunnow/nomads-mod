@@ -1,29 +1,8 @@
-
-################# Planet #################
-# entity = {
-# 	name = "nemesis_01_nmod_arkship_planet_01_entity"
-
-
-# 	locator = { name = "root" position = { 0 0 0 } rotation = { 270 0 0  } }
-# 	attach = { root = "nemesis_01_colony_ship_entity" }
-
-# 	game_data = {
-# 		shader_type = ship
-# 		emissive_recolor_crunch = 2.0
-# 	}
-
-# 	meshsettings = {
-# 		shader = "PdxMeshTerra"
-# 	}
-	
-# 	scale = 1
-# }
-
 ################# STATIONARY #################
 entity = {
 	name = "nemesis_01_nmod_arkship_stationary_entity"
 
-	locator = { name = "part1" position = { 0 0 0 } }
+	locator = { name = "part1" position = { 0 0 0 } scale = 0}
 	# attach = { part1 = nemesis_01_nmod_arkship_1_core_entity } #were leaving it blank
 	locator = { name = "part2"  position = { 17.5 5 17.5 }}
 	locator = { name = "part3"  position = { -17.5 5 -17.5 }}

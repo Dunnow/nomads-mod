@@ -122,11 +122,6 @@ can_specialise_arkship_further = {
     }
 }
 
-# Allows future compatibility
-nmod_is_arkship = {
-    is_ship_size = nmod_arkship
-}
-
 nmod_is_arkship_planet = {
     is_planet_class = pc_nmod_arkship
 }
@@ -173,7 +168,7 @@ nmod_can_park_ship_in_system = {
 }
 
 # Planet scope.
-# nmod_static_arkship_source = fleet, nmod_static_arkship_target = planet
+# nmod_static_arkship_source = fleet, last_created_arkship_planet = planet
 nmod_has_taken_long_voyage = {
     # This trigger will return false if there is no star with the appropriate flag in range, aka we have travelled far.
     NOR = {

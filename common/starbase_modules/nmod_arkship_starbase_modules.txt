@@ -1,0 +1,350 @@
+# possible section models:
+# SHIPYARD_STARBASE_SECTION
+# REFINERY_STARBASE_SECTION
+# SCIENCE_STARBASE_SECTION
+# HANGAR_STARBASE_SECTION
+# ASSEMBLYYARD_STARBASE_SECTION
+#Remember to update operation_sabotage_starbase if you add any new modules.
+# You will need to update the description, espionage_sabotage_starbase_module, and remove_sabotage_starbase_flag
+nmod_arkship_shipyard = {
+	#construction ship
+	icon = "GFX_starbase_shipyard"
+	section = "NMOD_ARKSHIP_SHIPYARD_SECTION"
+	construction_days = 180
+	potential = {
+		nmod_starbase_is_arkship = yes
+		count_starbase_modules = {
+			type = nmod_arkship_hatchery
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_beastport
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	possible = {
+		count_starbase_modules = {
+			type = nmod_arkship_shipyard  #max 2 per arkship
+			count < 3
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_hatchery
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_beastport
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	abort_construction_trigger = {
+		OR = {
+			has_starbase_module = nmod_arkship_hatchery
+			has_starbase_module = nmod_arkship_beastport
+		}
+	}
+
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+	station_modifier = {
+		starbase_shipyard_capacity_add = 2
+	}
+	ai_weight = {
+		weight = 100
+	}
+}
+
+# global modifiers broken, disabled for now
+# nmod_arkship_anchorage = {
+# 	#transport ship
+# 	icon = "GFX_starbase_anchorage"
+# 	section = "NMOD_ARKSHIP_ANCHORAGE_SECTION"
+# 	construction_days = 180
+# 	potential = {
+# 		nmod_starbase_is_arkship = yes
+# 	}
+# 	resources = {
+# 		category = starbase_modules
+# 		cost = {
+# 			alloys = 100
+# 		}
+# 		upkeep = {
+# 			energy = 2
+# 		}
+# 	}
+
+# 	station_modifier = {
+# 		starbase_defense_platform_capacity_add = 2
+# 	}
+
+# 	country_modifier = {
+# 		country_naval_cap_add = 4
+# 	}
+# 	triggered_country_modifier = {
+# 		potential = {
+# 			is_scope_valid = yes
+# 			has_starbase_building = naval_logistics_office
+# 		}
+# 		country_naval_cap_add = 2
+# 	}
+
+# 	ai_weight = {
+# 		weight = 100
+# 	}
+# }
+
+nmod_arkship_habitation = {
+	icon = "GFX_orbitalring_module_habitation"
+	section = "NMOD_ARKSHIP_HABITATION_SECTION"
+	construction_days = 180
+	potential = {
+		nmod_starbase_is_arkship = yes
+	}
+
+	#TODO! Apply max districts to planet
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+			influence = 50
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+nmod_arkship_vivarium_tank = {
+	icon = "GFX_starbase_vivarium_tank"
+	section = "NMOD_ARKSHIP_VIVARIUM_TANK_SECTION"
+	construction_days = 180
+	potential = {
+		exists = owner
+		owner = {
+			OR = {
+				has_technology = tech_gravity_wells
+				has_origin = origin_primal_calling
+			}
+		}
+		nmod_starbase_is_arkship = yes
+	}
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			always = yes
+		}
+		country_vivarium_max_capacity_add = 10
+		
+	}
+
+	triggered_country_modifier = {
+		potential = {
+			is_scope_valid = yes
+		}
+		country_vivarium_max_capacity_add = 20	
+	}
+
+	orbit_modifier = {
+		space_fauna_growth_rate_mult = 0.1
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+nmod_arkship_hatchery = {
+	icon = "GFX_starbase_hatchery"
+	section = "NMOD_ARKSHIP_HATCHERY_SECTION"
+	construction_days = 180
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_alien_cloning
+			is_beastmasters_empire = no
+		}
+		nmod_starbase_is_arkship = yes
+		count_starbase_modules = {
+			type = nmod_arkship_shipyard
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_beastport
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	possible = {
+		count_starbase_modules = {
+			type = nmod_arkship_hatchery #max 2 per arkship
+			count < 3
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_shipyard
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_beastport
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	abort_construction_trigger = {
+		OR = {
+			has_starbase_module = nmod_arkship_shipyard
+			has_starbase_module = nmod_arkship_beastport
+		}
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	station_modifier = {
+		custom_tooltip = sm_nmod_arkship_hatchery_capacity_add_tt
+		show_only_custom_tooltip = yes
+		starbase_shipyard_capacity_add = 2
+	}
+
+	country_modifier = {
+		country_vivarium_max_capacity_add = 5
+	}
+
+	on_finished = {
+		set_ship_construction_type = starbase_hatchery
+	}
+	on_destroyed = {
+		if = {
+			limit = { NOT = { has_starbase_module = hatchery } }
+			set_ship_construction_type = none
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
+
+nmod_arkship_beastport = {
+	icon = "GFX_starbase_beastport"
+	section = "NMOD_ARKSHIP_BEASTPORT_SECTION"
+	construction_days = 180
+
+	potential = {
+		exists = owner
+		owner = {
+			has_technology = tech_alien_cloning
+			is_beastmasters_empire = yes
+		}
+		nmod_starbase_is_arkship = yes
+		count_starbase_modules = {
+			type = nmod_arkship_shipyard
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_hatchery
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	possible = {
+		count_starbase_modules = {
+			type = nmod_arkship_beastport #max 2 per arkship
+			count < 3
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_shipyard
+			count < 1
+			include_being_constructed = yes
+		}
+		count_starbase_modules = {
+			type = nmod_arkship_hatchery
+			count < 1
+			include_being_constructed = yes
+		}
+	}
+
+	abort_construction_trigger = {
+		OR = {
+			has_starbase_module = nmod_arkship_shipyard
+			has_starbase_module = nmod_arkship_hatchery
+		}
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	station_modifier = {
+		custom_tooltip = sm_nmod_arkship_beastport_capacity_add_tt
+		show_only_custom_tooltip = yes
+		starbase_shipyard_capacity_add = 2
+	}
+
+	country_modifier = {
+		country_vivarium_max_capacity_add = 10
+	}
+
+	on_finished = {
+		set_ship_construction_type = starbase_beastport
+	}
+
+	on_destroyed = {
+		if = {
+			limit = { NOT = { has_starbase_module = beastport } }
+			set_ship_construction_type = none
+		}
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}

@@ -40,13 +40,15 @@ country_event = {
                 entity = "nmod_arkship_1_core_entity"
                 graphical_culture = root
             }
+            set_variable = {  which = arkship_planet_tier value = 1 }
+            set_planet_size = 8
         }
         # Clear Stations
         nmod_clear_starting_stations = yes
 
         # Create Empty
         nmod_create_blank_starting_arkship = yes
-        event_target:nmod_static_arkship_target = {
+        event_target:nmod_last_created_arkship_planet = {
             nmod_set_pops_to_10 = yes
 
             add_modifier = { modifier = nmod_industry_specialty}
@@ -58,7 +60,7 @@ country_event = {
             nmod_init_ship_districts = yes
         }
         nmod_create_blank_starting_arkship = yes
-        event_target:nmod_static_arkship_target = {
+        event_target:nmod_last_created_arkship_planet = {
             nmod_set_pops_to_10 = yes
 
             add_modifier = { modifier = nmod_research_specialty}

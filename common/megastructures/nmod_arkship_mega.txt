@@ -5,8 +5,8 @@
 @arkship_influence_cost = 150
 
 nmod_arkship_construction_site = {
-	entity = "nmod_arkship_ship_entity"
-	construction_entity = "nmod_arkship_ship_entity"
+	entity = "nmod_arkship_1_entity"
+	construction_entity = "nmod_arkship_1_entity"
 	portrait = "GFX_megastructure_habitat_background"
 	place_entity_on_planet_plane = no
 	show_galactic_map_icon = no
@@ -159,7 +159,7 @@ nmod_arkship_construction_site = {
 
 	on_build_complete = {
 		nmod_create_arkship_planet = { LOCATION = fromfrom.planet GRAPHICAL_CULTURE = from }
-		event_target:nmod_last_created_arkship = {
+		event_target:nmod_last_created_arkship_planet = {
 			set_name = "Arkship"
 			nmod_arkship_constructs_init = yes
 			# This is to cope with the fact the ai barely colonises these properly

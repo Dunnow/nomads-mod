@@ -1,0 +1,40 @@
+##################
+# MOOR COMPONENT #
+##################
+utility_component_template = {
+	key = "nmod_arkship_component"
+	size = small
+	icon = "GFX_orbitalring_module_habitation"
+	icon_frame = 1
+
+	# Planet Scope
+	scripted_action_possible = {
+		nmod_can_park_ship_in_system = yes
+	}
+
+	# Fleet scope
+	scripted_action_button_possible = {
+		exists = owner # Might want to consider using this as an opportunity to make the conditions more transparent
+	}
+
+	# On action
+	scripted_action_name = nmod_unpack_planet_action
+	# Can also do a scripted_action_on_cancel
+
+	# Icon
+	scripted_action_icon = GFX_nmod_fleet_action_park_ship
+
+	# Loc
+	scripted_action_tooltip = nmod_unpack_planet_action_button_desc
+	scripted_action_activity_key = nmod_unpack_planet_action_key
+	scripted_action_context_menu_name = nmod_unpack_planet_action_title
+
+
+	prerequisites = { }
+	component_set = "arkship_component"
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 }
+
+	ai_weight = {
+		weight = 1
+	}
+}

@@ -1,0 +1,23 @@
+max_speed = 0.0
+acceleration = 0.0
+rotation_speed = 0.0
+collision_radius = 4.0 
+
+modifier = {
+	ship_evasion_add = 2
+	starbase_module_capacity_add = $MODULES$
+	starbase_building_capacity_add = $BUILDINGS$
+	starbase_defense_platform_capacity_add = $PLATFORMS$
+	starbase_shipyard_capacity_add = 1
+	ship_sensor_range_add = 1
+}
+
+required_component_set = "power_core"
+required_component_set = "sensor_components"
+# required_component_set = "ftl_components"
+# required_component_set = "thruster_components"
+# required_component_set = "combat_computers" #TODO
+# required_component_set = "ship_aura_components" #TODO
+
+
+inline_script = nmod_ship_sizes/nmod_arkship_shared
