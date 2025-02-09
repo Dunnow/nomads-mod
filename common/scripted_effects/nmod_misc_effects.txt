@@ -456,3 +456,35 @@ nmod_set_neighbouring_trade_collection_mult = {
         value = 100
     }
 }
+
+
+#any scope, spawns an arkship planet around LOCATION using any supplied GRAPHICAL_CULTURE, SIZE, and/or TIER
+nmod_create_arkship_planet = {
+    $LOCATION$ = { solar_system = {
+        spawn_planet = {
+            class = pc_nmod_arkship # pc_habitat
+            location = prev
+    
+            orbit_location = yes
+            orbit_angle_offset = 225
+            orbit_distance_offset = 9.899
+    
+            size = $SIZE|8$
+            init_effect = {
+                set_planet_flag = nomad_mod_arkship
+                set_planet_flag = colony_event # This is to prevent colony events appearing
+                prevent_anomaly = yes
+                save_global_event_target_as = nmod_last_created_arkship_planet
+                set_variable = {
+                    which = arkship_planet_tier
+                    value = $TIER|1$
+                }
+    
+                set_planet_entity = {
+                    entity = "nmod_arkship_1_core_entity" #todo, scale on tier
+                    graphical_culture = $GRAPHICAL_CULTURE|mammalian_01$
+                }
+            }
+        }
+    }}
+}

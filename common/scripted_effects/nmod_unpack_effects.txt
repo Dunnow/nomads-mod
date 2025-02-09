@@ -1,45 +1,19 @@
 #any scope, must supply PLANET and ARKSHIP scopes however
+#generic anyscope wrapped for unpack planets isnt
 nmod_park_arkship_around_planet = {
     #TODO make and call custom parking on_actions
-
-
-    # Order? On_moor -> already calls this
-    # On_create arkship planet?
-    # On_create_arkship_colony?
-
     $PLANET$ = {
         save_event_target_as = nmod_arkship_target_planet
     }
-
     $ARKSHIP_FLEET$ = { 
-        save_event_target_as = nmod_static_arkship_source #TODO, get rid of all uses, pass via on_actions and last_created
+        save_event_target_as = nmod_static_arkship_source
+        owner = { save_event_target_as = nmod_arkship_owner }
+        nmod_unpack_planet = { LOCATION = event_target:nmod_arkship_target_planet }
     }
 
+    #TODO: MOVE THIS LOGIC TO EVENTS CALLED BY ON_ACTIONS IN nmod_unpack_planet+
     event_target:nmod_static_arkship_source = {
-        owner = { save_event_target_as = nmod_arkship_owner }
-        if = {
-            limit = { check_variable = { which = nmod_arkship_tier value = 1 } }
-            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 1 SIZE = 8 }
-        }
-        else_if = {
-            limit = { check_variable = { which = nmod_arkship_tier value = 2 } }
-            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 2 SIZE = 12 }
-        }
-        else_if = {
-            limit = { check_variable = { which = nmod_arkship_tier value = 3 } }
-            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 3 SIZE = 16 }
-        }
-        else_if = {
-            limit = { check_variable = { which = nmod_arkship_tier value = 4 } }
-            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 3 SIZE = 20 }
-        }
-        else = {
-            log_error = "Tryng to create arkship with unset arkship tier"
-            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 1 SIZE = 8 }
-        }
         save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_last_created_arkship_planet
-        nmod_change_arkship_state = { STATE = starbase }
-        nmod_unpack_planet = yes
         set_location = {
             target = event_target:nmod_last_created_arkship_planet
             distance = 0
@@ -53,94 +27,32 @@ nmod_park_arkship_around_planet = {
     }
 }
 
-#any scope, must supply TARGET planetscope
-nmod_create_arkship_planet = {
-    $LOCATION$ = { solar_system = {
-        spawn_planet = {
-            class = pc_nmod_arkship # pc_habitat
-            location = prev
-    
-            orbit_location = yes
-            orbit_angle_offset = 225
-            orbit_distance_offset = 9.899
-    
-            size = $SIZE|8$
-            init_effect = {
-                set_planet_flag = nomad_mod_arkship
-                set_planet_flag = colony_event # This is to prevent colony events appearing
-                prevent_anomaly = yes
-                save_global_event_target_as = nmod_last_created_arkship_planet
-                set_variable = {
-                    which = arkship_planet_tier
-                    value = $TIER|1$
-                }
-    
-                set_planet_entity = {
-                    entity = "nmod_arkship_1_core_entity" #todo, scale on tier
-                    graphical_culture = $GRAPHICAL_CULTURE|mammalian_01$
-                }
-            }
-        }
-    }}
-}
-
-# Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
-nmod_choose_static_arkship_source = {
-    solar_system = {
-        random_fleet_in_system = {
-            limit = { has_fleet_flag = nmod_arkship}
-            save_event_target_as = nmod_static_arkship_source
-        }
-    }
-    solar_system = {
-        every_fleet_in_system = {
-            limit = { has_fleet_flag = nmod_arkship}
-            save_event_target_as = nmod_closest_arkship_candidate
-            if = {
-                limit = {
-                    root = {
-                        compare_distance = {
-                            closer_object = event_target:nmod_closest_arkship_candidate
-                            further_object = event_target:nmod_static_arkship_source
-                        }
-                    }
-                }
-                save_event_target_as = nmod_static_arkship_source
-            }
-        }
-    }
-}
-
-# Fleet scope. Second Step
+# Fleet scope, unpacks arkship around supplied $LOCATION$
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
     owner = { save_event_target_as = nmod_arkship_fleet_owner }
-    every_galaxy_species  = {
-        limit = { has_species_flag = nmod_pops_aboard_@prev }
-        nmod_decode_species_variables = yes
-        save_event_target_as = nmod_species_to_spawn
-        if = {
-            limit = {
-                is_variable_set = nmod_species_pop_count
-            }
 
-            # Populate station
-            event_target:nmod_last_created_arkship_planet = {
-                while = {
-                    count = event_target:nmod_species_to_spawn.nmod_species_pop_count
-
-                    create_pop = {
-                        species = event_target:nmod_species_to_spawn
-                        ethos = random
-                    }
-                }
-            }
-            clear_variable = nmod_species_pop_count
-        }
+    # On_action - Pre planet creation
+    fire_on_action = {
+        on_action = nmod_on_arkship_pre_unpack
     }
 
-    # Create the colony after we've spawned the pops (for some reason it has to be after)
+    #Planet Creation
+    nmod_create_arkship_planet = { LOCATION = $LOCATION$ GRAPHICAL_CULTURE = event_target:nmod_arkship_fleet_owner }
+    event_target:nmod_last_created_arkship_planet = {
+        # we resave event target here incase another arkship is spawned with these on_actions
+        save_event_target_as = nmod_static_arkship_target
+    }
+
+    # On_action - Pre colony creation
+    fire_on_action = {
+        on_action = nmod_on_arkship_unpack_planet
+        scopes = { from = event_target:nmod_static_arkship_target }
+    }
+
+    # Colony Creation
     event_target:nmod_last_created_arkship_planet= {
+        random_owned_pop = { save_event_target_as = nmod_species_to_spawn }
         create_colony = {
             owner = event_target:nmod_arkship_fleet_owner
             species = event_target:nmod_species_to_spawn
@@ -152,14 +64,24 @@ nmod_unpack_planet = {
         kill_pop = yes
     }
 
-    event_target:nmod_last_created_arkship_planet = {
-        set_name = event_target:nmod_static_arkship_source
+    # On_action - Post colony creation
+    fire_on_action = {
+        on_action = nmod_on_arkship_unpack_colony
+        scopes = { from = event_target:nmod_static_arkship_target }
     }
-    nmod_load_modifiers = yes # Needs to be done before constructs
-    nmod_load_colony_designation = yes
-    nmod_load_constructions = yes
-    nmod_load_governor = yes
 
+    #turn ship into starbase
+    nmod_change_arkship_state = { STATE = starbase }
+
+    # On_action - Post Arkship Conversion
+    event_target:nmod_static_arkship_target = {
+        fire_on_action = {
+            on_action = nmod_on_arkship_post_unpack
+        }
+
+    }
+
+    #TODO: move to post_unpack and execute from planet scope, not fleet scope
     event_target:nmod_static_arkship_source = {
         fire_on_action = {
             on_action = nmod_on_action_misc_unpack_effects
@@ -167,134 +89,6 @@ nmod_unpack_planet = {
                 from = event_target:nmod_static_arkship_source
                 fromfrom = event_target:nmod_last_created_arkship_planet
             }
-        }
-    }
-
-    # TEMP - not deleting fleet,
-    # TODO: STARBASE CONVERSION
-
-    # delete_fleet  = {
-    #     target = event_target:nmod_static_arkship_source
-    #     kill_leader = no
-    # }
-}
-
-nmod_decode_species_variables = {
-    # Because dynamic flags with event targets dont seem to work when using has_flag, we assume that prev is
-    # event_target:nmod_arkship_static_source
-    # I'd like to make this a generic inline script to encode values on an arbitrary scope
-
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 32768
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 16384
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 8192
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 4096
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 2048
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 1024
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 512
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 256
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 128
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 64
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 32
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 16
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 8
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 4
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 2
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 1
-    }
-    remove_species_flag = nmod_pops_aboard_@prev
-}
-
-# TODO: this should be refactored with a wrapper and an effect that accepts an argument
-# Fleet scope, points to planet
-nmod_load_modifiers = {
-    event_target:nmod_static_arkship_source = {
-        if = { limit = { has_fleet_flag = "nmod_capital_ark"}
-            remove_fleet_flag = nmod_capital_ark
-            event_target:nmod_last_created_arkship_planet = { set_capital = yes }
-        }
-        if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
-            remove_fleet_flag = nmod_research_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_research_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_industry_specialty_flag" }
-            remove_fleet_flag = nmod_industry_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_industry_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_energy_specialty_flag" }
-            remove_fleet_flag = nmod_energy_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_energy_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_mining_specialty_flag" }
-            remove_fleet_flag = nmod_mining_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_mining_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
-            remove_fleet_flag = nmod_agriculture_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_agriculture_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_culture_specialty_flag" }
-            remove_fleet_flag = nmod_culture_specialty_flag
-            event_target:nmod_last_created_arkship_planet = { add_modifier = { modifier = nmod_culture_specialty } }
-        }
-    }
-}
-
-# Fleet scope, points to planet (this seems to be planet scope, need to investigate)
-nmod_load_constructions = {
-    # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
-    remove_all_buildings = yes
-
-    event_target:nmod_static_arkship_source = {
-        fire_on_action = {
-            on_action = nmod_on_action_load_constructions
-            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_last_created_arkship_planet }
         }
     }
 }
@@ -334,91 +128,6 @@ nmod_take_control_of_system = {
                 # This lets us discriminate between temp starbases and permanent ones in the future (potentially)
                 effect = { set_starbase_flag = nmod_temp_starbase }
             }
-        }
-    }
-}
-
-nmod_load_colony_designation = {
-    event_target:nmod_static_arkship_source = {
-        switch = {
-            trigger = has_fleet_flag
-            nmod_ark_default= {
-                remove_fleet_flag = nmod_ark_default
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_default }
-            }
-            nmod_ark_trade= {
-                remove_fleet_flag = nmod_ark_trade
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_trade }
-            }
-            nmod_ark_mining= {
-                remove_fleet_flag = nmod_ark_mining
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_mining }
-            }
-            nmod_ark_farming= {
-                remove_fleet_flag = nmod_ark_farming
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_farming }
-            }
-            nmod_ark_energy= {
-                remove_fleet_flag = nmod_ark_energy
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_energy }
-            }
-            nmod_ark_industrial= {
-                remove_fleet_flag = nmod_ark_industrial
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_industrial }
-            }
-            nmod_ark_foundry= {
-                remove_fleet_flag = nmod_ark_foundry
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_foundry }
-            }
-            nmod_ark_factory= {
-                remove_fleet_flag = nmod_ark_factory
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_factory }
-            }
-            nmod_ark_bureau= {
-                remove_fleet_flag = nmod_ark_bureau
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_bureau }
-            }
-            nmod_ark_research= {
-                remove_fleet_flag = nmod_ark_research
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = nmod_ark_research }
-            }
-            # Capital Classes
-            col_capital = {
-                remove_fleet_flag = col_capital
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital }
-            }
-            col_capital_foundry = {
-                remove_fleet_flag = col_capital_foundry
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_foundry }
-            }
-            col_capital_factory = {
-                remove_fleet_flag = col_capital_factory
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_factory }
-            }
-            col_capital_trade = {
-                remove_fleet_flag = col_capital_trade
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_trade }
-            }
-            col_capital_extraction = {
-                remove_fleet_flag = col_capital_extraction
-                event_target:nmod_last_created_arkship_planet = { set_colony_type = col_capital_extraction }
-            }
-        }
-    }
-}
-
-# It might be nice to make leaders the captain of the ship then make them governors again, but that's too much for now.
-nmod_load_governor = {
-    owner = {
-        every_owned_leader = {
-            limit = {
-                has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
-                is_idle = yes
-            }
-            event_target:nmod_last_created_arkship_planet = {
-                assign_leader = prev
-            }
-            remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
         }
     }
 }

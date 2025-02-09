@@ -1,0 +1,267 @@
+namespace = nmod_unpack_events
+
+
+#########################################
+# 0-99 Pre Unpack Events                #
+# fleet scope (ship)                    #
+#########################################
+
+
+
+
+#########################################
+# 100-199 Unpack Planet Events          #
+# fleet scope (ship), from = planet     #
+#########################################
+# - can get owner from fleet.owner
+
+#Set planet size according to tier
+fleet_event = {
+    id = nmod_unpack_events.100
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { check_variable = { which = nmod_arkship_tier value = 1 }}
+			from = { 
+				set_variable = { which = arkship_planet_tier value = 1 }
+				set_planet_size = 8 
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = nmod_arkship_tier value = 2 }}
+			from = { 
+				set_variable = { which = arkship_planet_tier value = 2 }
+				set_planet_size = 12 
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = nmod_arkship_tier value = 3 }}
+			from = { 
+				set_variable = { which = arkship_planet_tier value = 3 }
+				set_planet_size = 16 
+			}
+		}
+		else_if = {
+			limit = { check_variable = { which = nmod_arkship_tier value = 4 }}
+			from = { 
+				set_variable = { which = arkship_planet_tier value = 4 }
+				set_planet_size = 20 
+			}
+		}
+        else = {
+            log_error = "Tryng to create arkship with unset arkship tier"
+        }
+	}
+}
+
+#Decode/spawn pops onto planet
+fleet_event = {
+	id = nmod_unpack_events.101
+    hide_window = yes
+    is_triggered_only = yes
+
+	immediate = {
+		every_galaxy_species = {
+			limit = { has_species_flag = nmod_pops_aboard_@prev }
+			nmod_decode_species_variables = yes
+			save_event_target_as = nmod_species_to_spawn
+			if = {
+				limit = { is_variable_set = nmod_species_pop_count }
+	
+				# Populate planet
+				from = {
+					while = {
+						count = event_target:nmod_species_to_spawn.nmod_species_pop_count
+	
+						create_pop = {
+							species = event_target:nmod_species_to_spawn
+							ethos = random
+						}
+					}
+				}
+
+				clear_variable = nmod_species_pop_count
+			}
+		}
+	}
+}
+
+# Load modifiers onto the planet
+fleet_event = {
+	id = nmod_unpack_events.102
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+        if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
+            remove_fleet_flag = nmod_research_specialty_flag
+            from = { add_modifier = { modifier = nmod_research_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_industry_specialty_flag" }
+            remove_fleet_flag = nmod_industry_specialty_flag
+            from = { add_modifier = { modifier = nmod_industry_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_energy_specialty_flag" }
+            remove_fleet_flag = nmod_energy_specialty_flag
+            from = { add_modifier = { modifier = nmod_energy_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_mining_specialty_flag" }
+            remove_fleet_flag = nmod_mining_specialty_flag
+            from = { add_modifier = { modifier = nmod_mining_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
+            remove_fleet_flag = nmod_agriculture_specialty_flag
+            from = { add_modifier = { modifier = nmod_agriculture_specialty } }
+        }
+        if = { limit = { has_fleet_flag = "nmod_culture_specialty_flag" }
+            remove_fleet_flag = nmod_culture_specialty_flag
+            from = { add_modifier = { modifier = nmod_culture_specialty } }
+        }
+	}
+}
+
+
+
+
+#########################################
+# 200-299 Unpack Colony Events          #
+# fleet scope (ship), from = planet     #
+#########################################
+
+# Set planet name according to source
+fleet_event = {
+	id = nmod_unpack_events.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { set_name = root }
+	}
+}
+
+# Load colony designation
+fleet_event = {
+	id = nmod_unpack_events.201
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+        if = { limit = { has_fleet_flag = "nmod_capital_ark"}
+            remove_fleet_flag = nmod_capital_ark
+            from = { set_capital = yes }
+        }
+        switch = {
+            trigger = has_fleet_flag
+            nmod_ark_default= {
+                remove_fleet_flag = nmod_ark_default
+                from = { set_colony_type = nmod_ark_default }
+            }
+            nmod_ark_trade= {
+                remove_fleet_flag = nmod_ark_trade
+                from = { set_colony_type = nmod_ark_trade }
+            }
+            nmod_ark_mining= {
+                remove_fleet_flag = nmod_ark_mining
+                from = { set_colony_type = nmod_ark_mining }
+            }
+            nmod_ark_farming= {
+                remove_fleet_flag = nmod_ark_farming
+                from = { set_colony_type = nmod_ark_farming }
+            }
+            nmod_ark_energy= {
+                remove_fleet_flag = nmod_ark_energy
+                from = { set_colony_type = nmod_ark_energy }
+            }
+            nmod_ark_industrial= {
+                remove_fleet_flag = nmod_ark_industrial
+                from = { set_colony_type = nmod_ark_industrial }
+            }
+            nmod_ark_foundry= {
+                remove_fleet_flag = nmod_ark_foundry
+                from = { set_colony_type = nmod_ark_foundry }
+            }
+            nmod_ark_factory= {
+                remove_fleet_flag = nmod_ark_factory
+                from = { set_colony_type = nmod_ark_factory }
+            }
+            nmod_ark_bureau= {
+                remove_fleet_flag = nmod_ark_bureau
+                from = { set_colony_type = nmod_ark_bureau }
+            }
+            nmod_ark_research= {
+                remove_fleet_flag = nmod_ark_research
+                from = { set_colony_type = nmod_ark_research }
+            }
+            # Capital Classes
+            col_capital = {
+                remove_fleet_flag = col_capital
+                from = { set_colony_type = col_capital }
+            }
+            col_capital_foundry = {
+                remove_fleet_flag = col_capital_foundry
+                from = { set_colony_type = col_capital_foundry }
+            }
+            col_capital_factory = {
+                remove_fleet_flag = col_capital_factory
+                from = { set_colony_type = col_capital_factory }
+            }
+            col_capital_trade = {
+                remove_fleet_flag = col_capital_trade
+                from = { set_colony_type = col_capital_trade }
+            }
+            col_capital_extraction = {
+                remove_fleet_flag = col_capital_extraction
+                from = { set_colony_type = col_capital_extraction }
+            }
+        }
+	}
+}
+
+# Load constructions onto the planet
+fleet_event = {
+	id = nmod_unpack_events.202
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { remove_all_buildings = yes }
+        fire_on_action = {
+            on_action = nmod_on_action_load_constructions
+            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_last_created_arkship_planet }
+        }
+	}
+}
+
+# Load governor onto the planet
+fleet_event = {
+	id = nmod_unpack_events.203
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# TODO, make use exiled arkship_commander custom leader class
+		owner = {
+			every_owned_leader = {
+				limit = {
+					has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+					is_idle = yes
+				}
+				from = {
+					assign_leader = prev
+				}
+				remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+			}
+		}
+	}
+}
+
+
+
+#########################################
+# 300-399 Post-Unpack Events            #
+# planet scope                          #
+#########################################
+# - can get starbase using its global @this event_target)
+

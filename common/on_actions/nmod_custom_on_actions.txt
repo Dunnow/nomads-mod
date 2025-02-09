@@ -1,0 +1,142 @@
+# Custom OnAction Plan
+#
+# Packup
+# - nmod_on_arkship_pre_packup (before any of the destructive packup operations)
+#   - planet_scope, from = fleet
+# - nmod_on_arkship_packup (before colony gets deleted)
+#   - planet scope, from = fleet
+# - nmod_on_arkship_post_packup (after colony gets deleted and ship gets converted)
+#   - fleet scope
+#
+# Unpack
+# - nmod_on_arkship_pre_unpack (before colony gets created)
+#   - fleet scope
+# - nmod_on_arkship_unpack_planet (called after planet created, before colony)
+#   - fleet scope, from = planet
+# - nmod_on_arkship_unpack_colony (called immediataely after colony gets created)
+#   - fleet scope, from = planet
+# - nmod_on_arkship_post_packup (called after ship gets converted)
+#   - fleet scope, from = planet
+#
+# Other/Maybe/Todo?
+# - nmod_on_arkship_built
+# - nmod_on_arkship_colonize (only fires on brand new colonzation)
+# - nmod_on_arkship_ship_disabled
+# - nmod_on_arkship_starbase_disabled
+
+
+##########
+# PACKUP #
+##########
+# Called before any of the destructive packup operations.
+# planet_scope, from = fleet (starbase)
+nmod_on_arkship_pre_packup = {
+	events = {
+	}
+}
+
+# Called when things are getting loaded into the arkship
+# planet scope, from = fleet (ship)
+nmod_on_arkship_packup = {
+	events = {
+	}
+}
+
+# Called after colony gets deleted and ship gets converted (new or existing)
+# fleet scope (ship)
+nmod_on_arkship_post_packup = {
+	events = {
+	}
+}
+
+
+
+##########
+# UNPACK #
+##########
+# Called before colony gets created.
+# fleet scope (ship)
+nmod_on_arkship_pre_unpack = {
+	events = {
+		#nothing yet, might need to do something here tho so here for ease of us.
+	}
+}
+
+# Called after planet created, before colony.
+# fleet scope (ship), from = planet
+nmod_on_arkship_unpack_planet = {
+	events = {
+		nmod_unpack_events.100 # Planet Size/Tier
+		nmod_unpack_events.101 # Planet Pops - needs to be done before colony, dont ask why
+		nmod_unpack_events.102 # Planet modifiers
+	}
+}
+
+# Called immediately after colony gets created.
+# fleet scope (ship), from = planet
+nmod_on_arkship_unpack_colony = {
+	events = {
+		nmod_unpack_events.200 # Colony name
+		nmod_unpack_events.201 # Colony Designation
+		nmod_unpack_events.202 # Colony Constructs
+		nmod_unpack_events.203 # Colony Governor
+	}
+}
+
+# Called from the planet, after ship gets converted.
+# planet scope
+nmod_on_arkship_post_unpack = {
+	events = {
+
+	}
+}
+
+
+
+
+
+
+
+
+
+
+## OTHER
+
+
+# Note that on actions carries a danger of race conditions. Use a gatekeeper event for any events
+# that cannot be run in parallel.
+nmod_on_action_save_constructions = {
+	events = {
+		nmod_backend.30 # Encode buildings
+		nmod_backend.40 # Encode districts
+		nmod_backend.42 # Encode deposits
+	}
+}
+nmod_on_action_load_constructions = {
+	events = {
+		nmod_backend.31# Decode buildings
+		nmod_backend.41# Decode districts
+		nmod_backend.43# Decode deposits
+	}
+}
+nmod_on_action_misc_packup_effects = {
+	events = {
+		nmod_backend.50 # Run misc packup
+		nmod_backend.52 # Save resource income
+		nmod_backend.53 # Save pop count and pop growth
+		nmod_backend.54 # Save misc arkship stats
+		nmod_backend.72 # Celestial caravans trade devastation cleanup
+		nmod_backend.81 # Devastation recovery gatekeeper
+	}
+}
+nmod_on_action_misc_unpack_effects = {
+	events = {
+		nmod_backend.51 # Run misc unpack
+		nmod_backend.62 # Recalculate income modifiers after arkship is parked.
+		nmod_backend.65 # Clear all visited flags for the fleet
+		nmod_backend.66 # Add pop grown during voyage
+		nmod_backend.67 # Clear display values
+		nmod_country.20 # Stellar migrants reward event
+		nmod_backend.70 # Celestial Caravans trade calculation
+	}
+}
