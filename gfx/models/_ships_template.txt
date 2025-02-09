@@ -3,14 +3,21 @@ entity = {
 	name = "CULTURE_nmod_arkship_stationary_entity"
 
 	locator = { name = "part1" position = { 0 0 0 } scale = 0}
+	
 	# attach = { part1 = CULTURE_nmod_arkship_1_core_entity } #were leaving it blank
-	locator = { name = "part2"  position = { 17.5 5 17.5 }}
-	locator = { name = "part3"  position = { -17.5 5 -17.5 }}
-	locator = { name = "part4"  position = { -17.5 5 17.5 }}
-	locator = { name = "part5"  position = { 17.5 5 -17.5 }}
-	locator = { name = "part6"  position = { 25 5 0 }}
-	locator = { name = "part7"  position = { -25 5 0 }}
+	# locator = { name = "part2"  position = { 17.5 5 17.5 }}
+	# locator = { name = "part3"  position = { -17.5 5 -17.5 }}
+	# locator = { name = "part4"  position = { -17.5 5 17.5 }}
+	# locator = { name = "part5"  position = { 17.5 5 -17.5 }}
+	# locator = { name = "part6"  position = { 25 5 0 }}
+	# locator = { name = "part7"  position = { -25 5 0 }}
 
+	locator = { name = "part2" position = { 0 0 0 } }
+	locator = { name = "part3" position = { 0 0 0 } }
+	locator = { name = "part4" position = { 0 0 0 } }
+	locator = { name = "part5" position = { 0 0 0 } }
+	locator = { name = "part6" position = { 0 0 0 } }
+	locator = { name = "part7" position = { 0 0 0 } }
 
 	game_data = {
 		size = 25

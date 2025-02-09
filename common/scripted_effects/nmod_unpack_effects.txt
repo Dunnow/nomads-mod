@@ -6,57 +6,49 @@ nmod_park_arkship_around_planet = {
     # Order? On_moor -> already calls this
     # On_create arkship planet?
     # On_create_arkship_colony?
-    
-    if = {
-        limit = {
-            check_variable = {
-                which = $ARKSHIP_FLEET$.nmod_arkship_tier
-                value = 1
-            }
-        }
-        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 1 SIZE = 8 }
-    }
-    else_if = {
-        limit = {
-            check_variable = {
-                which = $ARKSHIP_FLEET$.nmod_arkship_tier
-                value = 2
-            }
-        }
-        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 2 SIZE = 12 }
-    }
-    else_if = {
-        limit = {
-            check_variable = {
-                which = $ARKSHIP_FLEET$.nmod_arkship_tier
-                value = 3
-            }
-        }
-        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 3 SIZE = 16 }
-    }
-    else_if = {
-        limit = {
-            check_variable = {
-                which = $ARKSHIP_FLEET$.nmod_arkship_tier
-                value = 4
-            }
-        }
-        nmod_create_arkship_planet = { LOCATION = $PLANET$ GRAPHICAL_CULTURE = $ARKSHIP_FLEET$.owner TIER = 3 SIZE = 20 }
+
+    $PLANET$ = {
+        save_event_target_as = nmod_arkship_target_planet
     }
 
     $ARKSHIP_FLEET$ = { 
         save_event_target_as = nmod_static_arkship_source #TODO, get rid of all uses, pass via on_actions and last_created
+    }
+
+    event_target:nmod_static_arkship_source = {
+        owner = { save_event_target_as = nmod_arkship_owner }
+        if = {
+            limit = { check_variable = { which = nmod_arkship_tier value = 1 } }
+            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 1 SIZE = 8 }
+        }
+        else_if = {
+            limit = { check_variable = { which = nmod_arkship_tier value = 2 } }
+            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 2 SIZE = 12 }
+        }
+        else_if = {
+            limit = { check_variable = { which = nmod_arkship_tier value = 3 } }
+            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 3 SIZE = 16 }
+        }
+        else_if = {
+            limit = { check_variable = { which = nmod_arkship_tier value = 4 } }
+            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 3 SIZE = 20 }
+        }
+        else = {
+            log_error = "Tryng to create arkship with unset arkship tier"
+            nmod_create_arkship_planet = { LOCATION = event_target:nmod_arkship_target_planet GRAPHICAL_CULTURE = event_target:nmod_arkship_owner TIER = 1 SIZE = 8 }
+        }
         save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_last_created_arkship_planet
         nmod_change_arkship_state = { STATE = starbase }
         nmod_unpack_planet = yes
         set_location = {
-            target = $PLANET$
+            target = event_target:nmod_last_created_arkship_planet
             distance = 0
             angle = 0
             direction = in_system
         }
+        clear_orders = yes # keeps trying to moor after re-embarking, hopefully should fix
     }
-    $PLANET$.solar_system = {
+    event_target:nmod_arkship_target_planet.solar_system = {
         nmod_take_control_of_system = yes
     }
 }
@@ -161,18 +153,20 @@ nmod_unpack_planet = {
     }
 
     event_target:nmod_last_created_arkship_planet = {
-        set_name = prev
+        set_name = event_target:nmod_static_arkship_source
     }
     nmod_load_modifiers = yes # Needs to be done before constructs
     nmod_load_colony_designation = yes
     nmod_load_constructions = yes
     nmod_load_governor = yes
 
-    fire_on_action = {
-        on_action = nmod_on_action_misc_unpack_effects
-        scopes = {
-            from = this
-            fromfrom = event_target:nmod_last_created_arkship_planet
+    event_target:nmod_static_arkship_source = {
+        fire_on_action = {
+            on_action = nmod_on_action_misc_unpack_effects
+            scopes = {
+                from = event_target:nmod_static_arkship_source
+                fromfrom = event_target:nmod_last_created_arkship_planet
+            }
         }
     }
 

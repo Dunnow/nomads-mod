@@ -190,19 +190,9 @@ for culture in "${!CULTURE_WIDTHS[@]}"; do
                 part_num = part_num + 1
                 part = parts[i]
 
-                if (part == "mid") {
-                    offset=mid_offset
-                    z_position=ZOFFSET * sizevalue
-                } else if (part == "front") {
-                    offset=front_offset
-                    z_position=(ZOFFSET - 10) * sizevalue
-                } else if (part == "back") {
-                    offset=back_offset
-                    z_position=(ZOFFSET + 10) * sizevalue
-                }
-
-                x_position = width * sizevalue + offset  
-                y_position = YOFFSET * sizevalue     
+                x_position = 0
+                y_position = 0
+                z_position = 0
 
                 # Construct the locator line
                 locator_line1 = "   locator = { name = \"part" part_num "\" position = { " x_position " " y_position " " z_position " }}";

@@ -3,14 +3,21 @@ entity = {
 	name = "mammalian_01_nmod_arkship_stationary_entity"
 
 	locator = { name = "part1" position = { 0 0 0 } scale = 0}
+	
 	# attach = { part1 = mammalian_01_nmod_arkship_1_core_entity } #were leaving it blank
-	locator = { name = "part2"  position = { 17.5 5 17.5 }}
-	locator = { name = "part3"  position = { -17.5 5 -17.5 }}
-	locator = { name = "part4"  position = { -17.5 5 17.5 }}
-	locator = { name = "part5"  position = { 17.5 5 -17.5 }}
-	locator = { name = "part6"  position = { 25 5 0 }}
-	locator = { name = "part7"  position = { -25 5 0 }}
+	# locator = { name = "part2"  position = { 17.5 5 17.5 }}
+	# locator = { name = "part3"  position = { -17.5 5 -17.5 }}
+	# locator = { name = "part4"  position = { -17.5 5 17.5 }}
+	# locator = { name = "part5"  position = { 17.5 5 -17.5 }}
+	# locator = { name = "part6"  position = { 25 5 0 }}
+	# locator = { name = "part7"  position = { -25 5 0 }}
 
+	locator = { name = "part2" position = { 0 0 0 } }
+	locator = { name = "part3" position = { 0 0 0 } }
+	locator = { name = "part4" position = { 0 0 0 } }
+	locator = { name = "part5" position = { 0 0 0 } }
+	locator = { name = "part6" position = { 0 0 0 } }
+	locator = { name = "part7" position = { 0 0 0 } }
 
 	game_data = {
 		size = 25
@@ -24,12 +31,12 @@ entity = {
 
 	locator = { name = "part1" position = { 0 0 0 } }
 
-   locator = { name = "part2" position = { 12.5 3 12 }}
-   locator = { name = "part3" position = { -12.5 3 12 }}
-   locator = { name = "part4" position = { 12.5 3 27 }}
-   locator = { name = "part5" position = { -12.5 3 27 }}
-   locator = { name = "part6" position = { 12.5 3 -3 }}
-   locator = { name = "part7" position = { -12.5 3 -3 }}
+   locator = { name = "part2" position = { 0 0 0 }}
+   locator = { name = "part3" position = { -0 0 0 }}
+   locator = { name = "part4" position = { 0 0 0 }}
+   locator = { name = "part5" position = { -0 0 0 }}
+   locator = { name = "part6" position = { 0 0 0 }}
+   locator = { name = "part7" position = { -0 0 0 }}
 
 
 	game_data = {
@@ -55,12 +62,12 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = mammalian_01_nmod_arkship_2_core_entity }
 
-   locator = { name = "part2" position = { 15 4 16 }}
-   locator = { name = "part3" position = { -15 4 16 }}
-   locator = { name = "part4" position = { 15 4 36 }}
-   locator = { name = "part5" position = { -15 4 36 }}
-   locator = { name = "part6" position = { 15 4 -4 }}
-   locator = { name = "part7" position = { -15 4 -4 }}
+   locator = { name = "part2" position = { 0 0 0 }}
+   locator = { name = "part3" position = { -0 0 0 }}
+   locator = { name = "part4" position = { 0 0 0 }}
+   locator = { name = "part5" position = { -0 0 0 }}
+   locator = { name = "part6" position = { 0 0 0 }}
+   locator = { name = "part7" position = { -0 0 0 }}
 
 
 	game_data = {
@@ -86,12 +93,12 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = mammalian_01_nmod_arkship_3_core_entity }
 
-   locator = { name = "part2" position = { 17.5 5 20 }}
-   locator = { name = "part3" position = { -17.5 5 20 }}
-   locator = { name = "part4" position = { 17.5 5 45 }}
-   locator = { name = "part5" position = { -17.5 5 45 }}
-   locator = { name = "part6" position = { 17.5 5 -5 }}
-   locator = { name = "part7" position = { -17.5 5 -5 }}
+   locator = { name = "part2" position = { 0 0 0 }}
+   locator = { name = "part3" position = { -0 0 0 }}
+   locator = { name = "part4" position = { 0 0 0 }}
+   locator = { name = "part5" position = { -0 0 0 }}
+   locator = { name = "part6" position = { 0 0 0 }}
+   locator = { name = "part7" position = { -0 0 0 }}
 
 
 	game_data = {
@@ -117,12 +124,12 @@ entity = {
 	locator = { name = "part1" position = { 0 0 0 } }
 	attach = { part1 = mammalian_01_nmod_arkship_4_core_entity }
 
-   locator = { name = "part2" position = { 20 6 24 }}
-   locator = { name = "part3" position = { -20 6 24 }}
-   locator = { name = "part4" position = { 20 6 54 }}
-   locator = { name = "part5" position = { -20 6 54 }}
-   locator = { name = "part6" position = { 20 6 -6 }}
-   locator = { name = "part7" position = { -20 6 -6 }}
+   locator = { name = "part2" position = { 0 0 0 }}
+   locator = { name = "part3" position = { -0 0 0 }}
+   locator = { name = "part4" position = { 0 0 0 }}
+   locator = { name = "part5" position = { -0 0 0 }}
+   locator = { name = "part6" position = { 0 0 0 }}
+   locator = { name = "part7" position = { -0 0 0 }}
 
 
 	game_data = {

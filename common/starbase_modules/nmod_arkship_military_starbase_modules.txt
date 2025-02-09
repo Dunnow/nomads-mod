@@ -1,0 +1,141 @@
+
+arkship_artillery = {
+	icon = GFX_spaceport_modules
+	section = "NMOD_ARKSHIP_ARTILLERY_SECTION"
+	construction_days = 180
+
+	potential = {
+		exists = owner
+		nmod_starbase_is_arkship = yes
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.10
+		ship_armor_mult = 0.10
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+		modifier = {
+			factor = 2
+			exists = owner
+			owner = { 
+				OR = {
+					is_preferred_weapons = weapon_type_energy
+					is_preferred_weapons = weapon_type_kinetic
+				}
+			}
+		}
+	}
+}
+
+arkship_broadside = {
+	icon = GFX_spaceport_modules
+	section = "NMOD_ARKSHIP_BROADSIDE_SECTION"
+	construction_days = 180
+
+	potential = {
+		exists = owner
+		nmod_starbase_is_arkship = yes
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.10
+		ship_armor_mult = 0.10
+	}
+
+	ai_weight = {
+		weight = 150 #default if no other preference
+	}
+}
+
+arkship_hanger = {
+	icon = "GFX_starbase_hangar_bay"
+	section = "NMOD_ARKSHIP_HANGER_SECTION"
+	construction_days = 180
+
+	potential = {
+		exists = owner
+		owner = { has_technology = tech_strike_craft_1 }
+		nmod_starbase_is_arkship = yes
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+
+		upkeep = {
+			energy = 2
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.10
+		ship_armor_mult = 0.10
+	}
+
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+		modifier = {
+			factor = 2
+			exists = owner
+			owner = { is_preferred_weapons = weapon_type_strike_craft }
+		}
+	}
+}
+
+arkship_screen = {
+	icon = GFX_spaceport_modules
+	section = "NMOD_ARKSHIP_SCREEN_SECTION"
+	construction_days = 180
+
+	potential = {
+		exists = owner
+		nmod_starbase_is_arkship = yes
+	}
+
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+
+		upkeep = {
+			energy = 1
+		}
+	}
+
+	station_modifier = {
+		ship_hull_mult = 0.10
+		ship_armor_mult = 0.10
+	}
+
+	ai_weight = {
+		weight = 100 #use same weight here - ai weighting is done in starbase_types.txt
+	}
+}
