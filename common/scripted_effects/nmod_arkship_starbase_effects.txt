@@ -118,7 +118,7 @@ nmod_create_arkship_starbase = {
 			save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_arkship_planet
 			set_variable = {
 				which = nmod_arkship_tier
-				value = 1
+				value = $TIER|1$
 			}
 		}
 	}

@@ -1,9 +1,3 @@
-nmod_unpack_planet_action = {
-	events = {
-		nmod_backend.0 # Park a planet
-	}
-}
-
 on_fleet_enter_orbit = {
 	events = {
 		nmod_backend.90 # Park a planet

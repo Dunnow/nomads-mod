@@ -25,6 +25,8 @@
 # - nmod_on_arkship_starbase_disabled
 
 
+
+
 ##########
 # PACKUP #
 ##########
@@ -54,11 +56,20 @@ nmod_on_arkship_post_packup = {
 ##########
 # UNPACK #
 ##########
+# Unpack ship action, attached to special ship component 
+# planet scope, from = fleet (ship)
+nmod_unpack_planet_action = {
+	events = {
+		nmod_backend.0 # Park a planet
+	}
+}
+
 # Called before colony gets created.
 # fleet scope (ship)
 nmod_on_arkship_pre_unpack = {
 	events = {
 		#nothing yet, might need to do something here tho so here for ease of us.
+		#also might be redudant cuz of the arkships planet_action
 	}
 }
 
@@ -131,6 +142,7 @@ nmod_on_action_misc_packup_effects = {
 }
 nmod_on_action_misc_unpack_effects = {
 	events = {
+		#TODO: move these out of here and into relevant positions in new on_action unpack pipeline
 		nmod_backend.51 # Run misc unpack
 		nmod_backend.62 # Recalculate income modifiers after arkship is parked.
 		nmod_backend.65 # Clear all visited flags for the fleet

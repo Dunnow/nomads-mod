@@ -73,29 +73,43 @@ decision_nmod_embark_ship = {
 decision_nmod_rebuild_starbase = {
 	owned_planets_only = yes
 	icon = "decision_federation_fleet"
-	enactment_time = 0
+	enactment_time = 180
 
 	resources = {
 		category = decisions
 		cost = {
-			trigger = {
-				exists = owner
-				owner = {
-					has_ascension_perk = ap_nmod_voidfarers
-				}
-			}
-			alloys = 500
+			alloys = 300
+			mult = arkship_planet_tier
 		}
 	}
 
 	potential = {
+		has_planet_flag = nomad_mod_arkship
 		# if its got no arkship fleet, it needs a new one
 		NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
 	}
 
 	effect = {
-		#TODO, increase cost reconstruction cost and tier according to arkship tier
-		nmod_create_arkship_starbase = yes
+		#unfortunately we cant pass variables directly into scripted effects so we have to extract out the correct planet tier
+		if = {
+			limit = { check_variable = { which = arkship_planet_tier value = 1 }}
+			nmod_create_arkship_starbase = { TIER = 1 }
+		} 
+		else_if = {
+			limit = { check_variable = { which = arkship_planet_tier value = 2 }}
+			nmod_create_arkship_starbase = { TIER = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { which = arkship_planet_tier value = 3 }}
+			nmod_create_arkship_starbase = { TIER = 3 }
+		}
+		else_if = {
+			limit = { check_variable = { which = arkship_planet_tier value = 4 }}
+			nmod_create_arkship_starbase = { TIER = 4 }
+		}
+		else = {
+			log_error = "UNABLE TO RECREATE ARKSHIP STARBASE. arkship_planet_tier is either an invalid value, or not set"
+		}
 	}
 
 }

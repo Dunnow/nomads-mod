@@ -229,7 +229,7 @@ fleet_event = {
 		from = { remove_all_buildings = yes }
         fire_on_action = {
             on_action = nmod_on_action_load_constructions
-            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_last_created_arkship_planet }
+            scopes = { from = this fromfrom = from }
         }
 	}
 }
@@ -245,13 +245,13 @@ fleet_event = {
 		owner = {
 			every_owned_leader = {
 				limit = {
-					has_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+					has_leader_flag = nmod_was_previous_governor_of_@from
 					is_idle = yes
 				}
 				from = {
 					assign_leader = prev
 				}
-				remove_leader_flag = nmod_was_previous_governor_of_@event_target:nmod_static_arkship_source
+				remove_leader_flag = nmod_was_previous_governor_of_@from
 			}
 		}
 	}

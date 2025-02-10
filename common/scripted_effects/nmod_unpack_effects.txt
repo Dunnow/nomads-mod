@@ -33,8 +33,10 @@ nmod_unpack_planet = {
     owner = { save_event_target_as = nmod_arkship_fleet_owner }
 
     # On_action - Pre planet creation
-    fire_on_action = {
-        on_action = nmod_on_arkship_pre_unpack
+    event_target:nmod_static_arkship_source = {
+        fire_on_action = {
+            on_action = nmod_on_arkship_pre_unpack
+        }
     }
 
     #Planet Creation
@@ -45,34 +47,42 @@ nmod_unpack_planet = {
     }
 
     # On_action - Pre colony creation
-    fire_on_action = {
-        on_action = nmod_on_arkship_unpack_planet
-        scopes = { from = event_target:nmod_static_arkship_target }
+    event_target:nmod_static_arkship_source = {
+        save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_static_arkship_target
+        fire_on_action = {
+            on_action = nmod_on_arkship_unpack_planet
+            scopes = { from = event_target:nmod_static_arkship_target }
+        }
     }
 
     # Colony Creation
-    event_target:nmod_last_created_arkship_planet= {
+    event_target:nmod_last_created_arkship_planet = {
         random_owned_pop = { save_event_target_as = nmod_species_to_spawn }
         create_colony = {
             owner = event_target:nmod_arkship_fleet_owner
             species = event_target:nmod_species_to_spawn
             ethos = random
         }
-    }
-    # This creates an unwanted extra pop, remove it
-    last_created_pop = {
-        kill_pop = yes
+        # This creates an unwanted extra pop, remove it
+        last_created_pop = {
+            kill_pop = yes
+        }
     }
 
     # On_action - Post colony creation
-    fire_on_action = {
-        on_action = nmod_on_arkship_unpack_colony
-        scopes = { from = event_target:nmod_static_arkship_target }
+    event_target:nmod_static_arkship_source = {
+        fire_on_action = {
+            on_action = nmod_on_arkship_unpack_colony
+            scopes = { from = event_target:nmod_static_arkship_target }
+        }
     }
 
     #turn ship into starbase
-    nmod_change_arkship_state = { STATE = starbase }
-
+    event_target:nmod_static_arkship_source = {
+        nmod_change_arkship_state = { STATE = starbase }
+    }
+        
+    
     # On_action - Post Arkship Conversion
     event_target:nmod_static_arkship_target = {
         fire_on_action = {
