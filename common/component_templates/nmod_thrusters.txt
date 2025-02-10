@@ -31,7 +31,7 @@ utility_component_template = {
 
 	prerequisites = {  }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_mobile_shipyard }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4  }
 	upgrades_to = "nmod_arkship_thruster_2"
 
 	ai_weight = {
@@ -58,7 +58,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_2" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_mobile_shipyard }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4  }
 	upgrades_to = "nmod_arkship_thruster_3"
 
 	ai_weight = {
@@ -85,7 +85,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_3" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_mobile_shipyard }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4  }
 	upgrades_to = "nmod_arkship_thruster_4"
 
 	ai_weight = {
@@ -112,7 +112,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_thrusters_4" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_mobile_shipyard }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4  }
 	upgrades_to = "nmod_arkship_thruster_5"
 
 	ai_weight = {
@@ -139,7 +139,7 @@ utility_component_template = {
 
 	prerequisites = { "tech_dark_matter_propulsion" }
 	component_set = "thruster_components"
-	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_mobile_shipyard }
+	size_restriction = { nmod_arkship_ship_1 nmod_arkship_ship_2 nmod_arkship_ship_3 nmod_arkship_ship_4 nmod_arkship_starbase_1 nmod_arkship_starbase_2 nmod_arkship_starbase_3 nmod_arkship_starbase_4  }
 
 	ai_weight = {
 		weight = 5

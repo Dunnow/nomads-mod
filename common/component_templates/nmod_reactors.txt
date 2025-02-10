@@ -2,33 +2,33 @@
 #	POWER	#
 #############
 
-@arkship_1_power_1 = 280
-@arkship_1_power_2 = 360
-@arkship_1_power_3 = 480
-@arkship_1_power_4 = 620
-@arkship_1_power_5 = 800
-@arkship_1_power_6 = 1030
+@arkship_1_power_1 = 420
+@arkship_1_power_2 = 540
+@arkship_1_power_3 = 720
+@arkship_1_power_4 = 930
+@arkship_1_power_5 = 1200
+@arkship_1_power_6 = 1545
 
-@arkship_2_power_1 = 550
-@arkship_2_power_2 = 720
-@arkship_2_power_3 = 950
-@arkship_2_power_4 = 1250
-@arkship_2_power_5 = 1550
-@arkship_2_power_6 = 2000
+@arkship_2_power_1 = 825
+@arkship_2_power_2 = 1080
+@arkship_2_power_3 = 1425
+@arkship_2_power_4 = 1875
+@arkship_2_power_5 = 2325
+@arkship_2_power_6 = 3000
 
-@arkship_3_power_1 = 1100
-@arkship_3_power_2 = 1450
-@arkship_3_power_3 = 1900
-@arkship_3_power_4 = 2500
-@arkship_3_power_5 = 3200
-@arkship_3_power_6 = 4200
+@arkship_3_power_1 = 1650
+@arkship_3_power_2 = 2175
+@arkship_3_power_3 = 2850
+@arkship_3_power_4 = 3750
+@arkship_3_power_5 = 4800
+@arkship_3_power_6 = 6300
 
-@arkship_4_power_1 = 3850
-@arkship_4_power_2 = 5000
-@arkship_4_power_3 = 6500
-@arkship_4_power_4 = 8460
-@arkship_4_power_5 = 11000
-@arkship_4_power_6 = 14300
+@arkship_4_power_1 = 5775
+@arkship_4_power_2 = 7500
+@arkship_4_power_3 = 9750
+@arkship_4_power_4 = 12690
+@arkship_4_power_5 = 16500
+@arkship_4_power_6 = 21450
 
 #############
 #	COST	#

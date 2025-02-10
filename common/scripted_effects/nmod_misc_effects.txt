@@ -1,27 +1,3 @@
-# Planet scope, spawns a mobile shipyard in orbit
-nmod_spawn_mobile_shipyard = {
-    save_event_target_as = nmod_mobile_shipyard_spawn_point
-    create_fleet = {
-        name = nmod_mobile_shipyard_fleet_name
-        settings = {
-            can_upgrade = no
-            can_change_composition = no
-            can_change_leader = no
-            uses_naval_capacity = no
-            spawn_debris = no
-        }
-        effect = {
-            set_owner = prevprev.solar_system.owner
-            create_ship = {
-                name = nmod_mobile_shipyard_ship_name
-                random_existing_design = nmod_mobile_shipyard
-                prefix = no
-            }
-            set_location = event_target:nmod_mobile_shipyard_spawn_point
-        }
-    }
-}
-
 # Country scope, sets the country to be a nomad_default type country
 # This effect is three scripted effects deep, so be conscious of where it's used as stellaris only supports 5 levels.
 nmod_set_country_type = {
