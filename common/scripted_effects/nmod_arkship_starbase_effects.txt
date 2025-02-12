@@ -105,6 +105,9 @@ nmod_spawn_arkship_starbase = {
 					set_fleet_flag = nmod_arkship_fleet
 					save_global_event_target_as = nmod_last_created_arkship_fleet
 					save_global_event_target_as = nmod_arkship_fleet_of_@event_target:nmod_arkship_planet
+					every_owned_ship = {
+						set_name = event_target:nmod_arkship_planet
+					}					
 				}
 			}
 		}

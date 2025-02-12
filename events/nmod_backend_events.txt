@@ -331,8 +331,7 @@ planet_event = {
 	}
 
     immediate = {
-		remove_all_buildings = yes
-		add_BUILDING = nmod_arkship_capital
+		nmod_arkship_constructs_init = yes
 		set_planet_flag = colony_event # This is to prevent colony events appearing
     }
 }
