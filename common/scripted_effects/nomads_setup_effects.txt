@@ -7,7 +7,7 @@ nmod_arkship_constructs_init = {
     nmod_set_default_arkship_deposits = yes
 
     set_planet_flag = nomad_mod_arkship
-    set_planet_size = 12
+    # set_planet_size = 12 #now variable
 }
 
 nmod_clear_starting_stations = {
