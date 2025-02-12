@@ -48,6 +48,9 @@ nmod_arkship_ship_3 = {
 		BUILDINGS = 4
 		PLATFORMS = 12
 	}
+
+
+	enable_3dview_in_ship_browser = yes #if yes, ship design will have a 3d view in the ship browser
 }
 
 nmod_arkship_ship_4 = {
@@ -65,6 +68,8 @@ nmod_arkship_ship_4 = {
 		BUILDINGS = 5
 		PLATFORMS = 20
 	}
+
+	enable_3dview_in_ship_browser = yes #if yes, ship design will have a 3d view in the ship browser
 }
 
 
