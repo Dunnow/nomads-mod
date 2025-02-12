@@ -60,44 +60,44 @@ nmod_arkship_shipyard = {
 	}
 }
 
-# global modifiers broken, disabled for now
-# nmod_arkship_anchorage = {
-# 	#transport ship
-# 	icon = "GFX_starbase_anchorage"
-# 	section = "NMOD_ARKSHIP_ANCHORAGE_SECTION"
-# 	construction_days = 180
-# 	potential = {
-# 		nmod_starbase_is_arkship = yes
-# 	}
-# 	resources = {
-# 		category = starbase_modules
-# 		cost = {
-# 			alloys = 100
-# 		}
-# 		upkeep = {
-# 			energy = 2
-# 		}
-# 	}
+nmod_arkship_anchorage = {
+	#transport ship
+	icon = "GFX_starbase_anchorage"
+	section = "NMOD_ARKSHIP_ANCHORAGE_SECTION"
+	construction_days = 180
+	potential = {
+		nmod_starbase_is_arkship = yes
+	}
+	resources = {
+		category = starbase_modules
+		cost = {
+			alloys = 100
+		}
+		upkeep = {
+			energy = 2
+		}
+	}
 
-# 	station_modifier = {
-# 		starbase_defense_platform_capacity_add = 2
-# 	}
+	station_modifier = {
+		starbase_defense_platform_capacity_add = 2
+	}
 
-# 	country_modifier = {
-# 		country_naval_cap_add = 4
-# 	}
-# 	triggered_country_modifier = {
-# 		potential = {
-# 			is_scope_valid = yes
-# 			has_starbase_building = naval_logistics_office
-# 		}
-# 		country_naval_cap_add = 2
-# 	}
+	country_modifier = {
+		country_naval_cap_add = 4
+	}
 
-# 	ai_weight = {
-# 		weight = 100
-# 	}
-# }
+	triggered_country_modifier = {
+		potential = {
+			is_scope_valid = yes
+			has_starbase_building = naval_logistics_office
+		}
+		country_naval_cap_add = 2
+	}
+
+	ai_weight = {
+		weight = 100
+	}
+}
 
 nmod_arkship_habitation = {
 	icon = "GFX_orbitalring_module_habitation"
@@ -107,8 +107,6 @@ nmod_arkship_habitation = {
 		nmod_starbase_is_arkship = yes
 	}
 
-	#TODO! Apply max districts to planet
-
 	resources = {
 		category = starbase_modules
 		cost = {
@@ -117,6 +115,25 @@ nmod_arkship_habitation = {
 		}
 		upkeep = {
 			energy = 2
+		}
+	}
+
+	planet_modifier = {
+		planet_max_districts_add = 1
+	}
+
+	replaceable = {
+		custom_tooltip = {
+			fail_text = arkship_habitation_districts_maxed_out
+			OR = { # to keep tooltip from showing up when no module is built yet
+				NOT = { has_starbase_module = nmod_arkship_habitation }
+				AND = {
+					has_starbase_module = nmod_arkship_habitation
+					planet = {
+						num_free_districts = { type = any value >= 1 }
+					}
+				}
+			}
 		}
 	}
 
@@ -149,19 +166,8 @@ nmod_arkship_vivarium_tank = {
 		}
 	}
 
-	triggered_country_modifier = {
-		potential = {
-			always = yes
-		}
+	country_modifier = {
 		country_vivarium_max_capacity_add = 10
-		
-	}
-
-	triggered_country_modifier = {
-		potential = {
-			is_scope_valid = yes
-		}
-		country_vivarium_max_capacity_add = 20	
 	}
 
 	orbit_modifier = {

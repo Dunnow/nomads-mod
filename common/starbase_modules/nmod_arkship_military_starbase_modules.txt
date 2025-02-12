@@ -1,5 +1,4 @@
-
-arkship_artillery = {
+nmod_arkship_artillery = {
 	icon = GFX_spaceport_modules
 	section = "NMOD_ARKSHIP_ARTILLERY_SECTION"
 	construction_days = 180
@@ -40,7 +39,7 @@ arkship_artillery = {
 	}
 }
 
-arkship_broadside = {
+nmod_arkship_broadside = {
 	icon = GFX_spaceport_modules
 	section = "NMOD_ARKSHIP_BROADSIDE_SECTION"
 	construction_days = 180
@@ -71,7 +70,7 @@ arkship_broadside = {
 	}
 }
 
-arkship_hanger = {
+nmod_arkship_hanger = {
 	icon = "GFX_starbase_hangar_bay"
 	section = "NMOD_ARKSHIP_HANGER_SECTION"
 	construction_days = 180
@@ -109,7 +108,7 @@ arkship_hanger = {
 	}
 }
 
-arkship_screen = {
+nmod_arkship_screen = {
 	icon = GFX_spaceport_modules
 	section = "NMOD_ARKSHIP_SCREEN_SECTION"
 	construction_days = 180

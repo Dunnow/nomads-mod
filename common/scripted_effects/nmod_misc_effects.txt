@@ -456,11 +456,130 @@ nmod_create_arkship_planet = {
                     value = $TIER|1$
                 }
     
+                [[GRAPHICAL_CULTURE]
                 set_planet_entity = {
-                    entity = "nmod_arkship_1_core_entity" #todo, scale on tier
-                    graphical_culture = $GRAPHICAL_CULTURE|mammalian_01$
+                    entity = "mammalian_01_nmod_arkship_$TIER|1$_core_entity"
                 }
+                ]
+
+                [[GRAPHICAL_CULTURE]
+                set_planet_entity = {
+                    entity = "nmod_arkship_$TIER|1$_core_entity"
+                    graphical_culture = $GRAPHICAL_CULTURE$
+                }
+                ]
             }
         }
     }}
+}
+
+
+#target scope (typically country)
+# used for packup to get the before packup modifier
+nmod_store_arkship_modifier = {
+    export_modifier_to_variable = {
+        modifier = $MODIFIER$
+        variable = nmod_temp_$MODIFIER$
+    }
+}
+
+#target scope (typically country)
+#requires nmod_temp_$MODIFIER$ to already be set.
+# use for packup to get the after packup modifier
+nmod_reapply_lost_modifier = {
+    #save passed scopes at start
+    $ARKFLEET$ = { save_event_target_as = nmod_arkfleet_target }
+
+    #check temp is set on this scope
+    if = {
+        limit = { NOT = { is_variable_set = nmod_temp_$MODIFIER$ } }
+        log_error = "UNABLE TO REAPPLY LOST MODIFIER: nmod_temp_$MODIFIER$ is not set"
+        break = yes
+    }
+
+    #subtract to get the difference
+    subtract_variable = {
+        which = nmod_temp_$MODIFIER$
+        value = modifier:$MODIFIER$
+    }
+
+    #store this diff on the arkship
+    event_target:nmod_arkfleet_target = {
+        set_variable = {
+            which = nmod_$MODIFIER$
+            value = prev.nmod_temp_$MODIFIER$
+        }
+    }
+
+    if = {
+        #remove prev modifier
+        limit = { has_modifier = nmod_static_modifier_$MODIFIER$ }
+        remove_modifier = nmod_static_modifier_$MODIFIER$        
+    }
+
+    # add diff to prev modifier
+
+    if = {
+        limit = { is_variable_set = nmod_$MODIFIER$}
+        change_variable = {
+            which = nmod_$MODIFIER$
+            value = nmod_temp_$MODIFIER$
+        }
+    }
+    else = {
+        set_variable = {
+            which = nmod_$MODIFIER$
+            value = nmod_temp_$MODIFIER$
+        }
+    }
+
+    #reapply modifier with new value
+    add_modifier = {
+        modifier = nmod_static_modifier_$MODIFIER$  
+        mult = nmod_$MODIFIER$
+    }
+
+    #clear temp
+    clear_variable = nmod_temp_$MODIFIER$
+}
+
+#target scope (typically country)
+# used for unpacking to get the before unpacking modifier
+nmod_undo_stored_arkship_modifier = {
+    #save passed scopes at start
+    $ARKFLEET$ = {
+        save_event_target_as = nmod_arkfleet_target 
+        #check if the modifier is set on the arkship
+        if = {
+            limit = { NOT = { is_variable_set = nmod_$MODIFIER$ } }
+            log_error = "UNABLE TO RESTORE ARKSHIP MODIFIER: nmod_$MODIFIER$ is not set on arkship"
+            break = yes
+        }
+    }
+
+    
+    #check if the modifier is set on the target
+    if = {
+        limit = { NOT = { is_variable_set = nmod_$MODIFIER$ } }
+        log_error = "UNABLE TO RESTORE ARKSHIP MODIFIER: nmod_$MODIFIER$ is not set on target"
+        break = yes
+    }
+
+    #subtract the arkship modifier from the current modifier
+    subtract_variable = {
+        which = nmod_$MODIFIER$
+        value = event_target:nmod_arkfleet_target.nmod_$MODIFIER$
+    }
+
+    if = {
+        #remove prev modifier
+        limit = { has_modifier = nmod_static_modifier_$MODIFIER$ }
+        remove_modifier = nmod_static_modifier_$MODIFIER$        
+    }
+    
+    #reapply modifier with new value
+    add_modifier = {
+        modifier = nmod_static_modifier_$MODIFIER$  
+        mult = nmod_$MODIFIER$
+    }
 }

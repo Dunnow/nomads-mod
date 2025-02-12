@@ -1,0 +1,19 @@
+
+nmod_static_modifier_country_naval_cap_add = {
+	country_naval_cap_add = 1
+	hide_from_country_list = yes
+}
+
+nmod_static_modifier_country_edict_fund_add = {
+	country_edict_fund_add = 1
+	hide_from_country_list = yes
+}
+
+nmod_static_modifier_country_resource_max_add = {
+	country_resource_max_add = 1
+	hide_from_country_list = yes
+}
+nmod_static_modifier_country_vivarium_max_capacity_add = {
+	country_vivarium_max_capacity_add = 1
+	hide_from_country_list = yes
+}

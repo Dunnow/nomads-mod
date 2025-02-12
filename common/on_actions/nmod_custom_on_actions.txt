@@ -26,6 +26,14 @@
 
 
 
+#currently arkships breakdown and rebuild buildings/modules on the target.
+#starbase scope (target), from = starbase (origin)
+nmod_on_arkship_conversion = {
+	events = {
+		nmod_backend.1 # copy buildings to starbase/ship 
+	}
+}
+
 
 ##########
 # PACKUP #
@@ -34,20 +42,35 @@
 # planet_scope, from = fleet (starbase)
 nmod_on_arkship_pre_packup = {
 	events = {
+		nmod_packup_events.0 # store select lost modifiers before embarking
 	}
 }
 
-# Called when things are getting loaded into the arkship
+# Called after ships gets converted, WARNING: things may have been destroyed,
 # planet scope, from = fleet (ship)
 nmod_on_arkship_packup = {
 	events = {
+		nmod_packup_events.102 # save district modifiers 
+		nmod_packup_events.103 # save colony designation
 	}
 }
 
-# Called after colony gets deleted and ship gets converted (new or existing)
+# duplicate arkship packup, mainly used for destructive processes
+# planet scope, from = fleet (ship)
+nmod_on_arkship_packup_delayed = {
+	events = {
+		nmod_packup_events.201 # #encode/move pops onto ship
+		nmod_packup_events.202 # save constructs
+		nmod_packup_events.203 # save governor
+	}
+}
+
+# Called after colony gets deleted 
 # fleet scope (ship)
 nmod_on_arkship_post_packup = {
 	events = {
+		nmod_packup_events.300 # apply select lost modifiers by embarking
+		nmod_packup_events.301 # resolve system ownership
 	}
 }
 
@@ -68,8 +91,7 @@ nmod_unpack_planet_action = {
 # fleet scope (ship)
 nmod_on_arkship_pre_unpack = {
 	events = {
-		#nothing yet, might need to do something here tho so here for ease of us.
-		#also might be redudant cuz of the arkships planet_action
+		nmod_unpack_events.0 # remove stored modifiers lost during embark
 	}
 }
 

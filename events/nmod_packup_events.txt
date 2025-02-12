@@ -1,1 +1,266 @@
-# TODO, use new on-action system and move events that called "saving" here
+namespace = nmod_packup_events
+
+#########################################
+# 0-99 Pre Packup Events                #
+# planet scope, from = fleet (starbase) #
+#########################################
+# nmod_on_arkship_pre_packup
+
+# store subset of country_modifiers that can be reapplied after.
+planet_event = {
+	id = nmod_packup_events.0
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		owner = {
+			#just a subset of possible modifiers, 
+			nmod_store_arkship_modifier = { MODIFIER = country_naval_cap_add }
+			nmod_store_arkship_modifier = { MODIFIER = country_edict_fund_add }
+			nmod_store_arkship_modifier = { MODIFIER = country_resource_max_add }
+			nmod_store_arkship_modifier = { MODIFIER = country_vivarium_max_capacity_add }
+		}
+	}
+}
+
+
+#########################################
+# 100-199 Packup Events                 #
+# planet scope, from = fleet (ship)     #
+#########################################
+# nmod_on_arkship_packup 
+
+#store district modifiers 
+planet_event = {
+	id = nmod_packup_events.102
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = { limit = { has_modifier = nmod_research_specialty }
+			from = { set_fleet_flag = "nmod_research_specialty_flag" }
+		}
+		if = { limit = { has_modifier = nmod_industry_specialty }
+			from = { set_fleet_flag = "nmod_industry_specialty_flag" }
+		}
+		if = { limit = { has_modifier = nmod_energy_specialty }
+			from = { set_fleet_flag = "nmod_energy_specialty_flag" }
+		}
+		if = { limit = { has_modifier = nmod_mining_specialty }
+			from = { set_fleet_flag = "nmod_mining_specialty_flag" }
+		}
+		if = { limit = { has_modifier = nmod_agriculture_specialty }
+			from = { set_fleet_flag = "nmod_agriculture_specialty_flag"  }
+		}
+		if = { limit = { has_modifier = nmod_culture_specialty }
+			from = { set_fleet_flag = "nmod_culture_specialty_flag"  }
+		}
+	}
+}
+
+#store colony designation
+planet_event = {
+	id = nmod_packup_events.103
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Save the capital
+		if = {
+			limit = {
+				AND = {
+					is_capital = yes
+					NOT = { owner = { any_owned_fleet = { has_fleet_flag = nmod_capital_ark }}}
+				}
+			}
+			from = { set_fleet_flag = nmod_capital_ark}
+		}
+		switch = {
+			trigger = has_designation
+			nmod_ark_default = {
+				from = { set_fleet_flag = "nmod_ark_default" }
+			}
+			nmod_ark_trade = {
+				from = { set_fleet_flag = "nmod_ark_trade" }
+			}
+			nmod_ark_mining = {
+				from = { set_fleet_flag = "nmod_ark_mining" }
+			}
+			nmod_ark_farming = {
+				from = { set_fleet_flag = "nmod_ark_farming" }
+			}
+			nmod_ark_energy = {
+				from = { set_fleet_flag = "nmod_ark_energy" }
+			}
+			nmod_ark_industrial = {
+				from = { set_fleet_flag = "nmod_ark_industrial" }
+			}
+			nmod_ark_foundry = {
+				from = { set_fleet_flag = "nmod_ark_foundry" }
+			}
+			nmod_ark_factory = {
+				from = { set_fleet_flag = "nmod_ark_factory" }
+			}
+			nmod_ark_bureau = {
+				from = { set_fleet_flag = "nmod_ark_bureau" }
+			}
+			nmod_ark_research = {
+				from = { set_fleet_flag = "nmod_ark_research" }
+			}
+			# Capital Classes
+			col_capital = {
+				from = { set_fleet_flag = "col_capital" }
+			}
+			col_capital_foundry = {
+				from = { set_fleet_flag = "col_capital_foundry" }
+			}
+			col_capital_factory = {
+				from = { set_fleet_flag = "col_capital_factory" }
+			}
+			col_capital_trade = {
+				from = { set_fleet_flag = "col_capital_trade" }
+			}
+			col_capital_extraction = {
+				from = { set_fleet_flag = "col_capital_extraction" }
+			}
+		}
+	}
+
+}
+
+#########################################
+# 200-299 Delayed Packup Events         #
+# planet scope, from = fleet (ship)     #
+#########################################
+# nmod_on_arkship_packup_delayed
+
+#encode/move pops onto ship
+planet_event = {
+	id = nmod_packup_events.201
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		every_owned_pop = {
+			species = {
+				if = { limit = { is_variable_set = nmod_species_pop_count }
+					change_variable = { which = nmod_species_pop_count value = 1 }
+				}
+				else = {
+					set_variable = { which = nmod_species_pop_count value = 1 }
+				}
+			}
+		}
+		# It might be possible to optimise this by going around and setting an ID on each species,
+		# then reiterating through so we know it's only one block of species pops at a time, but that's out of scope atm.
+		every_galaxy_species = {
+			nmod_encode_species_variables = { TARGET = from }
+		}
+	}
+}
+
+#save constructs
+planet_event = {
+	id = nmod_packup_events.202
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		fire_on_action = {
+			on_action = nmod_on_action_save_constructions
+			scopes = { from = this fromfrom = from }
+		}
+	}
+}
+
+#save governor
+planet_event = {
+	id = nmod_packup_events.203
+	hide_window = yes
+	is_triggered_only = yes 
+	immediate = {
+		if = { limit = { exists = leader }
+			leader = { set_leader_flag = nmod_was_previous_governor_of_@from }
+		}
+	}
+}
+
+
+
+#########################################
+# 300-399 Post Packup Events            #
+# fleet scope (ship)                    #
+#########################################
+# nmod_on_arkship_post_packup
+
+#recalculate change in modifier 
+fleet_event = {
+	id = nmod_packup_events.300
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		owner = {
+			nmod_reapply_lost_modifier = { MODIFIER = country_naval_cap_add ARKFLEET = root }
+			nmod_reapply_lost_modifier = { MODIFIER = country_edict_fund_add ARKFLEET = root }
+			nmod_reapply_lost_modifier = { MODIFIER = country_resource_max_add ARKFLEET = root }
+			nmod_reapply_lost_modifier = { MODIFIER = country_vivarium_max_capacity_add ARKFLEET = root }
+		}
+	}
+}
+
+#resolve system ownership
+fleet_event = {
+	id = nmod_packup_events.301
+	hide_window = yes
+	is_triggered_only = yes
+	immediate = {
+		solar_system = {
+			#if any system colonies found we can just return early
+			if = {
+				limit = {
+					count_system_colony = {
+						count > 0
+					}
+				}
+				break = yes
+			}
+
+			remove_star_flag = nmod_increased_extraction
+			starbase = {
+				save_event_target_as = nmod_starbase_to_resolve
+				if = {
+					limit = {
+						any_playable_country = {
+							event_target:nmod_starbase_to_resolve = {
+								has_starbase_flag = "nmod_previously_owned_by@prev"
+							}
+						}
+					}
+					random_playable_country = {
+						limit = {
+							event_target:nmod_starbase_to_resolve = {
+								has_starbase_flag = "nmod_previously_owned_by@prev"
+							}
+						}
+						event_target:nmod_starbase_to_resolve = {
+							set_owner = prev
+							remove_starbase_flag = nmod_previously_owned_by@prev
+						}
+					}
+				}
+				else = {
+					# Deletes the starbase
+					if = {
+						limit = {
+							AND = {
+								has_starbase_flag = nmod_temp_starbase
+								 # We don't give back starbases as those where upgraded by the nomads
+								NOT = { has_starbase_size > starbase_outpost}
+							}
+						}
+						fleet = { delete_fleet = this }
+					}
+				}
+			}
+
+		}
+	}
+}

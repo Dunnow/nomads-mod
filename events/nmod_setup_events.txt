@@ -73,7 +73,7 @@ country_event = {
         }
 
         capital_scope = {
-            nmod_create_arkship_starbase = yes
+            nmod_spawn_arkship_starbase = { TIER = 1 LOCATION = this }
         }
     }
 }

@@ -1,13 +1,9 @@
-# TODO: generise into something like:
-#  - Encode VAR on ORIGIN to flags on TARGET
-#  - Decode flags on ORIGIN to VAR on TARGET
-# - also need to pass through FLAG_TYPE
-
-# something like: target = { set_FLAG_TYPE = $VAR$_BinaryValue_@event_target:$ORIGIN$ }
-
 #Encode species
 nmod_encode_species_variables = {
-    set_species_flag = nmod_pops_aboard_@event_target:nmod_arkship_target
+    $TARGET$ = {
+        save_event_target_as = encode_target
+    }
+    set_species_flag = nmod_pops_aboard_@event_target:encode_target
     # It's a 16 bit integer, max supported is 65k pops per species
     inline_script = {
         script = nmod_inline_scripts/encode_species_variable
@@ -147,4 +143,23 @@ nmod_decode_species_variables = {
         VALUE = 1
     }
     remove_species_flag = nmod_pops_aboard_@prev
+}
+
+
+nmod_increment_pop_count_variable = {
+    if = {
+        limit = {
+            is_variable_set = nmod_species_pop_count
+        }
+        change_variable = {
+            which = nmod_species_pop_count
+            value = 1
+        }
+    }
+    else = {
+        set_variable = {
+            which = nmod_species_pop_count
+            value = 1
+        }
+    }
 }
