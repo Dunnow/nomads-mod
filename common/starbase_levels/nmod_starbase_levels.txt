@@ -67,7 +67,7 @@ starbase_level_nmod_arkship_ship_4 = {
 	}
 	upgrade_possible = {
 		custom_tooltip = {
-			text = nmod_upgrade_ark_ascension_perk_fail
+			text = nmod_requires_craftworlds_ap_fail
 			always = no
 		}
 		custom_tooltip = {
@@ -150,7 +150,7 @@ starbase_level_nmod_arkship_starbase_4 = {
 	}
 	upgrade_possible = {
 		custom_tooltip = {
-			text = nmod_upgrade_ark_ascension_perk_fail
+			text = nmod_requires_craftworlds_ap_fail
 			always = no
 		}
 		custom_tooltip = {

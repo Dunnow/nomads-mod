@@ -51,6 +51,12 @@
  decision_nmod_specialise_arkship_desc: "With space aboard at a premium, careful decisions must be made on to use it best."
  nmod_embark_ship_tt: "The §Y[This.GetName]§! will become a §YMobile Arkship§!."
  nmod_specialise_ship_tt: "Select up to §Y4§! §HSpecialisations§!, enabling the construction of dedicated §HDistricts§!."
+ decision_nmod_rebuild_starbase: "Rebuild Interstellar Infrastructure"
+ decision_nmod_rebuild_starbase_desc: "Initiate the reconstruction of the Interstellar Infrastructure to restore this arkship to operational capabilities."
+ decision_nmod_upgrade_arkship_1: "Upgrade Arkship"
+ decision_nmod_upgrade_arkship_1_desc: "Enhance the arkship with additional facilities and improved systems."its
+ decision_nmod_upgrade_arkship_2: "Upgrade Arkship"
+ decision_nmod_upgrade_arkship_2_desc: "Further upgrade the arkship to increase its efficiency and capabilities."
 
  # Tooltips
  nmod_too_many_specialties_tt: "Number of chosen Specialties is less than §Y4§!"
@@ -231,6 +237,19 @@
  nmod_mobile_shipyard_dark_matter_reactor: "$DARK_MATTER_REACTOR$"
  nmod_mobile_shipyard_dark_matter_reactor_DESC: "$DARK_MATTER_REACTOR_DESC$"
 
+ NMOD_ARKSHIP_1_FISSION_REACTOR: "$FISSION_REACTOR$" 
+ NMOD_ARKSHIP_1_FISSION_REACTOR_DESC: "$FISSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_1_FUSION_REACTOR: "$FUSION_REACTOR$"
+ NMOD_ARKSHIP_1_FUSION_REACTOR_DESC: "$FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_1_COLD_FUSION_REACTOR: "$COLD_FUSION_REACTOR$"
+ NMOD_ARKSHIP_1_COLD_FUSION_REACTOR_DESC: "$COLD_FUSION_REACTOR_DESC$"
+ NMOD_ARKSHIP_1_ANTIMATTER_REACTOR: "$ANTIMATTER_REACTOR$"
+ NMOD_ARKSHIP_1_ANTIMATTER_REACTOR_DESC: "$ANTIMATTER_REACTOR_DESC$"
+ NMOD_ARKSHIP_1_ZERO_POINT_REACTOR: "$ZERO_POINT_REACTOR$"
+ NMOD_ARKSHIP_1_ZERO_POINT_REACTOR_DESC: "$ZERO_POINT_REACTOR_DESC$"
+ NMOD_ARKSHIP_1_DARK_MATTER_REACTOR: "$DARK_MATTER_REACTOR$"
+ NMOD_ARKSHIP_1_DARK_MATTER_REACTOR_DESC: "$DARK_MATTER_REACTOR_DESC$"
+
  NMOD_ARKSHIP_2_FISSION_REACTOR: "$FISSION_REACTOR$"
  NMOD_ARKSHIP_2_FISSION_REACTOR_DESC: "$FISSION_REACTOR_DESC$"
  NMOD_ARKSHIP_2_FUSION_REACTOR: "$FUSION_REACTOR$"
@@ -388,7 +407,42 @@
  nmod_arkship_unity_income: "Arkship Unity Income"
  nmod_arkship_volatile_motes_income: "Arkship Volatile Motes Income"
 
-
  # Custom triggers
+ nmod_requires_interstellar_infrastructure: "Requires assembled and operational Interstellar Infrastructure"
+ nmod_requires_craftworlds_ap_fail: "Requires the §YCraftworlds§! Ascension Perk"
+ arkship_habitation_districts_maxed_out: "Maximum Habitation Districts Reached"
 
- requires_interstellar_infrastructure: "Requires assembled and operational Interstellar Infrastructure"
+
+ # Starbase Buildings
+ sm_arkship_docks: "Arkship Docks"
+ sm_arkship_docks_desc: "A docking facility for arkships, allowing for maintenance and resupply operations."
+
+ # Starbase modules
+ sm_nmod_arkship_artillery: "Arkship Artillery Armaments"
+ sm_nmod_arkship_artillery_desc: "Heavy artillery systems designed to provide long-range firepower for the arkship."
+ sm_nmod_arkship_broadside: "Arkship Gun Batteries"
+ sm_nmod_arkship_broadside_desc: "Medium range weaponry for the arkship, useful in times of battle"
+ sm_nmod_arkship_hanger: "Arkship Strikecraft Hangar"
+ sm_nmod_arkship_hanger_desc: "A hangar bay for housing and deploying Strikecraft."
+ sm_nmod_arkship_screen: "Arkship Point Defense"
+ sm_nmod_arkship_screen_desc: "Short ranged weaponry and point defence, designed to protect the arkship from incoming threats."
+ sm_nmod_arkship_shipyard: "Arkship Shipyard"
+ sm_nmod_arkship_shipyard_desc: "$sm_shipyard_desc$"
+ sm_nmod_arkship_hatchery: "Arkship Hatchery"
+ sm_nmod_arkship_hatchery_desc: "$sm_hatchery_desc$"
+ sm_nmod_arkship_beastport: "Arkship Beastport"
+ sm_nmod_arkship_beastport_desc: "$sm_beastport_desc$"
+ sm_nmod_arkship_vivarium_tank: "Arkship Vivarium Tank"
+ sm_nmod_arkship_vivarium_tank_desc: "$sm_vivarium_tank_desc$"
+ sm_nmod_arkship_anchorage: "Arkship Anchorage"
+ sm_nmod_arkship_anchorage_desc: "$sm_anchorage_desc$"
+ sm_nmod_arkship_habitation: "Arkship Habitation"
+ sm_nmod_arkship_habitation_desc: "Living quarters for the arkship's population, ensuring their comfort and well-being."
+
+ sm_nmod_arkship_hatchery_capacity_add_tt: "$sm_hatchery$ Cloning Capacity: §G+2§!"
+ sm_nmod_arkship_beastport_capacity_add_tt: "$sm_beastport$ Build and Cloning Capacity: §G+2§!"
+
+ nmod_static_modifier_country_naval_cap_add: "Embarked Arkships"
+ nmod_static_modifier_country_edict_fund_add: "Embarked Arkships"
+ nmod_static_modifier_country_resource_max_add: "Embarked Arkships"
+ nmod_static_modifier_country_vivarium_max_capacity_add: "Embarked Arkships"

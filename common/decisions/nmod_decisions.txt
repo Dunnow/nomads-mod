@@ -31,7 +31,7 @@ decision_nmod_embark_ship = {
 
 	allow = {
 		custom_tooltip = {
-			fail_text = "requires_interstellar_infrastructure"
+			fail_text = "nmod_requires_interstellar_infrastructure"
 			exists = event_target:nmod_arkship_fleet_of_@this
 		}
 	}
