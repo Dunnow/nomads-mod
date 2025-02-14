@@ -14,6 +14,12 @@ def get_building_names(buildings_path):
         for file in os.listdir(buildings_path):
             if os.path.isfile(os.path.join(buildings_path, file)):
                 f = open(buildings_path+file, 'r')
+                first_line = f.readline().strip()
+                if first_line.startswith("# Irony"):
+                    return building_list
+                f.close()
+
+                f = open(buildings_path+file, 'r')
                 # We only assume lines at this level are building definitions
                 indent_level = 0
                 buffer = ""
@@ -79,6 +85,12 @@ def get_starbase_buildings_names(starbase_buildings_path):
     try:
         for file in os.listdir(starbase_buildings_path):
             if os.path.isfile(os.path.join(starbase_buildings_path, file)):
+                f = open(starbase_buildings_path+file, 'r')
+                first_line = f.readline().strip()
+                if first_line.startswith("# Irony"):
+                    return starbase_building_list
+                f.close()
+
                 f = open(starbase_buildings_path+file, 'r')
                 # We only assume lines at this level are starbase building definitions
                 indent_level = 0
