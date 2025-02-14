@@ -49,14 +49,17 @@
  decision_nmod_embark_ship_desc: "We must once more break orbit and chart a course to new stars."
  decision_nmod_specialise_arkship: "Specialise Arkship"
  decision_nmod_specialise_arkship_desc: "With space aboard at a premium, careful decisions must be made on to use it best."
- nmod_embark_ship_tt: "The §Y[This.GetName]§! will become a §YMobile Arkship§!."
+ nmod_embark_ship_tt: "The §Y[This.GetName]§! will become a §YMobile Arkship§!.\n\n$nmod_embark_ship_warning$"
+ nmod_embark_ship_warning: "§RWARNING§!: Starbase and Building queues will be lost! "
  nmod_specialise_ship_tt: "Select up to §Y4§! §HSpecialisations§!, enabling the construction of dedicated §HDistricts§!."
  decision_nmod_rebuild_starbase: "Rebuild Interstellar Infrastructure"
  decision_nmod_rebuild_starbase_desc: "Initiate the reconstruction of the Interstellar Infrastructure to restore this arkship to operational capabilities."
  decision_nmod_upgrade_arkship_1: "Upgrade Arkship"
- decision_nmod_upgrade_arkship_1_desc: "Enhance the arkship with additional facilities and improved systems."its
+ decision_nmod_upgrade_arkship_1_desc: "Enhance the arkship with additional facilities and improved systems."
+ decision_nmod_upgrade_arkship_1_tt: "The §Y[This.GetName]§! will gain:\n Planet size: §G+4§!\n Starbase Modules: §G+2§!\n Starbase Buildings: §G+1§!"
  decision_nmod_upgrade_arkship_2: "Upgrade Arkship"
  decision_nmod_upgrade_arkship_2_desc: "Further upgrade the arkship to increase its efficiency and capabilities."
+ decision_nmod_upgrade_arkship_2_tt: "The §Y[This.GetName]§! will gain:\n Planet size: §G+4§!\n Starbase Modules: §G+2§!\n Starbase Buildings: §G+1§!"
 
  # Tooltips
  nmod_too_many_specialties_tt: "Number of chosen Specialties is less than §Y4§!"
@@ -370,6 +373,17 @@
  mod_job_nmod_recycler_add: "$job_nmod_recycler$ Jobs"
  job_nmod_recycler_effect_desc: "£job_nmod_recycler£$job_nmod_recycler_plural$ turn §Y£consumer_goods£$consumer_goods$§! into $r_amenities$ and reduce §YPop Upkeep§!"
 
+ job_nmod_shipwright: "Shipwright"
+ job_nmod_shipwright_plural: "Shipwrights"
+ job_nmod_shipwright_desc: "Responsible for the construction and maintenance of ships within the arkship's fleet."
+ mod_job_nmod_shipwright_add: "$job_nmod_shipwright$ Jobs"
+ job_nmod_shipwright_effect_desc: "£job_nmod_shipwright£$job_nmod_shipwright_plural$ turn §Y£alloys£$alloys$§! into §Y£engineering_research£$engineering_research$§! and increases this Arkship's §Y$MOD_STARBASE_SHIPYARD_BUILD_SPEED_MULT$§!"
+
+ job_nmod_space_fauna_grower: "Space Fauna Rancher"
+ job_nmod_space_fauna_grower_plural: "Space Fauna Rancher"
+ job_nmod_space_fauna_grower_desc: "Responsible for cultivating and managing space fauna for various uses."
+ mod_job_nmod_space_fauna_grower_add: "$job_nmod_space_fauna_grower$ Jobs"
+ job_nmod_space_fauna_grower_effect_desc: "£job_nmod_space_fauna_grower£$job_nmod_space_fauna_grower_plural$ turn §Y£food£$food$§! into §Y£society_research£$society_research$§! and increases this Arkship's §Y$MOD_STARBASE_SHIPYARD_SPACE_FAUNA_BUILD_SPEED_MULT$§!"
 
 
  # Traits
@@ -379,7 +393,6 @@
  # Special Components
  arkship_component: "Arkship Component"
  nmod_arkship_component: "Arkship Component"
-
 
  # Descriptions
  nmod_upgrade_ark_via_planet_fail: "Failed to upgrade arkship via planet."
@@ -446,3 +459,6 @@
  nmod_static_modifier_country_edict_fund_add: "Embarked Arkships"
  nmod_static_modifier_country_resource_max_add: "Embarked Arkships"
  nmod_static_modifier_country_vivarium_max_capacity_add: "Embarked Arkships"
+
+ mod_arkship_starbase_shipyard_build_speed_mult: "$MOD_STARBASE_SHIPYARD_BUILD_SPEED_MULT$"
+ mod_arkship_starbase_shipyard_space_fauna_build_speed_mult: "$MOD_STARBASE_SHIPYARD_SPACE_FAUNA_BUILD_SPEED_MULT$"
