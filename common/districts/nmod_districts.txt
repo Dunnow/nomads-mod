@@ -27,6 +27,7 @@ district_nmod_housing = {
 
 	planet_modifier = {
 		planet_housing_add = 12
+		planet_max_buildings_add = 1
 	}
 	# TODO: This should give some jobs
 
