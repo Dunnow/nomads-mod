@@ -10,9 +10,14 @@ arkship_docks = {
 		nmod_starbase_is_arkship = yes
 	}
 
-	station_modifier = {
-		# starbase_module_capacity_add = -1
-		# starbase_building_capacity_add = -1
+	triggered_station_modifier = {
+		starbase_shipyard_build_speed_mult = 1.0
+		mult = planet.modifier:arkship_starbase_shipyard_build_speed_mult
+	}
+
+	triggered_station_modifier = {
+		starbase_shipyard_space_fauna_build_speed_mult = 1.0
+		mult = planet.modifier:arkship_starbase_shipyard_space_fauna_build_speed_mult
 	}
 
 	possible = {

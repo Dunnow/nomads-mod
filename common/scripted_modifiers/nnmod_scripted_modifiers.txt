@@ -1,0 +1,12 @@
+arkship_starbase_shipyard_build_speed_mult = {
+	icon = mod_starbase_shipyard_build_speed_mult
+	percentage = yes
+	good = yes
+	category = planet
+}
+arkship_starbase_shipyard_space_fauna_build_speed_mult = {
+	icon = mod_starbase_shipyard_space_fauna_build_speed_mult
+	percentage = yes
+	good = yes
+	category = planet
+}

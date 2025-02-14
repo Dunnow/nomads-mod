@@ -8,7 +8,7 @@ modifier = {
 	starbase_module_capacity_add = $MODULES$
 	starbase_building_capacity_add = $BUILDINGS$
 	starbase_defense_platform_capacity_add = $PLATFORMS$
-	starbase_shipyard_capacity_add = 1
+	# starbase_shipyard_capacity_add = 1
 	ship_sensor_range_add = 1
 }
 

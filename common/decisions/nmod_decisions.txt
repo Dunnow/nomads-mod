@@ -160,23 +160,27 @@ decision_nmod_upgrade_arkship_1 = {
 	}
 
 	effect = {
-		set_planet_size = 12
-		set_variable = {
-			which = arkship_planet_tier
-			value = 2
-		}
-		event_target:nmod_arkship_fleet_of_@this = {
-			nmod_set_arkship_tier = { TIER = 2 }
-			hidden_effect = {
-				set_variable = {
-					which = nmod_arkship_tier
-					value = 2
+		custom_tooltip = decision_nmod_upgrade_arkship_1_tt
+		hidden_effect = {
+			set_planet_size = 12
+			set_variable = {
+				which = arkship_planet_tier
+				value = 2
+			}
+			event_target:nmod_arkship_fleet_of_@this = {
+				nmod_set_arkship_tier = { TIER = 2 }
+				hidden_effect = {
+					set_variable = {
+						which = nmod_arkship_tier
+						value = 2
+					}
 				}
 			}
-		}
-		set_planet_entity = {
-			entity = "nmod_arkship_2_core_entity"
-			graphical_culture = this.owner
+			set_planet_entity = {
+				entity = "nmod_arkship_2_core_entity"
+				graphical_culture = this.owner
+			}
+			
 		}
 	}
 }
@@ -203,23 +207,26 @@ decision_nmod_upgrade_arkship_2 = {
 	}
 
 	effect = {
-		set_planet_size = 16
-		set_variable = {
-			which = arkship_planet_tier
-			value = 3
-		}
-		event_target:nmod_arkship_fleet_of_@this = {
-			nmod_set_arkship_tier = { TIER = 3 }
-			hidden_effect = {
-				set_variable = {
-					which = nmod_arkship_tier
-					value = 3
+		custom_tooltip = decision_nmod_upgrade_arkship_2_tt
+		hidden_effect = {
+			set_planet_size = 16
+			set_variable = {
+				which = arkship_planet_tier
+				value = 3
+			}
+			event_target:nmod_arkship_fleet_of_@this = {
+				nmod_set_arkship_tier = { TIER = 3 }
+				hidden_effect = {
+					set_variable = {
+						which = nmod_arkship_tier
+						value = 3
+					}
 				}
 			}
-		}
-		set_planet_entity = {
-			entity = "nmod_arkship_3_core_entity"
-			graphical_culture = this.owner
+			set_planet_entity = {
+				entity = "nmod_arkship_3_core_entity"
+				graphical_culture = this.owner
+			}
 		}
 	}
 } 
