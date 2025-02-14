@@ -317,7 +317,7 @@ nmod_space_fauna_grower = {
 	}
 
 	planet_modifier = {
-		nmod_starbase_shipyard_space_fauna_build_speed_mult = 0.1
+		arkship_starbase_shipyard_space_fauna_build_speed_mult = 0.1
 	}
 
 	resources = {

@@ -287,7 +287,6 @@ planet_event = {
 	}
 
     immediate = {
-		nmod_arkship_constructs_init = yes
 		set_planet_flag = colony_event # This is to prevent colony events appearing
     }
 }
@@ -299,6 +298,7 @@ planet_event = {
 	is_triggered_only = yes
 
 	trigger = {
+		is_planet_class = pc_nmod_arkship
 		NOT = { exists = event_target:nmod_arkship_fleet_of_@this }
 	}
 
@@ -307,6 +307,8 @@ planet_event = {
 			TIER = 1
 			LOCATION = root
 		}
+		nmod_arkship_constructs_init = yes
+		set_planet_flag = colony_event # This is to prevent colony events appearing
 	}
 }
 
