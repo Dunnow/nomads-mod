@@ -34,52 +34,8 @@ starbase_event = {
 			#Nmod: (TODO)
 		#nmod_transfer_building = 
 			#Vanilla:, most of these are disabled anyway, just automatically generated from all
-		nmod_transfer_building = { ORIGIN = from BUILDING = recruitment_office }
-		nmod_transfer_building = { ORIGIN = from BUILDING = crew_quarters }
-		nmod_transfer_building = { ORIGIN = from BUILDING = hydroponics_bay }
-		nmod_transfer_building = { ORIGIN = from BUILDING = resource_silo }
-		nmod_transfer_building = { ORIGIN = from BUILDING = nebula_refinery }
-		nmod_transfer_building = { ORIGIN = from BUILDING = listening_post }
-		nmod_transfer_building = { ORIGIN = from BUILDING = offworld_trading_company }
-		nmod_transfer_building = { ORIGIN = from BUILDING = fleet_academy }
-		nmod_transfer_building = { ORIGIN = from BUILDING = naval_logistics_office }
-		nmod_transfer_building = { ORIGIN = from BUILDING = titan_yards }
-		nmod_transfer_building = { ORIGIN = from BUILDING = colossus_yards }
-		nmod_transfer_building = { ORIGIN = from BUILDING = black_hole_observatory }
-		nmod_transfer_building = { ORIGIN = from BUILDING = target_uplink_computer }
-		nmod_transfer_building = { ORIGIN = from BUILDING = defense_grid }
-		nmod_transfer_building = { ORIGIN = from BUILDING = deep_space_black_site }
-		nmod_transfer_building = { ORIGIN = from BUILDING = curator_think_tank }
-		nmod_transfer_building = { ORIGIN = from BUILDING = art_college }
-		nmod_transfer_building = { ORIGIN = from BUILDING = salvager_workshop }
-		nmod_transfer_building = { ORIGIN = from BUILDING = shroud_beacon }
-		nmod_transfer_building = { ORIGIN = from BUILDING = cybrex_mining_hub }
-		nmod_transfer_building = { ORIGIN = from BUILDING = irassian_naval_yards }
-		nmod_transfer_building = { ORIGIN = from BUILDING = yuht_detection_array }
-		nmod_transfer_building = { ORIGIN = from BUILDING = zroni_storm_caster }
-		nmod_transfer_building = { ORIGIN = from BUILDING = archaeo_overcharger }
-		nmod_transfer_building = { ORIGIN = from BUILDING = feeder }
-		nmod_transfer_building = { ORIGIN = from BUILDING = astromining_hub }
-		nmod_transfer_building = { ORIGIN = from BUILDING = nanite_harvester }
-		nmod_transfer_building = { ORIGIN = from BUILDING = communications_jammer }
-		nmod_transfer_building = { ORIGIN = from BUILDING = disruption_field }
-		nmod_transfer_building = { ORIGIN = from BUILDING = warp_fluctuator }
-		nmod_transfer_building = { ORIGIN = from BUILDING = transit_hub }
-		nmod_transfer_building = { ORIGIN = from BUILDING = command_center }
-		nmod_transfer_building = { ORIGIN = from BUILDING = trader_proxy_office }
-		nmod_transfer_building = { ORIGIN = from BUILDING = dragon_hatchery }
-		nmod_transfer_building = { ORIGIN = from BUILDING = ice_mining_station }
-		nmod_transfer_building = { ORIGIN = from BUILDING = offspring_outlook }
-		nmod_transfer_building = { ORIGIN = from BUILDING = mercenary_garrison }
-		nmod_transfer_building = { ORIGIN = from BUILDING = cordyceptic_reanimation_facility }
-		nmod_transfer_building = { ORIGIN = from BUILDING = dark_matter_detector }
-		nmod_transfer_building = { ORIGIN = from BUILDING = dark_matter_listening_post }
-		nmod_transfer_building = { ORIGIN = from BUILDING = dimensional_shrine }
-		nmod_transfer_building = { ORIGIN = from BUILDING = reloading_bay }
-		nmod_transfer_building = { ORIGIN = from BUILDING = storm_attraction_computer }
-		nmod_transfer_building = { ORIGIN = from BUILDING = storm_repelling_computer }
-		nmod_transfer_building = { ORIGIN = from BUILDING = hyperlane_detailer }
-			#Vanilla voidlures, these will be a bit broken but is what it is
+
+		nmod_transfer_starbase_building_wrapper = { ORIGIN = from }
 		nmod_transfer_building = { ORIGIN = from BUILDING = voidlure_tiyanki }
 		nmod_transfer_building = { ORIGIN = from BUILDING = voidlure_space_amoeba }
 		nmod_transfer_building = { ORIGIN = from BUILDING = voidlure_crystalline_entity }

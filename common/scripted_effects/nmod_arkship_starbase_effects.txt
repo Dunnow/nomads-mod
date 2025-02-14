@@ -302,3 +302,52 @@ nmod_transfer_module = {
 		}
 	}
 }
+
+
+nmod_transfer_starbase_building_wrapper = {
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = recruitment_office }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = crew_quarters }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = hydroponics_bay }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = resource_silo }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = nebula_refinery }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = listening_post }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = offworld_trading_company }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = fleet_academy }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = naval_logistics_office }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = titan_yards }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = colossus_yards }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = black_hole_observatory }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = target_uplink_computer }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = defense_grid }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = deep_space_black_site }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = curator_think_tank }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = art_college }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = salvager_workshop }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = shroud_beacon }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = cybrex_mining_hub }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = irassian_naval_yards }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = yuht_detection_array }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = zroni_storm_caster }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = archaeo_overcharger }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = feeder }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = astromining_hub }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = nanite_harvester }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = communications_jammer }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = disruption_field }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = warp_fluctuator }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = transit_hub }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = command_center }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = trader_proxy_office }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = dragon_hatchery }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = ice_mining_station }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = offspring_outlook }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = mercenary_garrison }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = cordyceptic_reanimation_facility }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = dark_matter_detector }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = dark_matter_listening_post }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = dimensional_shrine }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = reloading_bay }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = storm_attraction_computer }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = storm_repelling_computer }
+	nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = hyperlane_detailer }
+}

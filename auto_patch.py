@@ -70,7 +70,35 @@ def get_resource_list(resource_path, ignore_list=['time']):
         pass
     return resource_list
 
-# main
+
+# Get starbase structure names
+def get_starbase_buildings_names(starbase_buildings_path):
+    starbase_building_list = []
+
+    # If we can't find it, assume there's nothing we need.
+    try:
+        for file in os.listdir(starbase_buildings_path):
+            if os.path.isfile(os.path.join(starbase_buildings_path, file)):
+                f = open(starbase_buildings_path+file, 'r')
+                # We only assume lines at this level are starbase building definitions
+                indent_level = 0
+                for line in f:
+                    # Remove all whitespace
+                    line = line.strip()
+                    line = line.replace(' ', '')
+                    if line != '': # ignore empty lines
+                        if line[0] != '#' and line[0] != '@': # ignore comments and variables
+                            if indent_level == 0:
+                                line = line.split('#')[0] # ignore inline comments
+                                starbase_building_list.append(line[:-2])
+                                #print(line[:-2]) # watch out for holdings if not wanted
+                            if '={' in line:
+                                indent_level +=1
+                            if '}' in line:
+                                indent_level -=1
+    except:
+        pass
+    return starbase_building_list
 
 output_directory = input('Please input an output directory for the patch files:')                         
 stellaris_directory = input('Please input your Stellaris install location:')
@@ -87,6 +115,7 @@ while not finished:
 
 all_buildings_list = set()
 all_resources_list = set()
+all_starbase_building_list = set()
 for location in install_directories:
     location = location.replace('\\', '/')
 
@@ -99,6 +128,11 @@ for location in install_directories:
     resource_path = location + f'/common/strategic_resources/'
     for entry in (get_resource_list(resource_path)):
         all_resources_list.add(entry)
+
+    # Starbase Buildings
+    starbase_buildings_path = location + f'/common/starbase_buildings/'
+    for entry in (get_starbase_buildings_names(starbase_buildings_path)):
+        all_starbase_building_list.add(entry)
 
 # Process results
 
@@ -116,10 +150,16 @@ nmod_encode_all_resource_incomes = {
 '''# Wrapper overwrite
 resource_refresh_income_entries = 'nmod_refresh_all_resource_income_modifiers = {' # Wrapper overwrite
 
+transfer_starbase_building_entries = []
+
 # Buildings
 for entry in all_buildings_list:
     save_building_entries.append('nmod_save_building_count = { TARGET = fromfrom BUILDING = ' + entry + ' }')
     load_building_entries.append('nmod_load_building_count = { TARGET = fromfrom BUILDING = ' + entry + ' }')
+
+# Starbase Buildings
+for entry in all_starbase_building_list:
+    transfer_starbase_building_entries.append('nmod_transfer_building = { ORIGIN = $ORIGIN$ BUILDING = ' + entry + ' }')
 
 # Resources
 sorted_list = []
@@ -194,5 +234,13 @@ nmod_load_building_wrapper = {''')
 
 for entry in load_building_entries:
     buildings_effects_file.write('\n\t' + entry)                      
+buildings_effects_file.write('\n}')
+
+buildings_effects_file.write('\n# Transferring Starbase Buildings \n')
+buildings_effects_file.write('''
+nmod_transfer_starbase_building_wrapper = {''')
+
+for entry in transfer_starbase_building_entries:
+    buildings_effects_file.write('\n\t' + entry)
 buildings_effects_file.write('\n}')
 buildings_effects_file.close()
