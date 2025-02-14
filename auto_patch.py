@@ -16,20 +16,28 @@ def get_building_names(buildings_path):
                 f = open(buildings_path+file, 'r')
                 # We only assume lines at this level are building definitions
                 indent_level = 0
+                buffer = ""
                 for line in f:
                     # Remove all whitespace
                     line = line.strip()
                     line = line.replace(' ', '')
                     if line != '': # ignore empty lines
                         if line[0] != '#' and line[0] != '@': # ignore comments and variables
+                            if "owner_type" in line: #discard holings
+                                buffer = ""
+                                continue
                             if indent_level == 0:
+                                if buffer:
+                                    building_list.append(buffer) #add last buffer entry to list
                                 line = line.split('#')[0] # ignore inline comments
-                                building_list.append(line[:-2])
+                                buffer = line[:-2]
                                 #print(line[:-2]) # watch out for holdings if not wanted
                             if '={' in line:
                                 indent_level +=1
                             if '}' in line:
                                 indent_level -=1
+                if buffer:
+                    building_list.append(buffer)
     except:
         pass
     return building_list
