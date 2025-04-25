@@ -26,7 +26,7 @@ district_nmod_housing = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 12
+		planet_housing_add = 1200
 	}
 	# TODO: This should give some jobs
 
@@ -36,7 +36,7 @@ district_nmod_housing = {
 			owner = { has_active_tradition = tr_prosperity_public_works }
 		}
 		modifier = {
-			planet_housing_add = 3
+			planet_housing_add = 300
 		}
 	}
 
@@ -48,7 +48,7 @@ district_nmod_housing = {
 			}
 		}
 		modifier = {
-			planet_housing_add = 3
+			planet_housing_add = 300
 		}
 	}
 
@@ -61,7 +61,7 @@ district_nmod_housing = {
 			}
 		}
 		modifier = {
-			planet_housing_add = 3
+			planet_housing_add = 300
 		}
 	}
 }
@@ -96,7 +96,7 @@ district_nmod_science = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 	triggered_planet_modifier = {
@@ -109,7 +109,7 @@ district_nmod_science = {
 				}
 			}
 		}
-		job_researcher_add = 2
+		job_researcher_add = 200
 	}
 
 	triggered_desc = {
@@ -149,7 +149,7 @@ district_nmod_industry = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 	triggered_planet_modifier = {
@@ -161,7 +161,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_artisan_add = 1
+			job_artisan_add = 100
 		}
 	}
 
@@ -171,7 +171,7 @@ district_nmod_industry = {
 			owner = { is_crafter_empire = yes }
 		}
 		modifier = {
-			job_artificer_add = 1
+			job_artificer_add = 100
 		}
 	}
 
@@ -184,7 +184,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_foundry_add = 1
+			job_foundry_add = 100
 		}
 	}
 
@@ -197,7 +197,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_catalytic_technician_add = 1
+			job_catalytic_technician_add = 100
 		}
 	}
 
@@ -216,7 +216,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_artisan_add = -1
+			job_artisan_add = -100
 		}
 	}
 
@@ -234,7 +234,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_artificer_add = -1
+			job_artificer_add = -100
 		}
 	}
 
@@ -252,7 +252,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_foundry_add = 1
+			job_foundry_add = 100
 		}
 	}
 
@@ -270,7 +270,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_catalytic_technician_add = 1
+			job_catalytic_technician_add = 100
 		}
 	}
 
@@ -289,7 +289,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_artisan_add = 1
+			job_artisan_add = 100
 		}
 	}
 
@@ -308,7 +308,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_artificer_add = 1
+			job_artificer_add = 100
 		}
 	}
 
@@ -327,7 +327,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_foundry_add = -1
+			job_foundry_add = -100
 		}
 	}
 
@@ -346,7 +346,7 @@ district_nmod_industry = {
 			}
 		}
 		modifier = {
-			job_catalytic_technician_add = -1
+			job_catalytic_technician_add = -100
 		}
 	}
 
@@ -425,7 +425,7 @@ district_nmod_culture = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 	triggered_planet_modifier = {
@@ -440,7 +440,7 @@ district_nmod_culture = {
 			}
 		}
 		modifier = {
-			job_entertainer_add = 2
+			job_entertainer_add = 200
 		}
 	}
 
@@ -456,7 +456,7 @@ district_nmod_culture = {
 			}
 		}
 		modifier = {
-			job_duelist_add = 2
+			job_duelist_add = 200
 		}
 	}
 
@@ -505,7 +505,7 @@ district_nmod_energy = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 	triggered_planet_modifier = {
@@ -519,7 +519,7 @@ district_nmod_energy = {
 			}
 		}
 		modifier = {
-			job_technician_add = 2
+			job_technician_add = 200
 		}
 	}
 
@@ -553,7 +553,7 @@ district_nmod_mining = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 
@@ -568,7 +568,7 @@ district_nmod_mining = {
 			}
 		}
 		modifier = {
-			job_miner_add = 2
+			job_miner_add = 200
 		}
 	}
 
@@ -617,7 +617,7 @@ district_nmod_farming = {
 	}
 
 	planet_modifier = {
-		planet_housing_add = 4
+		planet_housing_add = 400
 	}
 
 	triggered_planet_modifier = {
@@ -631,7 +631,7 @@ district_nmod_farming = {
 			}
 		}
 		modifier = {
-			job_farmer_add = 2
+			job_farmer_add = 200
 		}
 	}
 
