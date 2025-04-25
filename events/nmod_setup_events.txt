@@ -25,7 +25,9 @@ country_event = {
         # Clear buildings, deposits and districts.
         every_owned_planet = {
             nmod_arkship_constructs_init = yes
-            nmod_set_pops_to_10 = yes
+            nmod_set_pops_to = {
+                TARGET_SIZE = 1000
+            }
 
             add_modifier = { modifier = nmod_industry_specialty}
             add_modifier = { modifier = nmod_research_specialty}
@@ -41,7 +43,9 @@ country_event = {
         # Create Empty
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
-            nmod_set_pops_to_10 = yes
+            nmod_set_pops_to = {
+                TARGET_SIZE = 1000
+            }
 
             add_modifier = { modifier = nmod_industry_specialty}
             add_modifier = { modifier = nmod_culture_specialty}
@@ -53,7 +57,9 @@ country_event = {
         }
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
-            nmod_set_pops_to_10 = yes
+            nmod_set_pops_to = {
+                TARGET_SIZE = 1000
+            }
 
             add_modifier = { modifier = nmod_research_specialty}
             add_modifier = { modifier = nmod_culture_specialty}

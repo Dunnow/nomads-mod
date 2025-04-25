@@ -30,19 +30,17 @@ nmod_set_default_arkship_deposits = {
 }
 
 # We don't care about species here since this is a setup event only and we don't support multispecies starts.
-nmod_set_pops_to_10 = {
-    while = {
-        limit = { num_pops > 1}
-        random_owned_pop = {
-            kill_pop = yes
+nmod_set_pops_to = {
+    every_owned_pop_group = {
+        kill_pop_group = {
+            pop_group = this
+            percentage = 100
         }
     }
-    while = {
-        limit = { num_pops < 10 }
-        create_pop = {
-            species = owner_main_species
-            ethos = random
-        }
+
+    create_pop_group = {
+        species = owner_main_species
+        size = $TARGET_SIZE$
     }
 }
 
