@@ -11,7 +11,7 @@ nmod_central_reactor_deposit = {
 	}
 
     triggered_planet_modifier = {
-		job_nmod_reactor_engineer_add = 1
+		job_nmod_reactor_engineer_add = 100
     }
 
 	drop_weight = {
@@ -36,7 +36,7 @@ nmod_cargo_bay_deposit = {
 	}
 
     triggered_planet_modifier = {
-		job_clerk_add = 1
+		job_clerk_add = 100
     }
 
 	drop_weight = {
@@ -58,7 +58,7 @@ nmod_automated_mining_bays = {
 	}
 
     triggered_planet_modifier = {
-		job_miner_add = 1
+		job_miner_add = 100
     }
 
 	drop_weight = {
@@ -79,7 +79,7 @@ nmod_integrated_hydroponics = {
 	}
 
     triggered_planet_modifier = {
-		job_farmer_add = 1
+		job_farmer_add = 100
     }
 
 	drop_weight = {
