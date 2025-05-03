@@ -1,4 +1,4 @@
-	@power_1 = -10
+@power_1 = -10
 @power_2 = -15
 @power_3 = -20
 @power_4 = -25
@@ -48,6 +48,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
@@ -93,6 +94,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
@@ -138,6 +140,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
@@ -183,6 +186,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
@@ -228,6 +232,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
@@ -274,6 +279,7 @@ utility_component_template = {
 
 		name = nmod_unpack_planet_action
 		icon = GFX_nmod_fleet_action_park_ship
+		icon_selected = GFX_nmod_fleet_action_park_ship_active
 		tooltip = nmod_unpack_planet_action_button_desc
 		activity_key = nmod_unpack_planet_action_key
 		context_menu_name = nmod_unpack_planet_action_title
