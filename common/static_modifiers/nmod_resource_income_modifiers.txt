@@ -2,6 +2,8 @@
 # Unfortunately we have to manually define these. For compatibility with other resources, corresponding modifiers need
 # to be created. There is a python script to generate this.
 
+# All 4.0 vanilla resources
+
 nmod_arkship_advanced_logic_income = {
 	country_base_advanced_logic_produces_add = 1
 	hide_from_country_list = yes
@@ -12,6 +14,10 @@ nmod_arkship_alloys_income = {
 }
 nmod_arkship_astral_threads_income = {
 	country_base_astral_threads_produces_add = 1
+	hide_from_country_list = yes
+}
+nmod_arkship_biomass_income = {
+	country_base_biomass_produces_add = 1
 	hide_from_country_list = yes
 }
 nmod_arkship_consumer_goods_income = {
@@ -28,6 +34,10 @@ nmod_arkship_engineering_research_income = {
 }
 nmod_arkship_exotic_gases_income = {
 	country_base_exotic_gases_produces_add = 1
+	hide_from_country_list = yes
+}
+nmod_arkship_feral_insight_income = {
+	country_base_feral_insight_produces_add = 1
 	hide_from_country_list = yes
 }
 nmod_arkship_food_income = {
@@ -76,6 +86,10 @@ nmod_arkship_sr_living_metal_income = {
 }
 nmod_arkship_sr_zro_income = {
 	country_base_sr_zro_produces_add = 1
+	hide_from_country_list = yes
+}
+nmod_arkship_trade_income = {
+	country_base_trade_produces_add = 1
 	hide_from_country_list = yes
 }
 nmod_arkship_unity_income = {
