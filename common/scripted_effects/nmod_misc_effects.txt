@@ -31,14 +31,16 @@ nmod_set_country_type = {
 }
 
 nmod_encode_all_resources = {
-    # All vanilla resources as of 3.13.0
+    # All vanilla resources as of 4.0.1
 	nmod_encode_resource = { RESOURCE = advanced_logic }
 	nmod_encode_resource = { RESOURCE = alloys }
 	nmod_encode_resource = { RESOURCE = astral_threads }
+	nmod_encode_resource = { RESOURCE = biomass }
 	nmod_encode_resource = { RESOURCE = consumer_goods }
 	nmod_encode_resource = { RESOURCE = energy }
 	nmod_encode_resource = { RESOURCE = engineering_research }
 	nmod_encode_resource = { RESOURCE = exotic_gases }
+	nmod_encode_resource = { RESOURCE = feral_insight }
 	nmod_encode_resource = { RESOURCE = food }
 	nmod_encode_resource = { RESOURCE = influence }
 	nmod_encode_resource = { RESOURCE = menace }
@@ -51,6 +53,7 @@ nmod_encode_all_resources = {
 	nmod_encode_resource = { RESOURCE = sr_dark_matter }
 	nmod_encode_resource = { RESOURCE = sr_living_metal }
 	nmod_encode_resource = { RESOURCE = sr_zro }
+	nmod_encode_resource = { RESOURCE = trade }
 	nmod_encode_resource = { RESOURCE = unity }
 	nmod_encode_resource = { RESOURCE = volatile_motes }
 }
@@ -63,14 +66,16 @@ nmod_encode_resource = {
 }
 
 nmod_decode_all_resources = {
-    # All vanilla resources as of 3.13.0
+    # All vanilla resources as of 4.0.1
 	nmod_decode_resource = { RESOURCE = advanced_logic }
 	nmod_decode_resource = { RESOURCE = alloys }
 	nmod_decode_resource = { RESOURCE = astral_threads }
+	nmod_decode_resource = { RESOURCE = biomass }
 	nmod_decode_resource = { RESOURCE = consumer_goods }
 	nmod_decode_resource = { RESOURCE = energy }
 	nmod_decode_resource = { RESOURCE = engineering_research }
 	nmod_decode_resource = { RESOURCE = exotic_gases }
+	nmod_decode_resource = { RESOURCE = feral_insight }
 	nmod_decode_resource = { RESOURCE = food }
 	nmod_decode_resource = { RESOURCE = influence }
 	nmod_decode_resource = { RESOURCE = menace }
@@ -83,6 +88,7 @@ nmod_decode_all_resources = {
 	nmod_decode_resource = { RESOURCE = sr_dark_matter }
 	nmod_decode_resource = { RESOURCE = sr_living_metal }
 	nmod_decode_resource = { RESOURCE = sr_zro }
+	nmod_decode_resource = { RESOURCE = trade }
 	nmod_decode_resource = { RESOURCE = unity }
 	nmod_decode_resource = { RESOURCE = volatile_motes }
 }
@@ -106,13 +112,16 @@ nmod_encode_all_resource_incomes = {
     $TARGET$ = {
         save_event_target_as = nmod_arkship_target_to_save_resource_income_to
     }
+
 	nmod_encode_resource_income = { RESOURCE = advanced_logic }
 	nmod_encode_resource_income = { RESOURCE = alloys }
 	nmod_encode_resource_income = { RESOURCE = astral_threads }
+	nmod_encode_resource_income = { RESOURCE = biomass }
 	nmod_encode_resource_income = { RESOURCE = consumer_goods }
 	nmod_encode_resource_income = { RESOURCE = energy }
 	nmod_encode_resource_income = { RESOURCE = engineering_research }
 	nmod_encode_resource_income = { RESOURCE = exotic_gases }
+	nmod_encode_resource_income = { RESOURCE = feral_insight }
 	nmod_encode_resource_income = { RESOURCE = food }
 	nmod_encode_resource_income = { RESOURCE = influence }
 	nmod_encode_resource_income = { RESOURCE = menace }
@@ -125,8 +134,10 @@ nmod_encode_all_resource_incomes = {
 	nmod_encode_resource_income = { RESOURCE = sr_dark_matter }
 	nmod_encode_resource_income = { RESOURCE = sr_living_metal }
 	nmod_encode_resource_income = { RESOURCE = sr_zro }
+	nmod_encode_resource_income = { RESOURCE = trade }
 	nmod_encode_resource_income = { RESOURCE = unity }
 	nmod_encode_resource_income = { RESOURCE = volatile_motes }
+
     # Set display values for resources that will be shown collectively
     $TARGET$ = {  nmod_set_display_values = yes }
 }
@@ -291,6 +302,28 @@ nmod_set_display_values = {
             value = nmod_resource_balance_menace
         }
     }
+    # 4.0 additions
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_biomass}
+        change_variable = {
+            which = nmod_arkship_other_resources_display_income
+            value = nmod_resource_balance_biomass
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_feral_insight}
+        change_variable = {
+            which = nmod_arkship_other_resources_display_income
+            value = nmod_resource_balance_feral_insight
+        }
+    }
+    if = {
+        limit = { is_variable_set = nmod_resource_balance_trade}
+        change_variable = {
+            which = nmod_arkship_other_resources_display_income
+            value = nmod_resource_balance_trade
+        }
+    }
 }
 
 # Country scope. Wrapper. Recalculates the modifiers for every resource.
@@ -307,14 +340,17 @@ nmod_refresh_all_resource_income_modifiers = {
     nmod_refresh_resource_income = { RESOURCE = alloys }
     nmod_refresh_resource_income = { RESOURCE = volatile_motes }
     nmod_refresh_resource_income = { RESOURCE = exotic_gases }
+    nmod_refresh_resource_income = { RESOURCE = feral_insight }
     nmod_refresh_resource_income = { RESOURCE = rare_crystals }
     nmod_refresh_resource_income = { RESOURCE = sr_living_metal }
     nmod_refresh_resource_income = { RESOURCE = sr_zro }
+    nmod_refresh_resource_income = { RESOURCE = trade }
     nmod_refresh_resource_income = { RESOURCE = sr_dark_matter }
     nmod_refresh_resource_income = { RESOURCE = nanites }
     nmod_refresh_resource_income = { RESOURCE = minor_artifacts }
     nmod_refresh_resource_income = { RESOURCE = astral_threads }
     nmod_refresh_resource_income = { RESOURCE = menace }
+    nmod_refresh_resource_income = { RESOURCE = biomass }
 }
 
 # Country scope.
