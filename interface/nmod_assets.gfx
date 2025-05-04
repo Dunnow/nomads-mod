@@ -81,6 +81,8 @@ spriteTypes = {
 			animationframes = { 1 2 3 }
 		}
 	}
+
+	# Civics
 	spriteType = { 
 		name = "GFX_planet_type_nmod_arkship"
 		textureFile = "gfx/interface/icons/nmod_arkship_planet_icon.dds"
@@ -100,5 +102,87 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_text_nmod_butlerian_jihad"
 		textureFile = "gfx/interface/icons/governments/civics/civic_nmod_butlerian_jihad.dds"
+	}
+
+	# Arkship district backgrounds
+	spriteType = {
+		name = "GFX_district_nmod_housing_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_nmod_housing_bg.dds"
+	}
+	# Arkship district backgrounds short
+	spriteType = {
+		name = "GFX_district_nmod_science_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_hab_science_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_nmod_industry_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_arcology_housing_secondary_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_nmod_culture_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_nmod_culture_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_nmod_energy_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_generator_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_nmod_mining_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_nmod_mining_bg.dds"
+	}
+	spriteType = {
+		name = "GFX_district_nmod_farming_bg"
+		textureFile = "gfx/interface/planetview/district_backgrounds/district_nmod_farming_bg.dds"
+	}
+
+	# Arkship district box icon
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_housing_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_housing_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_science_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_science_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_industry_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_industry_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_culture_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_culture_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_energy_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_energy_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_mining_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_nmod_mining_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
+	}
+	corneredTileSpriteType = {
+		name = "GFX_district_nmod_farming_box_icon_rectangle"
+		texturefile = "gfx/interface/icons/districts/grid_box/district_farming_rectangle.dds"
+		borderSize = { x = 1 y = 1 }
+		effectFile = "gfx/FX/buttonstate_onlydisable.shader"
+		noOfFrames = 3
 	}
 }

@@ -20,6 +20,7 @@ pc_nmod_arkship = {
 	planet_size = 6
 	moon_size = 1
 	colonizable = yes
+	starting_district  = district_nmod_housing
 	district_set = nmod_arkship
 	initial = yes
 #	ideal = yes
