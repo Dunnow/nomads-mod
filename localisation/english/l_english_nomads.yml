@@ -153,7 +153,7 @@
  # District Loc
  district_nmod_housing: "Habitation Zones"
  district_nmod_housing_plural: "Habitation Zones"
- district_nmod_housing_desc: "Comfortable albeit small residences for the shipboard population. "
+ district_nmod_housing_desc: "Comfortable but small residences for the shipboard population. "
  district_nmod_science: "Research Zones"
  district_nmod_science_plural: "Research Zones"
  district_nmod_science_desc: "Despite their limited space, these laboratories are capable of the cutting edge of scientific research."
