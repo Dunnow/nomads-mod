@@ -1,7 +1,0 @@
-if = {
-    limit = {
-        check_variable = { which = nmod_species_pop_count value >= $VALUE$ }
-    }
-    set_species_flag = nmod_$VALUE$_pops_aboard_@event_target:nmod_arkship_target
-    subtract_variable = { which = nmod_species_pop_count value = $VALUE$ }
-}

@@ -50,108 +50,34 @@ nmod_create_arkship = {
 }
 
 nmod_save_population = {
-    # This does have a potential race condition if two planets are being saved at the same time, but that's really only
-    # likely in the first day of simulation. TODO: test for that though.
-    every_owned_pop = {
-        species = {
-            # We still need to convert these variables into something generic.
-            nmod_increment_pop_count_variable = yes
-        }
-    }
-    # It might be possible to optimise this by going around and setting an ID on each species,
-    # then reiterating through so we know it's only one block of species pops at a time, but that's out of scope atm.
-    every_galaxy_species = {
-        limit = {
-            is_variable_set = nmod_species_pop_count
-        }
-        nmod_encode_species_variables = yes
-    }
-}
-
-nmod_encode_species_variables = {
-    set_species_flag = nmod_pops_aboard_@event_target:nmod_arkship_target
-    # It's a 16 bit integer, max supported is 65k pops per species
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 32768
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 16384
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 8192
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 4096
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 2048
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 1024
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 512
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 256
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 128
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 64
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 32
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 16
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 8
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 4
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 2
-    }
-    inline_script = {
-        script = nmod_inline_scripts/encode_species_variable
-        VALUE = 1
-    }
-    clear_variable = nmod_species_pop_count
-}
-
-nmod_increment_pop_count_variable = {
-    if = {
-        limit = {
-            is_variable_set = nmod_species_pop_count
-        }
-        change_variable = {
-            which = nmod_species_pop_count
-            value = 1
-        }
-    }
-    else = {
+    every_owned_pop_group = {
         set_variable = {
-            which = nmod_species_pop_count
-            value = 1
+            which = nmod_temp_pop_size
+            value = trigger:pop_group_size
+        }
+        save_event_target_as = nmod_current_pop_group
+
+        event_target:global_event_country = {
+            create_leader = {
+                name = "IGNORE ME"
+                species = prev
+                class = random_ruler
+                skill = 1
+                set_age = 0
+
+                immortal = yes
+                #hide_leader = yes / no # Optional, default = no. Hides the leader from the player's list of leaders, and doesn't count them towards the leader cap.
+            }
+        }
+        last_created_leader = {
+            set_leader_flag = nmod_pops_aboard_@event_target:nmod_arkship_target
+            set_variable = {
+                which = nmod_arkship_pop_count
+                value = event_target:nmod_current_pop_group.nmod_temp_pop_size
+            }
+            inline_script = {
+                script = nmod_inline_scripts/save_pop_ethics_to_leader
+            }
         }
     }
 }

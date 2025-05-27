@@ -1,0 +1,51 @@
+# Done as an inline so that it can be easily overwritten to support more ethics.
+
+event_target:nmod_current_pop_group = {
+    switch = {
+        trigger = pop_group_has_ethic
+        # Xenophile - Xenophobe Axis
+        ethic_xenophile = {
+            last_created_leader = {
+                change_background_ethic = ethic_xenophile
+            }
+        }
+        ethic_xenophobe = {
+            last_created_leader = {
+                change_background_ethic = ethic_xenophobe
+            }
+        }
+        # Militarist - Pacifist Axis
+        ethic_militarist = {
+            last_created_leader = {
+                change_background_ethic = ethic_militarist
+            }
+        }
+        ethic_pacifist = {
+            last_created_leader = {
+                change_background_ethic = ethic_pacifist
+            }
+        }
+        # Materialist - Spiritualist Axis
+        ethic_materialist = {
+            last_created_leader = {
+                change_background_ethic = ethic_materialist
+            }
+        }
+        ethic_spiritualist = {
+            last_created_leader = {
+                change_background_ethic = ethic_spiritualist
+            }
+        }
+        # Authoritarian - Egalitarian Axis
+        ethic_authoritarian = {
+            last_created_leader = {
+                change_background_ethic = ethic_authoritarian
+            }
+        }
+        ethic_egalitarian = {
+            last_created_leader = {
+                change_background_ethic = ethic_egalitarian
+            }
+        }
+    }
+}

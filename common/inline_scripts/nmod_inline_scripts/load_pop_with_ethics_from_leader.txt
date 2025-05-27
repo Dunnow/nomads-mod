@@ -1,0 +1,108 @@
+# Done as an inline so that it can be easily overwritten to support more ethics.
+
+# Create the pop and apply the ethics
+event_target:nmod_temp_leader_to_load_from = {
+    switch = {
+        trigger = has_ethic
+        # Xenophile - Xenophobe Axis
+        ethic_xenophile = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_xenophile } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        ethic_xenophobe = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_xenophobe } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        # Militarist - Pacifist Axis
+        ethic_militarist = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_militarist } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        ethic_pacifist = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_pacifist } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        # Materialist - Spiritualist Axis
+        ethic_materialist = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_materialist } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        ethic_spiritualist = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_spiritualist } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        # Authoritarian - Egalitarian Axis
+        ethic_authoritarian = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_authoritarian } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+        ethic_egalitarian = {
+            event_target:nmod_static_arkship_target = {
+                create_pop_group = {
+                    species = event_target:nmod_temp_leader_to_load_from
+                    ethos = { ethic = ethic_egalitarian } # This is just a placeholder and will be removed.
+                    size = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count
+                    effect = {
+                        save_event_target_as = nmod_last_created_pop
+                    }
+                }
+            }
+        }
+    }
+}

@@ -66,41 +66,15 @@ nmod_choose_static_arkship_source = {
 # Fleet scope. Second Step
 nmod_unpack_planet = {
     save_event_target_as = nmod_static_arkship_source
-    every_galaxy_species  = {
-        limit = { has_species_flag = nmod_pops_aboard_@prev }
-        nmod_decode_species_variables = yes
-        save_event_target_as = nmod_species_to_spawn
-        if = {
-            limit = {
-                is_variable_set = nmod_species_pop_count
-            }
-
-            # Populate station
-            event_target:nmod_static_arkship_target = {
-                while = {
-                    count = event_target:nmod_species_to_spawn.nmod_species_pop_count
-
-                    create_pop = {
-                        species = event_target:nmod_species_to_spawn
-                        ethos = random
-                    }
-                }
-            }
-            clear_variable = nmod_species_pop_count
-        }
-    }
+    nmod_load_population = yes
 
     # Create the colony after we've spawned the pops (for some reason it has to be after)
     event_target:nmod_static_arkship_target = {
         create_colony = {
             owner = event_target:nmod_static_arkship_source.owner
             species = event_target:nmod_species_to_spawn
-            ethos = random
+            ethos = owner
         }
-    }
-    # This creates an unwanted extra pop, remove it
-    last_created_pop = {
-        kill_pop = yes
     }
 
     event_target:nmod_static_arkship_target = {
@@ -127,76 +101,20 @@ nmod_unpack_planet = {
     }
 }
 
-nmod_decode_species_variables = {
-    # Because dynamic flags with event targets dont seem to work when using has_flag, we assume that prev is
-    # event_target:nmod_arkship_static_source
-    # I'd like to make this a generic inline script to encode values on an arbitrary scope
-
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 32768
+nmod_load_population = {
+    event_target:nmod_static_arkship_source = {
+        event_target:global_event_country = {
+            every_owned_leader = {
+                limit = {
+                    has_leader_flag = nmod_pops_aboard_@event_target:nmod_static_arkship_source
+                }
+                save_event_target_as = nmod_temp_leader_to_load_from
+                inline_script = {
+                    script = nmod_inline_scripts/load_pop_with_ethics_from_leader
+                }
+            }
+        }
     }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 16384
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 8192
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 4096
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 2048
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 1024
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 512
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 256
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 128
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 64
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 32
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 16
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 8
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 4
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 2
-    }
-    inline_script = {
-        script = nmod_inline_scripts/decode_species_variable
-        VALUE = 1
-    }
-    remove_species_flag = nmod_pops_aboard_@prev
 }
 
 # TODO: this should be refactored with a wrapper and an effect that accepts an argument
