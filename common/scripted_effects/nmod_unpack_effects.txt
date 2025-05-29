@@ -112,6 +112,12 @@ nmod_load_population = {
                 inline_script = {
                     script = nmod_inline_scripts/load_pop_with_ethics_from_leader
                 }
+
+                event_target:nmod_last_created_pop = {
+                    copy_flags_and_variables_from = event_target:nmod_temp_leader_to_load_from
+                }
+
+                kill_leader = { show_notification = no }
             }
         }
     }
