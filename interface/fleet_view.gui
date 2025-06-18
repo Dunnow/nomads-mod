@@ -71,7 +71,7 @@ guiTypes = {
 			}
 		}
 
-		#  Nmod Arkship Overview
+		# Nmod Arkship Overview
 		@nmod_left_income_column_x = 5
 		@nmod_right_income_column_x = 105
 		@nmod_income_column_width = 100
