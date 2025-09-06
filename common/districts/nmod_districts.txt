@@ -15,9 +15,9 @@ district_nmod_housing = {
 
 	# TODO: Implement government zone + some more zones for these guys, these are just standins to prove the concept
 	zone_slots = {
-		slot_city_government
-		slot_city_01
-		slot_city_02
+		slot_nmod_arkship_government
+		slot_nmod_city_01
+		slot_nmod_city_02
 	}
 
 	conversion_ratio = 1

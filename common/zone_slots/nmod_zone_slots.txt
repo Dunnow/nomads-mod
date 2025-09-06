@@ -1,0 +1,42 @@
+slot_nmod_arkship_government = {
+	start = zone_default
+
+	included_zone_sets = {
+		zone_nmod_arkship_government
+	}
+
+	exclude = {
+	}
+
+	potential = { # planet scope
+		always = yes
+	}
+
+	unlock = { # planet scope
+		always = yes
+	}
+}
+
+slot_nmod_city_01 = {
+	included_zone_sets = {
+		urban
+	}
+
+	unlock = { # planet scope
+		always = yes
+	}
+}
+
+slot_nmod_city_02 = {
+	included_zone_sets = {
+		urban
+	}
+
+    # TODO: FIX THIS TRIGGER
+	unlock = { # planet scope
+		custom_tooltip = {
+			fail_text = zone_city_02_prereq
+			has_upgraded_capital = yes
+		}
+	}
+}
