@@ -1,0 +1,14 @@
+$ETHIC$ = {
+    event_target:nmod_static_arkship_target = {
+        create_pop_group = {
+            species = event_target:nmod_temp_leader_to_load_from
+            ethos = { ethic = $ETHIC$  }
+            size = 100 # Placeholder size
+            effect = {
+                save_event_target_as = nmod_last_created_pop
+                add_pop_amount = { amount = event_target:nmod_temp_leader_to_load_from.nmod_arkship_pop_count }
+                remove_pop_amount = { amount = 100 } # Clear placeholder size, directly loading doesn't work
+            }
+        }
+    }
+}
