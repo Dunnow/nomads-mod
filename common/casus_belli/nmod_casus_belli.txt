@@ -2,10 +2,7 @@ nmod_anti_ai_purge = {
 	show_notification = yes
     show_in_diplomacy = yes
 	potential = {  # This = cb owner, from = defender
-        OR = {
-            is_country_type = default
-            is_country_type = nomad_default
-        }
+        is_country_type = default
         from = {
             OR = {
                 is_machine_empire = yes

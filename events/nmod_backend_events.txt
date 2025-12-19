@@ -381,11 +381,11 @@ planet_event = {
     is_triggered_only = yes
 
 	immediate = {
-		# Variant of default country that doesn't die with no colonies.
+		# Disable colony requirement so country survives without planets.
 		owner = {
 			if = {
 				limit = { num_owned_planets = 1 }
-				nmod_set_country_type = { COUNTRY_TYPE = nomad_default }
+				set_faction_needs_colony = no
 
     			solar_system = {
 					random_system_planet = {
@@ -406,11 +406,18 @@ fleet_event = {
     is_triggered_only = yes
 
 	immediate = {
-		# Reset to a normal empire.
+		# Re-enable colony requirement if no other arkships remain embarked.
 		owner = {
 			if = {
-				limit = { NOT = { is_country_type = default } }
-				nmod_set_country_type = { COUNTRY_TYPE = default }
+				limit = {
+					NOT = {
+						any_owned_fleet = {
+							NOT = { is_same_value = from }
+							has_fleet_flag = nmod_arkship
+						}
+					}
+				}
+				set_faction_needs_colony = yes
 			}
 		}
 	}
