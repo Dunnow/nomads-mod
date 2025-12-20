@@ -1,3 +1,6 @@
+# Nomad Arkship Zones
+
+# Core Government Zone (always present on Core district)
 zone_nmod_arkship_government = {
 	icon = GFX_diplomatic_weight_large
 	base_buildtime = @zone_buildtime
@@ -20,7 +23,7 @@ zone_nmod_arkship_government = {
 	max_buildings = 6
 
 	zone_sets = {
-		default
+		nmod_core
 	}
 
 	include = {
@@ -39,4 +42,36 @@ zone_nmod_arkship_government = {
 	}
 
 	ai_priority = 0
+}
+
+# Section Specialization Zones (18 total: 6 types x 3 sections)
+# Each section slot can only accept zones from its specific zone_set
+
+inline_script = {
+	script = nmod_inline_scripts/zones/nmod_section_zones
+	SECTION = section_1
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/nmod_section_zones
+	SECTION = section_2
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/nmod_section_zones
+	SECTION = section_3
+}
+
+# City Specialization Zones (6 total: 3 types x 2 city slots)
+# Research, Industry, Culture only - no basic resources
+# Each city slot can only accept zones from its specific zone_set
+
+inline_script = {
+	script = nmod_inline_scripts/zones/nmod_city_zones
+	SECTION = city_1
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/nmod_city_zones
+	SECTION = city_2
 }

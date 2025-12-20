@@ -1,0 +1,23 @@
+# Aggregator for city specialization zones
+# Called with $SECTION$ param (city_1, city_2)
+# Generates research, industry, culture zones only (no basic resources)
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_research_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_industry_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_culture_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_housing_zone
+	SECTION = $SECTION$
+}

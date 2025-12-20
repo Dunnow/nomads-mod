@@ -1,0 +1,35 @@
+# Load Section 1 Zones (Slot 0 of district_nmod_section_1)
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_research_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_industry_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_culture_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_energy_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_mining_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_agriculture_section_1 DISTRICT = district_nmod_section_1 SLOT = 0 }
+
+# Load Section 2 Zones (Slot 0 of district_nmod_section_2)
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_research_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_industry_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_culture_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_energy_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_mining_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_agriculture_section_2 DISTRICT = district_nmod_section_2 SLOT = 0 }
+
+# Load Section 3 Zones (Slot 0 of district_nmod_section_3)
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_research_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_industry_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_culture_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_energy_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_mining_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_agriculture_section_3 DISTRICT = district_nmod_section_3 SLOT = 0 }
+
+# Load City 1 Zones (Slot 1 of district_nmod_core)
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_research_city_1 DISTRICT = district_nmod_core SLOT = 1 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_industry_city_1 DISTRICT = district_nmod_core SLOT = 1 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_culture_city_1 DISTRICT = district_nmod_core SLOT = 1 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_housing_city_1 DISTRICT = district_nmod_core SLOT = 1 }
+
+# Load City 2 Zones (Slot 2 of district_nmod_core)
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_research_city_2 DISTRICT = district_nmod_core SLOT = 2 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_industry_city_2 DISTRICT = district_nmod_core SLOT = 2 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_culture_city_2 DISTRICT = district_nmod_core SLOT = 2 }
+inline_script = { script = nmod_inline_scripts/nmod_load_single_zone ZONE = zone_nmod_housing_city_2 DISTRICT = district_nmod_core SLOT = 2 }

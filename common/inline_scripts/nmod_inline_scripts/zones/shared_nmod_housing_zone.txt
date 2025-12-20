@@ -1,0 +1,60 @@
+# Shared Housing Zone definition for Nomads mod
+# Called with $SECTION$ param (city_1, city_2)
+# No vanilla shared script exists for housing, so this is custom
+
+zone_nmod_housing_$SECTION$ = {
+	icon = GFX_district_specialization_urban
+	base_buildtime = @zone_buildtime
+
+	potential = {
+		hidden_trigger = {
+			exists = owner
+			owner = { is_wilderness_empire = no }
+		}
+	}
+
+	unlock = {
+		hidden_trigger = {
+			exists = owner
+			owner = { is_wilderness_empire = no }
+		}
+	}
+
+	resources = {
+		category = planet_zones
+		cost = {
+			minerals = @zone_cost
+		}
+	}
+
+	triggered_district_planet_modifier = {
+		planet_housing_add = @zone_urban_housing_positive
+	}
+
+	max_buildings = 3
+
+	include = { all }
+
+	excluded_building_sets = {
+		generator
+		mining
+		farming
+		knights
+		betharian
+		generator_automation
+		mining_automation
+		farming_automation
+		urban_automation_arcology
+		urban_automation
+	}
+
+	planet_modifier = {
+		zone_building_slots_add = 3
+	}
+
+	ai_priority = 2
+
+	zone_sets = {
+		nmod_$SECTION$
+	}
+}

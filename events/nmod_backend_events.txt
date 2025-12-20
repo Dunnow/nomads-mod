@@ -11,236 +11,7 @@ planet_event = {
     }
 }
 
-planet_event = {
-	id = nmod_backend.10
-	title = nmod_backend.10.name
-	desc = "nmod_backend.10.desc"
-	picture  = GFX_evt_federation_fleet
-	location = root
-	is_triggered_only = yes
 
-    # Research Specialty
-	option = {
-		name = nmod_backend.10.research
-        trigger = { NOT = { has_modifier = nmod_research_specialty }}
-		custom_tooltip =  nmod_add_research_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_research_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_research
-        trigger = { has_modifier = nmod_research_specialty }
-		custom_tooltip = nmod_remove_research_specialty_tt
-        remove_modifier = nmod_research_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-    # Industry Specialty
-	option = {
-		name = nmod_backend.10.industry
-        trigger = { NOT = { has_modifier = nmod_industry_specialty }}
-		custom_tooltip = nmod_add_industry_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_industry_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_industry
-        trigger = { has_modifier = nmod_industry_specialty }
-		custom_tooltip = nmod_remove_industry_specialty_tt
-        remove_modifier = nmod_industry_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-	# Culture
-	option = {
-		name = nmod_backend.10.culture
-        trigger = { NOT = { has_modifier = nmod_culture_specialty }}
-		custom_tooltip = nmod_add_culture_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_culture_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_culture
-        trigger = { has_modifier = nmod_culture_specialty }
-		custom_tooltip = nmod_remove_culture_specialty_tt
-        remove_modifier = nmod_culture_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-    # Energy Specialty
-	option = {
-		name = nmod_backend.10.energy
-        trigger = { NOT = { has_modifier = nmod_energy_specialty }}
-		custom_tooltip = nmod_add_energy_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_energy_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_energy
-        trigger = { has_modifier = nmod_energy_specialty }
-		custom_tooltip = nmod_remove_energy_specialty_tt
-        remove_modifier = nmod_energy_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-    # Mining Specialty
-	option = {
-		name = nmod_backend.10.minerals
-        trigger = { NOT = { has_modifier = nmod_mining_specialty }}
-		custom_tooltip = nmod_add_mining_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_mining_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_minerals
-        trigger = { has_modifier = nmod_mining_specialty }
-		custom_tooltip = nmod_remove_mining_specialty_tt
-        remove_modifier = nmod_mining_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-    # Agriculture Specialty
-	option = {
-		name = nmod_backend.10.food
-        trigger = { NOT = { has_modifier = nmod_agriculture_specialty }}
-		custom_tooltip = nmod_add_agriculture_specialty_tt
-		allow = {
-			custom_tooltip_fail = {
-				can_specialise_arkship_further = yes
-				text = nmod_too_many_specialties_tt
-			}
-		}
-        add_modifier = { modifier = nmod_agriculture_specialty }
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 10
-		}
-	}
-	option = {
-		name = nmod_backend.10.remove_food
-        trigger = { has_modifier = nmod_agriculture_specialty }
-		custom_tooltip = nmod_remove_agriculture_specialty_tt
-        remove_modifier = nmod_agriculture_specialty
-		hidden_effect = {
-			planet_event = { id = nmod_backend.10 }
-		}
-		ai_chance = {
-			base = 1
-			modifier = {
-				factor = 0
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-	option = {
-		name = nmod_backend.10.close
-		ai_chance = {
-			base = 0
-			modifier = {
-				add = 10
-				can_specialise_arkship_further = no
-			}
-		}
-	}
-
-}
 
 # This event may be redundant, but I'm keeping it for now
 planet_event = {
@@ -296,6 +67,10 @@ planet_event = {
     is_triggered_only = yes
 
 	immediate = {
+		# Save Zones
+		fromfrom = { save_event_target_as = nmod_arkship_target }
+		inline_script = { script = nmod_inline_scripts/nmod_save_zones }
+
 		# Set temp variable
 		export_trigger_value_to_variable = {
 			trigger = num_districts
@@ -308,14 +83,6 @@ planet_event = {
 				value = prev.nmod_temp_district_count_display_value
 			}
 		}
-
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_housing }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_science }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_industry }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_energy }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
-		nmod_save_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
 	}
 }
 
@@ -328,13 +95,11 @@ fleet_event = {
     is_triggered_only = yes
 
 	immediate = {
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_housing }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_science }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_industry }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_energy }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_mining }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_farming }
-		nmod_load_district_count = { TARGET = fromfrom DISTRICT = district_nmod_culture }
+		fromfrom = { 
+			save_event_target_as = nmod_static_arkship_target
+			nmod_init_ship_districts = yes 
+		}
+		inline_script = { script = nmod_inline_scripts/nmod_load_zones }
 	}
 }
 
@@ -383,15 +148,10 @@ planet_event = {
 	immediate = {
 		# Disable colony requirement so country survives without planets.
 		owner = {
+			set_faction_needs_colony = no
 			if = {
-				limit = { num_owned_planets = 1 }
-				set_faction_needs_colony = no
-
-    			solar_system = {
-					random_system_planet = {
-						set_capital = yes
-					}
-				}
+				limit = { from = { is_capital = yes } }
+				set_custom_capital_location = fromfrom
 			}
 		}
 	}
@@ -418,6 +178,10 @@ fleet_event = {
 					}
 				}
 				set_faction_needs_colony = yes
+			}
+			if = {
+				limit = { from = { is_custom_capital_location = yes } }
+				fromfrom = { set_capital = yes }
 			}
 		}
 	}

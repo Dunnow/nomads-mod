@@ -1,0 +1,33 @@
+# Aggregator for all section specialization zones
+# Called with $SECTION$ param (section_1, section_2, section_3)
+# Generates all 6 specialization zone types for the given section slot
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_research_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_industry_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_culture_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_energy_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_mining_zone
+	SECTION = $SECTION$
+}
+
+inline_script = {
+	script = nmod_inline_scripts/zones/shared_nmod_agriculture_zone
+	SECTION = $SECTION$
+}

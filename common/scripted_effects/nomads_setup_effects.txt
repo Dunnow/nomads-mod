@@ -11,14 +11,33 @@ nmod_arkship_constructs_init = {
 }
 
 nmod_clear_starting_stations = {
-    owner.capital_star.solar_system = {
-        every_orbital_station   = {
-            limit = {
-                NOT = { is_same_value = solar_system.starbase.fleet }
-            }
-            delete_fleet = this
-        }
-    }
+	if = {
+		limit = { has_owner = yes }
+		owner = {
+			capital_star = {
+				solar_system = {
+					every_orbital_station = {
+						limit = {
+							NOT = { is_same_value = solar_system.starbase.fleet }
+						}
+						delete_fleet = this
+					}
+				}
+			}
+		}
+	}
+	else = {
+		capital_star = {
+			solar_system = {
+				every_orbital_station = {
+					limit = {
+						NOT = { is_same_value = solar_system.starbase.fleet }
+					}
+					delete_fleet = this
+				}
+			}
+		}
+	}
 }
 
 # These are deposits that every arkship will have. Only used on initing a new ship
@@ -78,61 +97,14 @@ nmod_create_blank_starting_arkship = {
     event_target:nmod_static_arkship_target = {
         set_name = random
         nmod_arkship_constructs_init = yes
+        nmod_init_ship_districts = yes
     }
 }
 
-# Makes 2 districts for the arkship per specialty it has
+# Initializes arkship districts
 nmod_init_ship_districts = {
-    while = {
-        count = 2
-        add_district = district_nmod_housing
-    }
-    if = {
-        limit = { has_modifier = nmod_industry_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_industry
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_research_specialty }
-
-        while = {
-            count = 1 # These are not efficient early game starts
-            add_district = district_nmod_science
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_culture_specialty }
-
-        while = {
-            count = 0 # These are not efficient early game starts
-            add_district = district_nmod_culture
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_energy_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_energy
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_mining_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_mining
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_agriculture_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_farming
-        }
-    }
+    add_district = district_nmod_core
+    add_district = district_nmod_section_1
+    add_district = district_nmod_section_2
+    add_district = district_nmod_section_3
 }
