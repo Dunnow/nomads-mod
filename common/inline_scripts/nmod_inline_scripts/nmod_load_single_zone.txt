@@ -1,0 +1,11 @@
+while = {
+	limit = { check_variable = { which = nmod_count_$ZONE$ value > 0 } }
+	event_target:nmod_static_arkship_target = {
+		add_zone = {
+			district = $DISTRICT$
+			zone = $ZONE$
+			zone_slot = $SLOT$
+		}
+	}
+	subtract_variable = { which = nmod_count_$ZONE$ value = 1 }
+}

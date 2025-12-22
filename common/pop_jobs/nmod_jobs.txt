@@ -237,5 +237,4 @@ nmod_recycler = {
 		}
 	}
 
-	inline_script = "jobs/automodding_priority_amenities"
 }

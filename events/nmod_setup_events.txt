@@ -11,6 +11,7 @@ country_event = {
     trigger = { has_origin = origin_nmod_nomadic_race }
 
     immediate = {
+        set_faction_needs_colony = no
         # Add some funding to build mining stations if you want
         add_resource = { minerals = 500 }
         add_resource = { consumer_goods = 200 } # Stops AI dying
@@ -26,16 +27,33 @@ country_event = {
         every_owned_planet = {
             nmod_arkship_constructs_init = yes
             nmod_set_pops_to = {
-                TARGET_SIZE = 1000
+                TARGET_SIZE = 1600
             }
 
-            add_modifier = { modifier = nmod_industry_specialty}
-            add_modifier = { modifier = nmod_research_specialty}
-            add_modifier = { modifier = nmod_culture_specialty}
-            add_modifier = { modifier = nmod_energy_specialty}
+            nmod_init_ship_districts = yes
+
+            add_zone = {
+                district = district_nmod_section_1
+                zone = zone_nmod_research_section_1
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_2
+                zone = zone_nmod_industry_section_2
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_3
+                zone = zone_nmod_energy_section_3
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_core
+                zone = zone_nmod_housing_city_1
+                zone_slot = 1
+            }
 
             add_deposit = nmod_spacefarers_workshops
-            nmod_init_ship_districts = yes
         }
         # Clear Stations
         nmod_clear_starting_stations = yes
@@ -44,30 +62,64 @@ country_event = {
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
             nmod_set_pops_to = {
-                TARGET_SIZE = 1000
+                TARGET_SIZE = 1600
             }
 
-            add_modifier = { modifier = nmod_industry_specialty}
-            add_modifier = { modifier = nmod_culture_specialty}
-            add_modifier = { modifier = nmod_mining_specialty}
-            add_modifier = { modifier = nmod_agriculture_specialty}
+            nmod_init_ship_districts = yes
+
+            add_zone = {
+                district = district_nmod_section_1
+                zone = zone_nmod_industry_section_1
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_2
+                zone = zone_nmod_mining_section_2
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_3
+                zone = zone_nmod_agriculture_section_3
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_core
+                zone = zone_nmod_housing_city_1
+                zone_slot = 1
+            }
 
             add_deposit = nmod_spacefarers_workshops
-            nmod_init_ship_districts = yes
         }
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
             nmod_set_pops_to = {
-                TARGET_SIZE = 1000
+                TARGET_SIZE = 1600
             }
 
-            add_modifier = { modifier = nmod_research_specialty}
-            add_modifier = { modifier = nmod_culture_specialty}
-            add_modifier = { modifier = nmod_mining_specialty}
-            add_modifier = { modifier = nmod_agriculture_specialty}
+            nmod_init_ship_districts = yes
+
+            add_zone = {
+                district = district_nmod_section_1
+                zone = zone_nmod_research_section_1
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_2
+                zone = zone_nmod_mining_section_2
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_section_3
+                zone = zone_nmod_agriculture_section_3
+                zone_slot = 0
+            }
+            add_zone = {
+                district = district_nmod_core
+                zone = zone_nmod_housing_city_1
+                zone_slot = 1
+            }
 
             add_deposit = nmod_spacefarers_workshops
-            nmod_init_ship_districts = yes
         }
     }
 }

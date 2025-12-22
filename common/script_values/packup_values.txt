@@ -1,0 +1,4 @@
+nmod_pop_size = {
+	base = 0
+	add = trigger:pop_group_size
+}

@@ -1,24 +1,45 @@
 # Planet scope
 nmod_packup_planet = {
+    print_scope_effect = yes
+    owner = { save_event_target_as = nmod_arkship_owner }
     save_event_target_as = nmod_arkship_source
     nmod_create_arkship = yes
+
+    # Handle capital migration
+    if = {
+        limit = { is_capital = yes }
+        event_target:nmod_arkship_owner = { 
+            set_country_flag = nmod_moving_capital 
+            set_faction_needs_colony = no
+        }
+        event_target:nmod_arkship_target = { set_fleet_flag = nmod_capital_ark }
+    }
+
     fire_on_action = {
         on_action = nmod_on_action_misc_packup_effects
         scopes = { from = this fromfrom = event_target:nmod_arkship_target }
     }
     nmod_save_population = yes
-    nmod_save_modifiers = yes
     nmod_save_colony_designation = yes
     nmod_save_constructions = yes # This is a destructive process, so save resources beforehand
     nmod_resolve_starbase_ownership = yes
     nmod_save_governor = yes
     if = {
         limit = {
-            owner = { is_ai = yes }
+            event_target:nmod_arkship_owner = { is_ai = yes }
         }
         event_target:nmod_arkship_target = { nmod_arkship_ai = yes }
     }
     destroy_colony = yes
+
+    if = {
+        limit = { event_target:nmod_arkship_owner = { has_country_flag = nmod_moving_capital } }
+        event_target:nmod_arkship_owner = {
+            set_custom_capital_location = event_target:nmod_arkship_target
+            remove_country_flag = nmod_moving_capital
+        }
+    }
+
     remove_planet = yes
 }
 
@@ -53,7 +74,7 @@ nmod_save_population = {
     every_owned_pop_group = {
         set_variable = {
             which = nmod_temp_pop_size
-            value = trigger:pop_group_size
+            value = value:nmod_pop_size
         }
         save_event_target_as = nmod_current_pop_group
 
@@ -79,40 +100,6 @@ nmod_save_population = {
                 script = nmod_inline_scripts/save_pop_ethics_to_leader
             }
         }
-    }
-}
-
-# This could and probably should be refactored into a generic thing.
-# Planet scope
-nmod_save_modifiers = {
-    # Save the capital
-    if = {
-        limit = {
-            AND = {
-                is_capital = yes
-                NOT = { owner = { any_owned_fleet = { has_fleet_flag = nmod_capital_ark }}}
-            }
-        }
-        event_target:nmod_arkship_target = { set_fleet_flag = nmod_capital_ark}
-    }
-    # Specialty modifiers
-    if = { limit = { has_modifier = nmod_research_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_research_specialty_flag" }
-    }
-    if = { limit = { has_modifier = nmod_industry_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_industry_specialty_flag" }
-    }
-    if = { limit = { has_modifier = nmod_energy_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_energy_specialty_flag" }
-    }
-    if = { limit = { has_modifier = nmod_mining_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_mining_specialty_flag" }
-    }
-    if = { limit = { has_modifier = nmod_agriculture_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_agriculture_specialty_flag"  }
-    }
-    if = { limit = { has_modifier = nmod_culture_specialty }
-        event_target:nmod_arkship_target = { set_fleet_flag = "nmod_culture_specialty_flag"  }
     }
 }
 

@@ -1,0 +1,13 @@
+# Shared Agriculture Zone definition for Nomads mod
+# Called with $SECTION$ param (section_1, section_2, section_3)
+
+zone_nmod_agriculture_$SECTION$ = {
+	inline_script = {
+		script = zones/shared_food_zone
+		AMOUNT = @scaling_district_3_jobs
+	}
+
+	zone_sets = {
+		nmod_$SECTION$
+	}
+}

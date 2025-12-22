@@ -9,6 +9,7 @@ building_nmod_arkship_capital = {
 	icon = building_capital
 
 	category = government
+	building_sets = { government }
 
 	potential = {
 		is_planet_class = pc_nmod_arkship
@@ -96,6 +97,7 @@ building_nmod_engineering_workshop = {
 	base_buildtime = 360
 	base_cap_amount = 1
 	category = manufacturing
+	building_sets = { manufacturing }
 	icon = building_machine_capital
 
 	potential = {
@@ -155,6 +157,7 @@ building_nmod_recycling_centre = {
 	base_cap_amount = 1
 
 	category = amenity
+	building_sets = { amenity }
 
 	potential = {
 		exists = owner
