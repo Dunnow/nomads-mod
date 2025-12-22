@@ -102,22 +102,76 @@ nmod_unpack_planet = {
 }
 
 nmod_load_population = {
+    # Leader infrastructure reorganized for species-based tracking
+    # Iterate through base species leaders, then their species variant leaders
+    
     event_target:nmod_static_arkship_source = {
         event_target:global_event_country = {
+            # Iterate through each base species leader for this arkship
             every_owned_leader = {
                 limit = {
-                    has_leader_flag = nmod_pops_aboard_@event_target:nmod_static_arkship_source
+                    has_leader_flag = nmod_base_species_@event_target:nmod_static_arkship_source
                 }
-                save_global_event_target_as = nmod_temp_leader_to_load_from
-                inline_script = {
-                    script = nmod_inline_scripts/load_pop_with_ethics_from_leader
+                
+                save_event_target_as = nmod_base_species_leader
+                
+                # TODO: Process base species aggregated data
+                
+                # Iterate through species variant leaders belonging to this base
+                event_target:global_event_country = {
+                    every_owned_leader = {
+                        limit = {
+                            has_leader_flag = nmod_species_variant_@event_target:nmod_static_arkship_source
+                            has_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
+                        }
+                        
+                        save_event_target_as = nmod_temp_species_variant_leader
+                        
+                        # Create pop groups for each ethic that this species has
+                        # This creates exact distributions rather than random sampling
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_xenophile
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_xenophobe
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_militarist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_pacifist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_materialist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_spiritualist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_authoritarian
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_egalitarian
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_gestalt_consciousness
+                        }
+                        
+                        # Cleanup species variant leader
+                        kill_leader = { show_notification = no }
+                    }
                 }
-
-                event_target:nmod_last_created_pop = {
-                    copy_flags_and_variables_from = event_target:nmod_temp_leader_to_load_from
-                }
-
-                clear_global_event_target = nmod_temp_leader_to_load_from
+                
+                # Cleanup base species leader
                 kill_leader = { show_notification = no }
             }
         }
