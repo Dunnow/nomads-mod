@@ -1,0 +1,60 @@
+# Phased packup on_actions for nomads mod
+# INIT phase: root = planet, from = owner (arkship doesn't exist yet)
+# Other phases: root = planet, from = arkship fleet, fromfrom = owner country
+# FINAL phase: root = solar_system, from = arkship fleet, fromfrom = owner
+# These are designed to be extendable by other mods adding nomad support
+
+# Phase 1: INIT - Before arkship creation
+# Use for: Reading initial state, pre-packup validation, setup
+# Guarantees: Planet exists, arkship does NOT exist yet
+# Scopes: root = planet, from = owner
+nmod_on_packup_phase_init = {
+	events = {
+		nmod_packup.100 # Mark arkship as capital if packing capital
+	}
+}
+
+# Phase 2: EARLY - Non-destructive operations
+# Use for: Saving data that reads from planet state (pops, designations, governors)
+# Guarantees: Planet still has all pops, buildings, districts intact
+nmod_on_packup_phase_early = {
+	events = {
+		nmod_packup.200 # Save resource income
+		nmod_packup.201 # Save population data (species, ethics, counts)
+		nmod_packup.202 # Save voyage init data
+		nmod_packup.203 # Save colony designation
+		nmod_packup.204 # Save governor
+	}
+}
+
+# Phase 3: DESTRUCTIVE - Operations that modify/destroy planet state
+# Use for: Encoding buildings, districts, deposits (which may be removed)
+# Warning: Cannot rely on execution order within this phase - be self-contained
+nmod_on_packup_phase_destructive = {
+	events = {
+		nmod_packup.300 # Encode buildings
+		nmod_packup.301 # Encode districts
+		nmod_packup.302 # Encode deposits
+	}
+}
+
+# Phase 4: LATE - Post-destructive cleanup and transfers
+# Use for: Moving accumulated variables, final calculations
+# Guarantees: All destructive operations complete
+nmod_on_packup_phase_late = {
+	events = {
+		nmod_packup.400 # Disable colony requirement
+		nmod_packup.401 # Celestial caravans cleanup gatekeeper
+		nmod_packup.402 # System prospecting recovery gatekeeper
+	}
+}
+
+# Phase 5: FINAL - After colony deletion
+# Use for: System-level cleanup, starbase handling, post-packup notifications
+# Guarantees: Colony no longer exists, only arkship remains
+# Scopes: root = arkship, from = planet moored around, fromfrom = owner
+nmod_on_packup_phase_final = {
+	events = {
+		nmod_packup.500 # Set custom capital location after colony destroyed
+	}
+}

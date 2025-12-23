@@ -62,11 +62,35 @@ nmod_total_pop_count = {
     }
 }
 
+# Scope: pop_group
+nmod_capped_pop_count = {
+    base = 0
+    add = trigger:pop_group_size
+    max = 100
+}
+
 # Calculate percentage of pops with ethic (0-1 ratio, not 0-100)
 # Usage: value:nmod_ethic_percentage|ETHIC|ethic_egalitarian|
 # Scope: planet
 nmod_ethic_percentage = {
     base = 0
-    add = value:nmod_ethic_pop_count|ETHIC|$ETHIC$|
+    modifier = {
+        count_owned_pop_amount = { count >= 1 }
+        add = value:nmod_ethic_percentage_calc|ETHIC|$ETHIC$|
+    }
+}
+
+# Calculate raw percentage of pops with ethic (count ethic pops / total pops)
+# Usage: value:nmod_ethic_percentage_calc|ETHIC|ethic_egalitarian|
+# Scope: planet
+nmod_ethic_percentage_calc = {
+    base = 0
+    complex_trigger_modifier = {
+        trigger = count_owned_pop_amount
+        parameters = {
+            limit = { pop_group_has_ethic = $ETHIC$ }
+        }
+        mode = add
+    }
     divide = value:nmod_total_pop_count
 }
