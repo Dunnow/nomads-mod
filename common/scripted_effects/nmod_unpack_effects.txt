@@ -15,21 +15,19 @@ nmod_load_population = {
     }
     
     # Try to find a species variant leader and use its species instead
-    event_target:global_event_country = {
+    event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
         random_owned_leader = {
-            limit = {
-                has_leader_flag = nmod_species_variant_@event_target:nmod_static_arkship_source
-            }
+            limit = { has_leader_flag = nmod_species_variant }
             species = { save_event_target_as = nmod_species_to_spawn }
         }
     }
     
     event_target:nmod_static_arkship_source = {
-        event_target:global_event_country = {
+        event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
             # Iterate through each base species leader for this arkship
             every_owned_leader = {
                 limit = {
-                    has_leader_flag = nmod_base_species_@event_target:nmod_static_arkship_source
+                    has_leader_flag = nmod_base_species
                 }
                 
                 save_event_target_as = nmod_base_species_leader
@@ -37,10 +35,10 @@ nmod_load_population = {
                 # TODO: Process base species aggregated data
                 
                 # Iterate through species variant leaders belonging to this base
-                event_target:global_event_country = {
+                event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
                     every_owned_leader = {
                         limit = {
-                            has_leader_flag = nmod_species_variant_@event_target:nmod_static_arkship_source
+                            has_leader_flag = nmod_species_variant
                             has_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
                         }
                         

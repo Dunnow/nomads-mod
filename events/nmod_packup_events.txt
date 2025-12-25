@@ -210,87 +210,109 @@ planet_event = {
 	id = nmod_packup.201
 	hide_window = yes
 	is_triggered_only = yes
-
+ 
 	immediate = {
 		# Save event targets for inline scripts
 		from = { save_event_target_as = nmod_arkship_target }
+
+		# Create per-arkship data country (avoids shared global_event_country collisions)
+		if = {
+			limit = { NOT = { exists = event_target:nmod_arkship_data_country_of_@from } }
+			create_country = {
+				name = "NMOD_ARKSHIP_DATA"
+				type = global_event
+				auto_delete = no
+				effect = {
+					save_global_event_target_as = nmod_arkship_data_country_of_@from
+					set_country_flag = nmod_arkship_data_country
+				}
+			}
+		}
 		
 		# Create species tracking leaders and save pop counts
 		every_owned_species = {
 			save_event_target_as = nmod_current_species
 			# Find or create base species leader for aggregation
-			event_target:global_event_country = {
+			event_target:nmod_arkship_data_country_of_@from = {
 				# Check if base species leader already exists for this arkship
 				if = {
-					limit = {
-						any_owned_leader = {
-							has_leader_flag = nmod_base_species_@from
-							is_same_species = event_target:nmod_current_species
-						}
-					}
-					# Base species leader exists, use it
-					random_owned_leader = {
 						limit = {
-							has_leader_flag = nmod_base_species_@from
-							is_same_species = event_target:nmod_current_species
+							any_owned_leader = {
+								has_leader_flag = nmod_base_species
+								is_same_species = event_target:nmod_current_species
+							}
 						}
-						save_event_target_as = nmod_base_species_leader
+						# Base species leader exists, use it
+						random_owned_leader = {
+							limit = {
+								has_leader_flag = nmod_base_species
+								is_same_species = event_target:nmod_current_species
+							}
+							save_event_target_as = nmod_base_species_leader
+						}
 					}
-				}
-				else = {
-					# Create new base species leader for aggregation
+					else = {
+						# Create new base species leader for aggregation
+						create_leader = {
+							name = "NMOD_BASE SPECIES"
+							species = event_target:nmod_current_species
+							class = scientist
+							skill = 1
+							set_age = 0
+							immortal = yes
+							event_leader = yes
+							# hide_leader = yes
+							# can_assign_to_council = no
+							# can_manually_change_location = no
+						}
+						last_created_leader = {
+							set_leader_flag = nmod_base_species
+							save_event_target_as = nmod_base_species_leader
+						}
+					}
+					# Create species variant-specific leader
 					create_leader = {
-						name = "NMOD_BASE SPECIES"
+						name = "NMOD_SPECIES VARIANT"
 						species = event_target:nmod_current_species
-						class = random_ruler
+						class = scientist
 						skill = 1
 						set_age = 0
 						immortal = yes
+						event_leader = yes
+						# hide_leader = yes
+						# can_assign_to_council = no
+						# can_manually_change_location = no
 					}
 					last_created_leader = {
-						set_leader_flag = nmod_base_species_@from
-						save_event_target_as = nmod_base_species_leader
-					}
-				}
-				# Create species variant-specific leader
-				create_leader = {
-					name = "NMOD_SPECIES VARIANT"
-					species = event_target:nmod_current_species
-					class = random_ruler
-					skill = 1
-					set_age = 0
-					immortal = yes
-				}
-				last_created_leader = {
-					# Link to arkship
-					set_leader_flag = nmod_species_variant_@from
-					# Link to base species leader
-					set_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
-					# Count pops of this exact species variant using script value
-					set_variable = {
-						which = nmod_species_variant_pop_count
-						value = root.value:nmod_species_pop_count
-					}
-					# Initialize growth tracker for Phase B
-					set_variable = {
-						which = nmod_species_growth_tracker
-						value = 0
+						# Link to arkship
+						set_leader_flag = nmod_species_variant
+						# Link to base species leader
+						set_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
+						# Count pops of this exact species variant using script value
+						set_variable = {
+							which = nmod_species_variant_pop_count
+							value = root.value:nmod_species_pop_count
+						}
+						# Initialize growth tracker for Phase B
+						set_variable = {
+							which = nmod_species_growth_tracker
+							value = 0
+						}
 					}
 				}
 			}
-		}
-		# Store total pop count on fleet (used for growth calculations)
-		# First save in planet scope where count_owned_pop_amount works
-		set_variable = {
-			which = nmod_temp_total_pops
-			value = value:nmod_total_pop_count
-		}
-		from = {
+			# Store total pop count on fleet (used for growth calculations)
+			# First save in planet scope where count_owned_pop_amount works
 			set_variable = {
-				which = nmod_arkship_total_pops
-				value = root.nmod_temp_total_pops
+				which = nmod_temp_total_pops
+				value = value:nmod_total_pop_count
 			}
-		}
+			from = {
+				set_variable = {
+					which = nmod_arkship_total_pops
+					value = root.nmod_temp_total_pops
+				}
+			}
 		# Calculate each ethic percentage using inline script
 		inline_script = {
 			script = nmod_inline_scripts/save_pop_ethic_percentage
@@ -502,7 +524,7 @@ planet_event = {
 # =============================================================================
 
 # Set custom capital location after colony is destroyed
-# root = arkship fleet, from = owner
+# root = arkship fleet, from = planet moored around, fromfrom = owner
 fleet_event = {
 	id = nmod_packup.500
 	hide_window = yes
@@ -510,13 +532,13 @@ fleet_event = {
 
 	trigger = {
 		OR = {
-			from = { has_country_flag = nmod_moving_capital }
+			fromfrom = { has_country_flag = nmod_moving_capital }
 			exists = event_target:nmod_arkship_capital
 		}
 	}
 
 	immediate = {
-		from = {
+		fromfrom = {
 			set_custom_capital_location = root
 			remove_country_flag = nmod_moving_capital
 		}

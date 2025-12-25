@@ -69,3 +69,20 @@ on_planet_transfer = {
 		nmod_country.34
 	}
 }
+
+# A colony has been destroyed (before owner/controller is cleared)
+# Scope = Planet
+on_colony_destroyed = {
+	events = {
+		nmod_backend.500 # Escrow fleets before owner is cleared
+	}
+}
+
+# FromFrom = Former Owner
+# From = Country scope (new owner, so invalid)
+# This = Planet scope
+on_planet_ownerless = {
+	events = {
+		nmod_backend.501 # Restore fleets after owner is cleared
+	}
+}
