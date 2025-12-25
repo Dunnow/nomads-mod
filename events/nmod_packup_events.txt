@@ -1,0 +1,546 @@
+namespace = nmod_packup
+
+# =============================================================================
+# PACKUP EVENT CHAIN (Sequential Dispatcher)
+# =============================================================================
+# Flow: Decision -> .0 -> .1 -> .2 -> .3 -> .4 -> .5
+# This sequential structure ensures clean scope handling between steps
+
+# Entry point - called by decision or scripted effect
+# Scope: planet
+planet_event = {
+	id = nmod_packup.0
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Save key event targets
+		save_event_target_as = nmod_packup_planet
+		save_event_target_as = nmod_arkship_source # Backward compatibility
+		owner = { save_event_target_as = nmod_packup_owner }
+		
+		# Chain to arkship creation
+		planet_event = { id = nmod_packup.1 }
+	}
+}
+
+# Step 1: Phase INIT and Create Arkship
+# Scope: planet
+planet_event = {
+	id = nmod_packup.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire INIT phase on_action BEFORE arkship creation
+		# Scopes: root = planet, from = owner (arkship doesn't exist yet)
+		fire_on_action = {
+			on_action = nmod_on_packup_phase_init
+			scopes = {
+				from = event_target:nmod_packup_owner
+			}
+		}
+		
+		# Create the arkship fleet
+		nmod_create_arkship = yes
+		
+		# Chain to phase early
+		planet_event = { id = nmod_packup.2 }
+	}
+}
+
+# Step 2: Phase EARLY
+# Scope: planet
+planet_event = {
+	id = nmod_packup.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Set capital ark flag now that arkship exists
+		if = {
+			limit = { has_planet_flag = nmod_was_capital }
+			event_target:nmod_arkship_target = {
+				set_fleet_flag = nmod_capital_ark
+				save_event_target_as = nmod_arkship_capital
+			}
+		}
+		
+		# Fire EARLY phase on_action
+		fire_on_action = {
+			on_action = nmod_on_packup_phase_early
+			scopes = {
+				from = event_target:nmod_arkship_target
+				fromfrom = event_target:nmod_packup_owner
+			}
+		}
+		
+		# Chain to destructive phase
+		planet_event = { id = nmod_packup.3 }
+	}
+}
+
+# Step 3: Phase DESTRUCTIVE
+# Scope: planet
+planet_event = {
+	id = nmod_packup.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire DESTRUCTIVE phase on_action
+		fire_on_action = {
+			on_action = nmod_on_packup_phase_destructive
+			scopes = {
+				from = event_target:nmod_arkship_target
+				fromfrom = event_target:nmod_packup_owner
+			}
+		}
+		
+		# Chain to late phase and cleanup
+		planet_event = { id = nmod_packup.4 }
+	}
+}
+
+# Step 4: Phase LATE, starbase resolution, colony destruction
+# Scope: planet
+planet_event = {
+	id = nmod_packup.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Resolve starbase ownership before destroying colony
+		nmod_resolve_starbase_ownership = yes
+		
+		# AI setup if applicable
+		if = {
+			limit = { event_target:nmod_packup_owner = { is_ai = yes } }
+			event_target:nmod_arkship_target = { nmod_arkship_ai = yes }
+		}
+		
+		# Fire LATE phase on_action
+		fire_on_action = {
+			on_action = nmod_on_packup_phase_late
+			scopes = {
+				from = event_target:nmod_arkship_target
+				fromfrom = event_target:nmod_packup_owner
+			}
+		}
+		
+		# Destroy the colony
+		destroy_colony = yes
+		
+		# Chain to final phase (in solar system scope since planet will be removed)
+		event_target:nmod_arkship_target = {
+			fleet_event = { id = nmod_packup.5 }
+		}
+	}
+}
+
+# Step 5: Phase FINAL and planet removal
+# Scope: fleet event (planet no longer exists as colony)
+fleet_event = {
+	id = nmod_packup.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {		
+		# Remove the planet entity
+		event_target:nmod_packup_planet = {
+			remove_planet = yes
+		}
+
+		# Fire FINAL phase on_action
+		# Scopes: root = arkship, from = planet moored around, fromfrom = owner
+		fire_on_action = {
+			on_action = nmod_on_packup_phase_final
+			scopes = {
+				from = event_target:nmod_arkship_target.orbit
+				fromfrom = event_target:nmod_packup_owner
+			}
+		}
+	}
+}
+
+# =============================================================================
+# PHASE: INIT (Before arkship creation)
+# =============================================================================
+
+# Mark that we're packing up a capital (arkship flag set later in chain)
+# root = planet, from = owner (arkship doesn't exist yet)
+planet_event = {
+	id = nmod_packup.100
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		is_capital = yes
+	}
+
+	immediate = {
+		from = {
+			set_country_flag = nmod_moving_capital
+			set_faction_needs_colony = no
+		}
+		# Note: nmod_capital_ark flag is set on arkship in nmod_packup.2 after creation
+		set_planet_flag = nmod_was_capital
+	}
+}
+
+# =============================================================================
+# PHASE: EARLY (Non-destructive reads)
+# =============================================================================
+
+# Save resource income on arkship when packup happens
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.200
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_encode_all_resource_incomes = { TARGET = from }
+	}
+}
+
+# Save population data - species, ethics, pop counts
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.201
+	hide_window = yes
+	is_triggered_only = yes
+ 
+	immediate = {
+		# Save event targets for inline scripts
+		from = { save_event_target_as = nmod_arkship_target }
+
+		# Create per-arkship data country (avoids shared global_event_country collisions)
+		if = {
+			limit = { NOT = { exists = event_target:nmod_arkship_data_country_of_@from } }
+			create_country = {
+				name = "NMOD_ARKSHIP_DATA"
+				type = global_event
+				auto_delete = no
+				effect = {
+					save_global_event_target_as = nmod_arkship_data_country_of_@from
+					set_country_flag = nmod_arkship_data_country
+				}
+			}
+		}
+		
+		# Create species tracking leaders and save pop counts
+		every_owned_species = {
+			save_event_target_as = nmod_current_species
+			# Find or create base species leader for aggregation
+			event_target:nmod_arkship_data_country_of_@from = {
+				# Check if base species leader already exists for this arkship
+				if = {
+						limit = {
+							any_owned_leader = {
+								has_leader_flag = nmod_base_species
+								is_same_species = event_target:nmod_current_species
+							}
+						}
+						# Base species leader exists, use it
+						random_owned_leader = {
+							limit = {
+								has_leader_flag = nmod_base_species
+								is_same_species = event_target:nmod_current_species
+							}
+							save_event_target_as = nmod_base_species_leader
+						}
+					}
+					else = {
+						# Create new base species leader for aggregation
+						create_leader = {
+							name = "NMOD_BASE SPECIES"
+							species = event_target:nmod_current_species
+							class = scientist
+							skill = 1
+							set_age = 0
+							immortal = yes
+							event_leader = yes
+							# hide_leader = yes
+							# can_assign_to_council = no
+							# can_manually_change_location = no
+						}
+						last_created_leader = {
+							set_leader_flag = nmod_base_species
+							save_event_target_as = nmod_base_species_leader
+						}
+					}
+					# Create species variant-specific leader
+					create_leader = {
+						name = "NMOD_SPECIES VARIANT"
+						species = event_target:nmod_current_species
+						class = scientist
+						skill = 1
+						set_age = 0
+						immortal = yes
+						event_leader = yes
+						# hide_leader = yes
+						# can_assign_to_council = no
+						# can_manually_change_location = no
+					}
+					last_created_leader = {
+						# Link to arkship
+						set_leader_flag = nmod_species_variant
+						# Link to base species leader
+						set_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
+						# Count pops of this exact species variant using script value
+						set_variable = {
+							which = nmod_species_variant_pop_count
+							value = root.value:nmod_species_pop_count
+						}
+						# Initialize growth tracker for Phase B
+						set_variable = {
+							which = nmod_species_growth_tracker
+							value = 0
+						}
+					}
+				}
+			}
+			# Store total pop count on fleet (used for growth calculations)
+			# First save in planet scope where count_owned_pop_amount works
+			set_variable = {
+				which = nmod_temp_total_pops
+				value = value:nmod_total_pop_count
+			}
+			from = {
+				set_variable = {
+					which = nmod_arkship_total_pops
+					value = root.nmod_temp_total_pops
+				}
+			}
+		# Calculate each ethic percentage using inline script
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_xenophile
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_xenophobe
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_militarist
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_pacifist
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_materialist
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_spiritualist
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_authoritarian
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_egalitarian
+		}
+		inline_script = {
+			script = nmod_inline_scripts/save_pop_ethic_percentage
+			ETHIC = ethic_gestalt_consciousness
+		}
+	}
+}
+
+# Save voyage initialization data
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.202
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			set_variable = {
+				which = nmod_arkship_voyage_length
+				value = 0
+			}
+			# Prevent this star from being counted in journey lengths
+			solar_system = {
+				set_star_flag = nmod_was_visited_by_@prev
+			}
+		}
+	}
+}
+
+# Save colony designation as fleet flag
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.203
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { save_event_target_as = nmod_arkship_target }
+		nmod_save_colony_designation = yes
+	}
+}
+
+# Save governor reference
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.204
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { save_event_target_as = nmod_arkship_target }
+		nmod_save_governor = yes
+	}
+}
+
+# =============================================================================
+# PHASE: DESTRUCTIVE (Encode buildings/districts/deposits)
+# =============================================================================
+
+# Save buildings on planet when packup happens
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.300
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { save_event_target_as = nmod_arkship_target }
+		nmod_save_buildings_wrapper = yes
+	}
+}
+
+# Save districts on planet when packup happens
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.301
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = { save_event_target_as = nmod_arkship_target }
+		inline_script = { script = nmod_inline_scripts/nmod_save_zones }
+
+		# Set temp variable for display
+		export_trigger_value_to_variable = {
+			trigger = num_districts
+			parameters = { type = any }
+			variable = nmod_temp_district_count_display_value
+		}
+		from = {
+			set_variable = {
+				which = nmod_district_count_display_value
+				value = prev.nmod_temp_district_count_display_value
+			}
+		}
+	}
+}
+
+# Save deposits on planet when packup happens
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.302
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_save_deposit_count = { TARGET = from DEPOSIT = nmod_spacefarers_workshops }
+		nmod_save_deposit_count = { TARGET = from DEPOSIT = nmod_central_reactor_deposit }
+		nmod_save_deposit_count = { TARGET = from DEPOSIT = nmod_automated_mining_bays }
+		nmod_save_deposit_count = { TARGET = from DEPOSIT = nmod_integrated_hydroponics }
+		nmod_save_deposit_count = { TARGET = from DEPOSIT = nmod_cargo_bay_deposit }
+	}
+}
+
+# =============================================================================
+# PHASE: LATE (Post-destructive cleanup)
+# =============================================================================
+
+# Misc packup effects - disable colony requirement
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.400
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		fromfrom = {
+			set_faction_needs_colony = no
+			if = {
+				limit = { exists = event_target:nmod_arkship_capital }
+				set_custom_capital_location = event_target:nmod_arkship_capital
+			}
+		}
+	}
+}
+
+# Celestial Caravans cleanup gatekeeper - start trade recovery
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.401
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		solar_system = {
+			system_event = { id = nmod_backend.73 }
+		}
+	}
+}
+
+# System prospecting recovery gatekeeper
+# root = planet, from = arkship fleet, fromfrom = owner
+planet_event = {
+	id = nmod_packup.402
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		solar_system = {
+			count_system_planet = {
+				count <= 1
+				limit = {
+					is_colony = yes
+					is_planet_class = pc_nmod_arkship
+				}
+			}
+		}
+	}
+
+	immediate = {
+		solar_system = { system_event = { id = nmod_backend.82 } }
+	}
+}
+
+# =============================================================================
+# PHASE: FINAL (After colony deletion)
+# =============================================================================
+
+# Set custom capital location after colony is destroyed
+# root = arkship fleet, from = planet moored around, fromfrom = owner
+fleet_event = {
+	id = nmod_packup.500
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		OR = {
+			fromfrom = { has_country_flag = nmod_moving_capital }
+			exists = event_target:nmod_arkship_capital
+		}
+	}
+
+	immediate = {
+		fromfrom = {
+			set_custom_capital_location = root
+			remove_country_flag = nmod_moving_capital
+		}
+	}
+}

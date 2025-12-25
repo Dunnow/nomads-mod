@@ -1,0 +1,10 @@
+# Inline script to calculate and save ethic percentage
+# Parameters: $ETHIC$ - the ethic to calculate percentage for
+# Requires: root scope = planet, event_target:nmod_arkship_target = fleet
+
+event_target:nmod_arkship_target = {
+    set_variable = {
+        which = nmod_ethic_$ETHIC$_percent
+        value = root.value:nmod_ethic_percentage|ETHIC|$ETHIC$|
+    }
+}

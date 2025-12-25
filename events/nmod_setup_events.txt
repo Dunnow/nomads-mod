@@ -26,9 +26,9 @@ country_event = {
         # Clear buildings, deposits and districts.
         every_owned_planet = {
             nmod_arkship_constructs_init = yes
-            nmod_set_pops_to = {
-                TARGET_SIZE = 1600
-            }
+            # nmod_set_pops_to = {
+            #     TARGET_SIZE = 1600
+            # }
 
             nmod_init_ship_districts = yes
 
@@ -61,11 +61,7 @@ country_event = {
         # Create Empty
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
-            nmod_set_pops_to = {
-                TARGET_SIZE = 1600
-            }
-
-            nmod_init_ship_districts = yes
+            nmod_equalize_starting_pops = yes
 
             add_zone = {
                 district = district_nmod_section_1
@@ -92,11 +88,7 @@ country_event = {
         }
         nmod_create_blank_starting_arkship = yes
         event_target:nmod_static_arkship_target = {
-            nmod_set_pops_to = {
-                TARGET_SIZE = 1600
-            }
-
-            nmod_init_ship_districts = yes
+            nmod_equalize_starting_pops = yes
 
             add_zone = {
                 district = district_nmod_section_1
@@ -120,6 +112,11 @@ country_event = {
             }
 
             add_deposit = nmod_spacefarers_workshops
+        }
+
+        capital_scope = {
+            #re-equalze pops on capital so if there is excess pops tehy are weighted to the capital arkship
+            nmod_equalize_starting_pops = yes
         }
     }
 }

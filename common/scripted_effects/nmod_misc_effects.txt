@@ -22,8 +22,58 @@ nmod_spawn_mobile_shipyard = {
     }
 }
 
-# DEPRECATED: nmod_set_country_type, nmod_encode_all_resources, nmod_decode_all_resources removed
-# Country type switching replaced with set_faction_needs_colony in 4.0 refactor
+# Needs to have the root planet saved as nmod_static_arkship_root_planet.
+# Solar System Scope
+# Saves created planet as event_target:nmod_static_arkship_target
+nmod_create_arkship_planet = {
+    spawn_planet = {
+        class = pc_nmod_arkship
+        location = event_target:nmod_static_arkship_root_planet
+
+        orbit_location = yes
+        orbit_angle_offset = 225
+        orbit_distance_offset = 9.899
+
+        size = 12
+        init_effect = {
+            set_planet_flag = nomad_mod_arkship
+            set_planet_flag = colony_event # This is to prevent colony events appearing
+            prevent_anomaly = yes
+            save_event_target_as = nmod_static_arkship_target
+        }
+    }
+}
+
+# Creates an arkship fleet at event_target:nmod_arkship_source location
+# Requires: event_target:nmod_arkship_source to be set (usually the planet being packed up)
+# Saves created fleet as event_target:nmod_arkship_target
+# Planet/Country Scope
+nmod_create_arkship = {
+    owner = {
+        save_event_target_as = nmod_arkship_owner
+        create_fleet = {
+            name = event_target:nmod_arkship_source
+            settings = {
+                can_upgrade = no
+                can_change_composition = no
+                can_change_leader = yes
+                uses_naval_capacity = no
+                spawn_debris = no
+            }
+            effect = {
+                set_owner = prev
+                set_location = event_target:nmod_arkship_source
+                create_ship = {
+                    name = event_target:nmod_arkship_source
+                    random_existing_design = nmod_arkship
+                    prefix = no
+                }
+                set_fleet_flag = nmod_arkship
+                save_event_target_as = nmod_arkship_target
+            }
+        }
+    }
+}
 
 # Wrapper for the encoding.
 nmod_encode_all_resource_incomes = {
@@ -67,7 +117,7 @@ nmod_encode_resource_income = {
         parameters = { resource = $RESOURCE$ type = balance}
         variable = nmod_resource_balance_$RESOURCE$
     }
-     # The player wont notice this, but will help with ui
+    # The player wont notice this, but will help with ui
     ceiling_variable = nmod_resource_balance_$RESOURCE$
     # Cleanup. We only copy the non zero vars to the ark ship
     if = {

@@ -1,0 +1,28 @@
+# Inline script to create a pop group for species variant + ethic combination
+# Parameters: $ETHIC$ - the ethic for this pop group (e.g. ethic_egalitarian)
+# Requires: 
+#   - Scope: species variant leader with nmod_species_variant_pop_count variable
+#   - event_target:nmod_static_arkship_target = planet to create pop on
+#   - event_target:nmod_static_arkship_source = fleet with ethic percentages (nmod_ethic_$ETHIC$_percent as 0-1 ratio)
+
+# Only create pop group if calculated size >= 1
+if = {
+    limit = { 
+        check_variable_arithmetic = { 
+            which = value:nmod_pop_count_for_ethic|ETHIC|$ETHIC$| 
+            value >= 1 
+        } 
+    }
+    
+    # Save current scope (leader) for species reference
+    save_event_target_as = nmod_temp_ethic_leader_scope
+    
+    # Create pop group with calculated size directly
+    event_target:nmod_static_arkship_target = {
+        create_pop_group = {
+            species = event_target:nmod_temp_ethic_leader_scope
+            ethos = { ethic = $ETHIC$ }
+            size = event_target:nmod_temp_ethic_leader_scope.value:nmod_pop_count_for_ethic|ETHIC|$ETHIC$|
+        }
+    }
+}
