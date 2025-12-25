@@ -1,0 +1,35 @@
+# Save Section 1 Zones
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_research_section_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_industry_section_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_culture_section_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_energy_section_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_mining_section_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_agriculture_section_1 }
+
+# Save Section 2 Zones
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_research_section_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_industry_section_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_culture_section_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_energy_section_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_mining_section_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_agriculture_section_2 }
+
+# Save Section 3 Zones
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_research_section_3 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_industry_section_3 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_culture_section_3 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_energy_section_3 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_mining_section_3 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_agriculture_section_3 }
+
+# Save City 1 Zones
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_research_city_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_industry_city_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_culture_city_1 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_housing_city_1 }
+
+# Save City 2 Zones
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_research_city_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_industry_city_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_culture_city_2 }
+inline_script = { script = nmod_inline_scripts/nmod_save_single_zone ZONE = zone_nmod_housing_city_2 }

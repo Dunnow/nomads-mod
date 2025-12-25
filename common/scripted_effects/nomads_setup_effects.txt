@@ -11,12 +11,14 @@ nmod_arkship_constructs_init = {
 }
 
 nmod_clear_starting_stations = {
-    owner.capital_star.solar_system = {
-        every_orbital_station   = {
-            limit = {
-                NOT = { is_same_value = solar_system.starbase.fleet }
+	capital_star = {
+        solar_system = {
+            every_orbital_station = {
+                limit = {
+                    NOT = { is_same_value = solar_system.starbase.fleet }
+                }
+                delete_fleet = this
             }
-            delete_fleet = this
         }
     }
 }
@@ -29,23 +31,66 @@ nmod_set_default_arkship_deposits = {
     add_deposit = nmod_cargo_bay_deposit
 }
 
-# We don't care about species here since this is a setup event only and we don't support multispecies starts.
-nmod_set_pops_to = {
-    owner_main_species = { save_event_target_as = nmod_owner_species }
-    every_owned_pop_group = {
-        set_pop_group_flag = nmod_delete_me
-    }
 
-    create_pop_group = {
-        species = event_target:nmod_owner_species
-        size = $TARGET_SIZE$
-    }
 
-    every_owned_pop_group = {
-        limit = { has_pop_group_flag = nmod_delete_me }
-        kill_pop_group = {
-            pop_group = this
-            percentage = 1.0
+# Equalizes pop count across all owned planets for setup
+# Planet scope - call on the arkship that needs pops
+# Takes 100 pops at a time from the planet with the most pops until this planet is the richest
+nmod_equalize_starting_pops = {
+    save_event_target_as = nmod_target_arkship
+    owner = {
+        # Keep redistributing until our target planet has the most pops
+        while = {
+            count = 50  # Safety limit (5000 pops max)
+            # Get planet with most pops
+            ordered_owned_planet = {
+                position = 0
+                order_by = value:nmod_total_pop_count
+                if = {
+                    limit = { OR = {
+                        check_variable_arithmetic = {
+                            which = value:nmod_total_pop_count
+                            value <= 100
+                        }
+                        is_same_value = event_target:nmod_target_arkship                        
+                    }}
+                    break = yes
+                }
+
+                # Take 100 pops from it
+                random_owned_pop_group = {
+                    limit = {
+                        pop_group_size >= 100
+                    }
+                    save_event_target_as = source_pop_group
+                }
+                event_target:nmod_target_arkship = {
+                    create_pop_group = {
+                        pop_group = event_target:source_pop_group
+                        category = civilian
+                        size = 0
+                        effect = {
+                            transfer_pop_amount = {
+                                source = event_target:source_pop_group
+                                target = this
+                                amount = event_target:source_pop_group.value:nmod_capped_pop_count
+                            }
+                            save_event_target_as = resettled_pop_group
+                        }
+                    }
+                }
+
+                # random_owned_pop_group = {
+                #     limit = {
+                #         pop_group_size >= 100
+                #     }
+                #     resettle_pop_group = {
+                #         POP_GROUP = this
+                #         PLANET = event_target:nmod_target_arkship
+                #         AMOUNT = 100
+                #     }
+                # }
+            }
         }
     }
 }
@@ -78,61 +123,14 @@ nmod_create_blank_starting_arkship = {
     event_target:nmod_static_arkship_target = {
         set_name = random
         nmod_arkship_constructs_init = yes
+        nmod_init_ship_districts = yes
     }
 }
 
-# Makes 2 districts for the arkship per specialty it has
+# Initializes arkship districts
 nmod_init_ship_districts = {
-    while = {
-        count = 2
-        add_district = district_nmod_housing
-    }
-    if = {
-        limit = { has_modifier = nmod_industry_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_industry
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_research_specialty }
-
-        while = {
-            count = 1 # These are not efficient early game starts
-            add_district = district_nmod_science
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_culture_specialty }
-
-        while = {
-            count = 0 # These are not efficient early game starts
-            add_district = district_nmod_culture
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_energy_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_energy
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_mining_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_mining
-        }
-    }
-    if = {
-        limit = { has_modifier = nmod_agriculture_specialty }
-
-        while = {
-            count = 2
-            add_district = district_nmod_farming
-        }
-    }
+    add_district = district_nmod_core
+    add_district = district_nmod_section_1
+    add_district = district_nmod_section_2
+    add_district = district_nmod_section_3
 }

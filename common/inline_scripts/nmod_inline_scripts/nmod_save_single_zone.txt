@@ -1,0 +1,11 @@
+export_trigger_value_to_variable = {
+	trigger = num_zones
+	parameters = { type = $ZONE$ }
+	variable = nmod_count_$ZONE$
+}
+event_target:nmod_arkship_target = {
+	set_variable = {
+		which = nmod_count_$ZONE$
+		value = prev.nmod_count_$ZONE$
+	}
+}

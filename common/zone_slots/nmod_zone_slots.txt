@@ -1,8 +1,11 @@
-slot_nmod_arkship_government = {
-	start = zone_default
+# Nomad Arkship Zone Slots
+
+# Core Slot - For the main Arkship Core district
+slot_nmod_core = {
+	start = zone_nmod_arkship_government
 
 	included_zone_sets = {
-		zone_nmod_arkship_government
+		nmod_core
 	}
 
 	exclude = {
@@ -17,9 +20,26 @@ slot_nmod_arkship_government = {
 	}
 }
 
-slot_nmod_city_01 = {
+# City Slots - Specialization zones on Core district (research, industry, culture only)
+slot_nmod_city_1 = {
 	included_zone_sets = {
-		urban
+		nmod_city_1
+	}
+	unlock = { always = yes }
+}
+
+slot_nmod_city_2 = {
+	included_zone_sets = {
+		nmod_city_2
+	}
+	unlock = { always = yes }
+}
+
+# Section Slots - For the modular Arkship Section districts
+# Each section slot only accepts zones from its specific zone_set
+slot_nmod_section_1 = {
+	included_zone_sets = {
+		nmod_section_1
 	}
 
 	unlock = { # planet scope
@@ -27,16 +47,22 @@ slot_nmod_city_01 = {
 	}
 }
 
-slot_nmod_city_02 = {
+slot_nmod_section_2 = {
 	included_zone_sets = {
-		urban
+		nmod_section_2
 	}
 
-    # TODO: FIX THIS TRIGGER
 	unlock = { # planet scope
-		custom_tooltip = {
-			fail_text = zone_city_02_prereq
-			has_upgraded_capital = yes
-		}
+		always = yes
+	}
+}
+
+slot_nmod_section_3 = {
+	included_zone_sets = {
+		nmod_section_3
+	}
+
+	unlock = { # planet scope
+		always = yes
 	}
 }

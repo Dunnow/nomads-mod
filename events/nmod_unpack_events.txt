@@ -1,0 +1,353 @@
+namespace = nmod_unpack
+
+# =============================================================================
+# UNPACK EVENT CHAIN (Sequential Dispatcher)
+# =============================================================================
+# Flow: on_action/effect -> .0 -> .1 -> .2 -> .3 -> .4 -> .5
+# This sequential structure ensures clean scope handling between steps
+
+# Entry point - called by on_action when ship is parked
+# Scope: 
+# - root = planet (the planet where the arkship is parked)
+# - from = fleet (the arkship fleet)
+planet_event = {
+	id = nmod_unpack.0
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Save the root planet for reference
+		save_event_target_as = nmod_static_arkship_root_planet
+
+		# as of 4.0 can now access arkship fleet with just 'from' scope
+		from = { 
+			# Save fleet ref
+			save_event_target_as = nmod_static_arkship_source
+
+			# Save owner 
+			owner = { 
+				save_event_target_as = nmod_static_arkship_owner 
+			}
+
+			# Chain to INIT phase
+			fleet_event = { id = nmod_unpack.1 }
+		}
+	}
+}
+
+# Step 1: Phase INIT - Unpack called, nothing spawned yet
+# Scope: fleet (arkship)
+fleet_event = {
+	id = nmod_unpack.1
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		save_event_target_as = nmod_static_arkship_source
+		
+		# Fire INIT phase on_action
+		# Scopes: root = fleet, from = planet mooring around, fromfrom = owner
+		fire_on_action = {
+			on_action = nmod_on_unpack_phase_init
+			scopes = {
+				from = event_target:nmod_static_arkship_root_planet
+				fromfrom = event_target:nmod_static_arkship_owner
+			}
+		}
+		
+		# Spawn the arkship planet
+		solar_system = {
+			spawn_planet = {
+				class = pc_nmod_arkship
+				location = event_target:nmod_static_arkship_root_planet
+				orbit_location = yes
+				orbit_angle_offset = 225
+				orbit_distance_offset = 9.899
+				size = 12
+				init_effect = {
+					set_planet_flag = nomad_mod_arkship
+					set_planet_flag = colony_event
+					prevent_anomaly = yes
+					save_event_target_as = nmod_static_arkship_target
+				}
+			}
+		}
+		
+		# Chain to EARLY phase
+		fleet_event = { id = nmod_unpack.2 }
+	}
+}
+
+# Step 2: Phase EARLY - Planet spawned but not colonized
+# Scope: fleet (arkship)
+fleet_event = {
+	id = nmod_unpack.2
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire EARLY phase on_action
+		# Scopes: root = fleet, from = planet, fromfrom = owner
+		fire_on_action = {
+			on_action = nmod_on_unpack_phase_early
+			scopes = {
+				from = event_target:nmod_static_arkship_target
+				fromfrom = event_target:nmod_static_arkship_owner
+			}
+		}
+		
+		# Load population before colony creation
+		nmod_load_population = yes
+		
+		# Create the colony
+		event_target:nmod_static_arkship_target = {
+			create_colony = {
+				owner = event_target:nmod_static_arkship_owner
+				species = event_target:nmod_species_to_spawn
+				ethos = owner
+			}
+			set_name = event_target:nmod_static_arkship_source
+		}
+		
+		# Load modifiers and designation
+		nmod_load_colony_designation = yes
+		nmod_load_governor = yes
+		
+		# Clear buildings before decode phase restores them
+		event_target:nmod_static_arkship_target = {
+			remove_all_buildings = yes
+			add_building = building_nmod_arkship_capital
+		}
+		
+		# Chain to MID phase
+		fleet_event = { id = nmod_unpack.3 }
+	}
+}
+
+# Step 3: Phase MID - Decode/restore buildings, districts, deposits
+# Scope: fleet (arkship)
+fleet_event = {
+	id = nmod_unpack.3
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire MID phase on_action (was DECODE)
+		# Scopes: root = fleet, from = planet, fromfrom = owner
+		fire_on_action = {
+			on_action = nmod_on_unpack_phase_mid
+			scopes = {
+				from = event_target:nmod_static_arkship_target
+				fromfrom = event_target:nmod_static_arkship_owner
+			}
+		}
+		
+		# Chain to LATE phase
+		fleet_event = { id = nmod_unpack.4 }
+	}
+}
+
+# Step 4: Phase LATE - Cleanup before arkship deletion
+# Scope: fleet (arkship)
+fleet_event = {
+	id = nmod_unpack.4
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire LATE phase on_action
+		# Scopes: root = fleet, from = planet, fromfrom = owner
+		fire_on_action = {
+			on_action = nmod_on_unpack_phase_late
+			scopes = {
+				from = event_target:nmod_static_arkship_target
+				fromfrom = event_target:nmod_static_arkship_owner
+			}
+		}
+		
+		# Seize control of the system
+		solar_system = {
+			nmod_take_control_of_system = yes
+		}
+		
+		# Delete the arkship fleet
+		delete_fleet = {
+			target = this
+			kill_leader = no
+		}
+		
+		# Chain to FINAL phase (planet scope since fleet is gone)
+		event_target:nmod_static_arkship_target = {
+			planet_event = { id = nmod_unpack.5 }
+		}
+	}
+}
+
+# Step 5: Phase FINAL - After arkship is deleted
+# Scope: planet (the new arkship planet)
+planet_event = {
+	id = nmod_unpack.5
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Fire FINAL phase on_action
+		# Scopes: root = planet, from = owner (fleet is gone)
+		fire_on_action = {
+			on_action = nmod_on_unpack_phase_final
+			scopes = {
+				from = event_target:nmod_static_arkship_owner
+			}
+		}
+	}
+}
+
+# =============================================================================
+# PHASE: MID (Decode saved data)
+# =============================================================================
+
+# Load buildings on planet when unpack happens
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.300
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_load_building_wrapper = yes
+	}
+}
+
+# Load districts on planet when unpack happens
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.301
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			save_event_target_as = nmod_static_arkship_target
+			nmod_init_ship_districts = yes
+		}
+		inline_script = { script = nmod_inline_scripts/nmod_load_zones }
+	}
+}
+
+# Load deposits on planet when unpack happens
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.302
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		nmod_load_deposit_count = { TARGET = from DEPOSIT = nmod_spacefarers_workshops }
+		nmod_load_deposit_count = { TARGET = from DEPOSIT = nmod_central_reactor_deposit }
+		nmod_load_deposit_count = { TARGET = from DEPOSIT = nmod_automated_mining_bays }
+		nmod_load_deposit_count = { TARGET = from DEPOSIT = nmod_integrated_hydroponics }
+		nmod_load_deposit_count = { TARGET = from DEPOSIT = nmod_cargo_bay_deposit }
+	}
+}
+
+# =============================================================================
+# PHASE: LATE (Post-decode cleanup)
+# =============================================================================
+
+# Re-enable colony requirement if no other arkships remain embarked
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.400
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		fromfrom = {
+			if = {
+				limit = {
+					NOT = {
+						any_owned_fleet = {
+							NOT = { is_same_value = root }
+							has_fleet_flag = nmod_arkship
+						}
+					}
+				}
+				set_faction_needs_colony = yes
+			}
+			# Restore capital if this was the capital ark
+			if = {
+				limit = { root = { is_custom_capital_location = yes } }
+				from = { set_capital = yes }
+			}
+		}
+	}
+}
+
+# Arkship is parked - clear income modifiers then recalculate
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.401
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_fleet_flag = nmod_ignore_resource_incomes
+		fromfrom = {
+			nmod_refresh_all_resource_income_modifiers = yes
+		}
+	}
+}
+
+# Clear all visited system flags when fleet is parked
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.402
+	hide_window = yes
+	is_triggered_only = yes
+
+	trigger = {
+		nmod_is_arkship = yes
+	}
+
+	immediate = {
+		every_system = {
+			limit = { has_star_flag = nmod_was_visited_by_@root }
+			remove_star_flag = nmod_was_visited_by_@root
+		}
+	}
+}
+
+# Add extra pops grown during voyage
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.403
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# TODO: Phase B - Pop growth during voyage not yet implemented for 4.0
+		# from = {
+		# 	while = {
+		# 		count = root.nmod_arkship_pops_grown_in_voyage
+		# 		create_pop = {
+		# 			species = this.owner_main_species
+		# 			ethos = random
+		# 		}
+		# 	}
+		# }
+	}
+}
+
+# Celestial Caravans gatekeeper - start trade leech
+# root = fleet, from = target planet, fromfrom = owner
+fleet_event = {
+	id = nmod_unpack.404
+	hide_window = yes
+	is_triggered_only = yes
+
+	immediate = {
+		from = {
+			planet_event = { id = nmod_backend.71 }
+		}
+	}
+}

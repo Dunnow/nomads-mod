@@ -22,89 +22,57 @@ nmod_spawn_mobile_shipyard = {
     }
 }
 
-# Country scope, sets the country to be a nomad_default type country
-# This effect is three scripted effects deep, so be conscious of where it's used as stellaris only supports 5 levels.
-nmod_set_country_type = {
-    nmod_encode_all_resources = yes
-    set_country_type = $COUNTRY_TYPE$
-    nmod_decode_all_resources = yes
-}
+# Needs to have the root planet saved as nmod_static_arkship_root_planet.
+# Solar System Scope
+# Saves created planet as event_target:nmod_static_arkship_target
+nmod_create_arkship_planet = {
+    spawn_planet = {
+        class = pc_nmod_arkship
+        location = event_target:nmod_static_arkship_root_planet
 
-nmod_encode_all_resources = {
-    # All vanilla resources as of 4.0.1
-	nmod_encode_resource = { RESOURCE = advanced_logic }
-	nmod_encode_resource = { RESOURCE = alloys }
-	nmod_encode_resource = { RESOURCE = astral_threads }
-	nmod_encode_resource = { RESOURCE = biomass }
-	nmod_encode_resource = { RESOURCE = consumer_goods }
-	nmod_encode_resource = { RESOURCE = energy }
-	nmod_encode_resource = { RESOURCE = engineering_research }
-	nmod_encode_resource = { RESOURCE = exotic_gases }
-	nmod_encode_resource = { RESOURCE = feral_insight }
-	nmod_encode_resource = { RESOURCE = food }
-	nmod_encode_resource = { RESOURCE = influence }
-	nmod_encode_resource = { RESOURCE = menace }
-	nmod_encode_resource = { RESOURCE = minerals }
-	nmod_encode_resource = { RESOURCE = minor_artifacts }
-	nmod_encode_resource = { RESOURCE = nanites }
-	nmod_encode_resource = { RESOURCE = physics_research }
-	nmod_encode_resource = { RESOURCE = rare_crystals }
-	nmod_encode_resource = { RESOURCE = society_research }
-	nmod_encode_resource = { RESOURCE = sr_dark_matter }
-	nmod_encode_resource = { RESOURCE = sr_living_metal }
-	nmod_encode_resource = { RESOURCE = sr_zro }
-	nmod_encode_resource = { RESOURCE = trade }
-	nmod_encode_resource = { RESOURCE = unity }
-	nmod_encode_resource = { RESOURCE = volatile_motes }
-}
+        orbit_location = yes
+        orbit_angle_offset = 225
+        orbit_distance_offset = 9.899
 
-# Encode an individual amount of resources
-nmod_encode_resource = {
-    export_resource_stockpile_to_variable = {
-        resource = $RESOURCE$ variable = nmod_country_stockpile_$RESOURCE$
-    }
-}
-
-nmod_decode_all_resources = {
-    # All vanilla resources as of 4.0.1
-	nmod_decode_resource = { RESOURCE = advanced_logic }
-	nmod_decode_resource = { RESOURCE = alloys }
-	nmod_decode_resource = { RESOURCE = astral_threads }
-	nmod_decode_resource = { RESOURCE = biomass }
-	nmod_decode_resource = { RESOURCE = consumer_goods }
-	nmod_decode_resource = { RESOURCE = energy }
-	nmod_decode_resource = { RESOURCE = engineering_research }
-	nmod_decode_resource = { RESOURCE = exotic_gases }
-	nmod_decode_resource = { RESOURCE = feral_insight }
-	nmod_decode_resource = { RESOURCE = food }
-	nmod_decode_resource = { RESOURCE = influence }
-	nmod_decode_resource = { RESOURCE = menace }
-	nmod_decode_resource = { RESOURCE = minerals }
-	nmod_decode_resource = { RESOURCE = minor_artifacts }
-	nmod_decode_resource = { RESOURCE = nanites }
-	nmod_decode_resource = { RESOURCE = physics_research }
-	nmod_decode_resource = { RESOURCE = rare_crystals }
-	nmod_decode_resource = { RESOURCE = society_research }
-	nmod_decode_resource = { RESOURCE = sr_dark_matter }
-	nmod_decode_resource = { RESOURCE = sr_living_metal }
-	nmod_decode_resource = { RESOURCE = sr_zro }
-	nmod_decode_resource = { RESOURCE = trade }
-	nmod_decode_resource = { RESOURCE = unity }
-	nmod_decode_resource = { RESOURCE = volatile_motes }
-}
-
-# Decode an individual amount of resources
-nmod_decode_resource = {
-    if = {
-        limit = {
-            check_variable = { which = nmod_country_stockpile_$RESOURCE$ value > 0 }
-        }
-        add_resource = {
-            $RESOURCE$ = 1
-            mult = nmod_country_stockpile_$RESOURCE$
+        size = 12
+        init_effect = {
+            set_planet_flag = nomad_mod_arkship
+            set_planet_flag = colony_event # This is to prevent colony events appearing
+            prevent_anomaly = yes
+            save_event_target_as = nmod_static_arkship_target
         }
     }
-    clear_variable = nmod_country_stockpile_$RESOURCE$
+}
+
+# Creates an arkship fleet at event_target:nmod_arkship_source location
+# Requires: event_target:nmod_arkship_source to be set (usually the planet being packed up)
+# Saves created fleet as event_target:nmod_arkship_target
+# Planet/Country Scope
+nmod_create_arkship = {
+    owner = {
+        save_event_target_as = nmod_arkship_owner
+        create_fleet = {
+            name = event_target:nmod_arkship_source
+            settings = {
+                can_upgrade = no
+                can_change_composition = no
+                can_change_leader = yes
+                uses_naval_capacity = no
+                spawn_debris = no
+            }
+            effect = {
+                set_owner = prev
+                set_location = event_target:nmod_arkship_source
+                create_ship = {
+                    name = event_target:nmod_arkship_source
+                    random_existing_design = nmod_arkship
+                    prefix = no
+                }
+                set_fleet_flag = nmod_arkship
+                save_event_target_as = nmod_arkship_target
+            }
+        }
+    }
 }
 
 # Wrapper for the encoding.
@@ -149,7 +117,7 @@ nmod_encode_resource_income = {
         parameters = { resource = $RESOURCE$ type = balance}
         variable = nmod_resource_balance_$RESOURCE$
     }
-     # The player wont notice this, but will help with ui
+    # The player wont notice this, but will help with ui
     ceiling_variable = nmod_resource_balance_$RESOURCE$
     # Cleanup. We only copy the non zero vars to the ark ship
     if = {

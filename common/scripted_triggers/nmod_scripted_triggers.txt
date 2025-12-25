@@ -1,6 +1,5 @@
 is_nomad_empire = {
     OR = {
-        is_country_type = nomad_default
         has_origin = origin_nmod_nomadic_race
         # Generic way to set it
         has_country_flag = nmod_nomad_country

@@ -173,7 +173,6 @@ nmod_arkship_construction_site = {
 					}
 				}
 				# Force fire the specialisation event
-				planet_event = { id = nmod_backend.10 }
 				create_colony = {
 					owner = from
 					species = from.owner_main_species

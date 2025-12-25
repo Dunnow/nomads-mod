@@ -1,0 +1,13 @@
+# Shared Energy Zone definition for Nomads mod
+# Called with $SECTION$ param (section_1, section_2, section_3)
+
+zone_nmod_energy_$SECTION$ = {
+	inline_script = {
+		script = zones/shared_energy_zone
+		AMOUNT = @scaling_district_3_jobs
+	}
+
+	zone_sets = {
+		nmod_$SECTION$
+	}
+}

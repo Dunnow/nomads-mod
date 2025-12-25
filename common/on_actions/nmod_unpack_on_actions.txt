@@ -1,0 +1,63 @@
+# Phased unpack on_actions for nomads mod
+# INIT phase: root = fleet, from = planet mooring around, fromfrom = owner (arkship planet doesn't exist yet)
+# EARLY phase: root = fleet, from = planet, fromfrom = owner (planet spawned, not colonized)
+# MID/LATE phases: root = fleet, from = planet, fromfrom = owner
+# FINAL phase: root = planet, from = owner (fleet is deleted)
+# These are designed to be extendable by other mods adding nomad support
+
+# Phase 1: INIT - Unpack called, nothing spawned yet
+# Use for: Pre-unpack validation, reading arkship state
+# Guarantees: Arkship exists, arkship planet does NOT exist yet
+# Scopes: root = fleet, from = planet mooring around, fromfrom = owner
+nmod_on_unpack_phase_init = {
+	events = {
+		# Pre-unpack setup
+	}
+}
+
+# Phase 2: EARLY - Planet spawned but not colonized
+# Use for: Pre-colony setup, species preparation
+# Guarantees: Planet exists but is not yet a colony
+# Scopes: root = fleet, from = planet, fromfrom = owner
+nmod_on_unpack_phase_early = {
+	events = {
+		# Pre-colony setup
+	}
+}
+
+# Phase 3: MID - Colony exists, restore saved data
+# Use for: Loading buildings, districts, deposits from arkship variables
+# Guarantees: Planet is colonized and ready to receive constructions
+# Scopes: root = fleet, from = planet, fromfrom = owner
+nmod_on_unpack_phase_mid = {
+	events = {
+		nmod_unpack.300 # Decode buildings
+		nmod_unpack.301 # Decode districts
+		nmod_unpack.302 # Decode deposits
+	}
+}
+
+# Phase 4: LATE - Post-decode cleanup before arkship deletion
+# Use for: Resource modifiers, clearing voyage data, spawning grown pops
+# Guarantees: All constructions have been restored
+# Scopes: root = fleet, from = planet, fromfrom = owner
+nmod_on_unpack_phase_late = {
+	events = {
+		nmod_unpack.400 # Re-enable colony requirement, restore capital
+		nmod_unpack.401 # Clear income modifiers and recalculate
+		nmod_unpack.402 # Clear all visited system flags
+		nmod_unpack.403 # Add pops grown during voyage
+		nmod_unpack.404 # Celestial Caravans trade leech start
+		nmod_country.20 # Stellar migrants reward event
+	}
+}
+
+# Phase 5: FINAL - After arkship is deleted
+# Use for: Final notifications, post-unpack cleanup
+# Guarantees: Colony is fully operational, arkship is gone
+# Scopes: root = planet, from = owner
+nmod_on_unpack_phase_final = {
+	events = {
+		# Post-unpack cleanup
+	}
+}

@@ -1,166 +1,96 @@
-# Planet scope. First Step
+# Planet scope - Main entry point for unpacking/parking an arkship
+# Triggers the sequential event chain that handles all unpack logic
 nmod_park_planet = {
-    solar_system = {
-        root.planet = { save_event_target_as = nmod_static_arkship_root_planet  }
-        nmod_create_arkship_planet = yes
-        event_target:nmod_static_arkship_target = {
-            # we have to approximate to find the correct ark ship
-            nmod_choose_static_arkship_source = yes # This acts as function to find the nearest ark.
-            event_target:nmod_static_arkship_source  = {
-                nmod_unpack_planet = yes
-            }
-        }
-        # Seize control of an outpost if it was inhabited, otherwise make one.
-        nmod_take_control_of_system = yes
-    }
-}
-
-# Needs to have the root planet saved as nmod_static_arkship_root_planet.
-# Solar System Scope
-nmod_create_arkship_planet = {
-    spawn_planet = {
-        class = pc_nmod_arkship # pc_habitat
-        location = event_target:nmod_static_arkship_root_planet
-
-        orbit_location = yes
-        orbit_angle_offset = 225
-        orbit_distance_offset = 9.899
-
-        size = 12
-        init_effect = {
-            set_planet_flag = nomad_mod_arkship
-		    set_planet_flag = colony_event # This is to prevent colony events appearing
-            prevent_anomaly = yes
-            save_event_target_as = nmod_static_arkship_target
-        }
-    }
-}
-
-# Planet scope. Saves the nearest arkship as the local event target nmod_static_arkship_source
-nmod_choose_static_arkship_source = {
-    solar_system = {
-        random_fleet_in_system = {
-            limit = { has_fleet_flag = nmod_arkship}
-            save_event_target_as = nmod_static_arkship_source
-        }
-    }
-    solar_system = {
-        every_fleet_in_system = {
-            limit = { has_fleet_flag = nmod_arkship}
-            save_event_target_as = nmod_closest_arkship_candidate
-            if = {
-                limit = {
-                    root = {
-                        compare_distance = {
-                            closer_object = event_target:nmod_closest_arkship_candidate
-                            further_object = event_target:nmod_static_arkship_source
-                        }
-                    }
-                }
-                save_event_target_as = nmod_static_arkship_source
-            }
-        }
-    }
-}
-
-# Fleet scope. Second Step
-nmod_unpack_planet = {
-    save_event_target_as = nmod_static_arkship_source
-    nmod_load_population = yes
-
-    # Create the colony after we've spawned the pops (for some reason it has to be after)
-    event_target:nmod_static_arkship_target = {
-        create_colony = {
-            owner = event_target:nmod_static_arkship_source.owner
-            species = event_target:nmod_species_to_spawn
-            ethos = owner
-        }
-    }
-
-    event_target:nmod_static_arkship_target = {
-        set_name = event_target:nmod_static_arkship_source
-    }
-    nmod_load_modifiers = yes # Needs to be done before constructs
-    nmod_load_colony_designation = yes
-    nmod_load_constructions = yes
-    nmod_load_governor = yes
-
-    event_target:nmod_static_arkship_source = {
-        fire_on_action = {
-            on_action = nmod_on_action_misc_unpack_effects
-            scopes = {
-                from = event_target:nmod_static_arkship_source
-                fromfrom = event_target:nmod_static_arkship_target
-            }
-        }
-    }
-
-    delete_fleet  = {
-        target = event_target:nmod_static_arkship_source
-        kill_leader = no
-    }
+    planet_event = { id = nmod_unpack.0 }
 }
 
 nmod_load_population = {
+    # Leader infrastructure reorganized for species-based tracking
+    # Iterate through base species leaders, then their species variant leaders
+    
+    # Set species to spawn for create_colony - use owner's main species as default
+    # This will be used if no pop groups are created (edge case)
+    owner = {
+        owner_main_species = { save_event_target_as = nmod_species_to_spawn }
+    }
+    
+    # Try to find a species variant leader and use its species instead
+    event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
+        random_owned_leader = {
+            limit = { has_leader_flag = nmod_species_variant }
+            species = { save_event_target_as = nmod_species_to_spawn }
+        }
+    }
+    
     event_target:nmod_static_arkship_source = {
-        event_target:global_event_country = {
+        event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
+            # Iterate through each base species leader for this arkship
             every_owned_leader = {
                 limit = {
-                    has_leader_flag = nmod_pops_aboard_@event_target:nmod_static_arkship_source
+                    has_leader_flag = nmod_base_species
                 }
-                save_global_event_target_as = nmod_temp_leader_to_load_from
-                inline_script = {
-                    script = nmod_inline_scripts/load_pop_with_ethics_from_leader
+                
+                save_event_target_as = nmod_base_species_leader
+                
+                # TODO: Process base species aggregated data
+                
+                # Iterate through species variant leaders belonging to this base
+                event_target:nmod_arkship_data_country_of_@event_target:nmod_static_arkship_source = {
+                    every_owned_leader = {
+                        limit = {
+                            has_leader_flag = nmod_species_variant
+                            has_leader_flag = nmod_variant_of_base_@event_target:nmod_base_species_leader
+                        }
+                        
+                        save_event_target_as = nmod_temp_species_variant_leader
+                        
+                        # Create pop groups for each ethic that this species has
+                        # This creates exact distributions rather than random sampling
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_xenophile
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_xenophobe
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_militarist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_pacifist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_materialist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_spiritualist
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_authoritarian
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_egalitarian
+                        }
+                        inline_script = {
+                            script = nmod_inline_scripts/create_pop_group_with_ethic
+                            ETHIC = ethic_gestalt_consciousness
+                        }
+                        
+                        # Cleanup species variant leader
+                        kill_leader = { show_notification = no }
+                    }
                 }
-
-                event_target:nmod_last_created_pop = {
-                    copy_flags_and_variables_from = event_target:nmod_temp_leader_to_load_from
-                }
-
-                clear_global_event_target = nmod_temp_leader_to_load_from
+                
+                # Cleanup base species leader
                 kill_leader = { show_notification = no }
             }
-        }
-    }
-}
-
-# TODO: this should be refactored with a wrapper and an effect that accepts an argument
-# Fleet scope, points to planet
-nmod_load_modifiers = {
-    event_target:nmod_static_arkship_source = {
-        if = { limit = { has_fleet_flag = "nmod_capital_ark"}
-            event_target:nmod_static_arkship_target = { set_capital = yes }
-        }
-        if = { limit = { has_fleet_flag = "nmod_research_specialty_flag"}
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_research_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_industry_specialty_flag" }
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_industry_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_energy_specialty_flag" }
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_energy_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_mining_specialty_flag" }
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_mining_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_agriculture_specialty_flag" }
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_agriculture_specialty } }
-        }
-        if = { limit = { has_fleet_flag = "nmod_culture_specialty_flag" }
-            event_target:nmod_static_arkship_target = { add_modifier = { modifier = nmod_culture_specialty } }
-        }
-    }
-}
-
-# Fleet scope, points to planet (this seems to be planet scope, need to investigate)
-nmod_load_constructions = {
-    # Set up capital building. (this is an absurdly hacky way to set this as the capital because I am an incompetent modder)
-    remove_all_buildings = yes
-
-    event_target:nmod_static_arkship_source = {
-        fire_on_action = {
-            on_action = nmod_on_action_load_constructions
-            scopes = { from = event_target:nmod_static_arkship_source fromfrom = event_target:nmod_static_arkship_target }
         }
     }
 }
