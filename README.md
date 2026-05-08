@@ -8,7 +8,7 @@ A pre-4.0, technically sophisticated implementation of Nomads into [Stellaris](h
 
 > [!IMPORTANT]
 > **This mod is archived.** It targets Stellaris **3.14.\*** and is not maintained for 4.0 or later. The repository is preserved for reference and so that anyone interested can continue from where it left off.
-> **With the announcement of Nomads in vanilla 4.4, it is unlikely that development on this mod will resume.
+> With the announcement of Nomads in vanilla 4.4, it is unlikely that development on this mod will resume.
 
 ---
 
